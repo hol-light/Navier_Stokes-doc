@@ -1,0 +1,21 @@
+# hol-doc configuration for Navier_Stokes (https://github.com/hol-light-family/Navier_Stokes).
+#
+#   hol-doc --config navier_stokes.toml --workspace /path/to/Navier_Stokes \
+#           --hol-path /path/to/hol-light -o .
+#
+# The pages are written next to this file; a rebuild replaces only src/,
+# hol-light/, search/, static/ and d/ (index.html and report.json are rewritten).
+
+title = "Navier_Stokes"
+
+# HOL Light is started in the root of the repository, so `needs` looks for a
+# file there first and then in HOL Light.
+roots = ["{workspace}", "{hol}"]
+
+github = "https://github.com/hol-light-family/Navier_Stokes"
+
+# make.ml loads Multivariate/cauchy.ml, lpspaces.ml, 100/green.ml and
+# Multivariate/cross.ml before the files of src/, which rely on
+# them without loading them. Made with
+#   python3 make_dependencies.py /path/to/Navier_Stokes > navier_stokes-dependencies.json
+extra_dependencies = "navier_stokes-dependencies.json"

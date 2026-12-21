@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_grand_final.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_grand_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_grand_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (4)</summary><ul class="outline"><li class="k-theorem"><a href="#L20" title="NS_BREAKDOWN_PERIODIC">NS_BREAKDOWN_PERIODIC</a></li>
+<li class="k-theorem"><a href="#L24" title="NS_BREAKDOWN_R3">NS_BREAKDOWN_R3</a></li>
+<li class="k-theorem"><a href="#L28" title="NS_THEOREM_1_1">NS_THEOREM_1_1</a></li>
+<li class="k-theorem"><a href="#L32" title="NS_THEOREM_3_1">NS_THEOREM_3_1</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_t46_asm.ml.html">src/ns_t46_asm.ml</a></li><li><a href="ns_endgame_final.ml.html">src/ns_endgame_final.ml</a></li></ul></details>
+<details><summary>Loaded by (4)</summary><ul><li><a href="../audit/ns_clay_blind_final.ml.html">audit/ns_clay_blind_final.ml</a></li><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_thm11_full.ml.html">src/ns_thm11_full.ml</a></li><li><a href="ns_thm31_heat.ml.html">src/ns_thm31_heat.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="34"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_grand_final: the top of the development.  The Clay alternatives   *)</c>
+<c>(* (D) (torus) and (C) (R^3), and Theorems 1.1 and 3.1 of the paper (see     *)</c>
+<c>(* ns_thm11_full.ml and ns_thm31_heat.ml for their complete forms):          *)</c>
+<c>(*   NS_BREAKDOWN_PERIODIC : |- NS_BREAKDOWN_PERIODIC_STATEMENT              *)</c>
+<c>(*   NS_BREAKDOWN_R3       : |- NS_BREAKDOWN_R3_STATEMENT                    *)</c>
+<c>(*   NS_THEOREM_1_1        : |- NS_THEOREM_1_1_STATEMENT                     *)</c>
+<c>(*   NS_THEOREM_3_1        : |- NS_THEOREM_3_1_STATEMENT                     *)</c>
+<c>(* from NS_BP46_THEOREM_4_6X (Theorem 4.6, ns_t46_asm.ml) and the            *)</c>
+<c>(* implications of ns_endgame_final.ml.                                      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_t46_asm.ml.html"><g>"src/ns_t46_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_endgame_final.ml.html"><g>"src/ns_endgame_final.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_BREAKDOWN_PERIODIC</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_BREAKDOWN_PERIODIC_STATEMENT</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=7>NS_FINAL_PERIODIC</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=10>NS_BP46_THEOREM_4_6X</a>);;
+
+<k>let</k> <d s=11>NS_BREAKDOWN_R3</d> = <a s=4>prove</a>
+ (<t>`<a s=12>NS_BREAKDOWN_R3_STATEMENT</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=13>NS_FINAL_R3</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=10>NS_BP46_THEOREM_4_6X</a>);;
+
+<k>let</k> <d s=14>NS_THEOREM_1_1</d> = <a s=4>prove</a>
+ (<t>`<a s=15>NS_THEOREM_1_1_STATEMENT</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=16>NS_FINAL_THEOREM_1_1</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=10>NS_BP46_THEOREM_4_6X</a>);;
+
+<k>let</k> <d s=17>NS_THEOREM_3_1</d> = <a s=4>prove</a>
+ (<t>`<a s=18>NS_THEOREM_3_1_STATEMENT</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=19>NS_THEOREM_3_1_FROM_THEOREM_4_6X</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=10>NS_BP46_THEOREM_4_6X</a>);;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[23,""],[273,"../../hol-light/tactics.ml.html"],[123,"ns_statement.ml.html"],[18,"ns_endgame_final.ml.html"],[133,"ns_t46_asm.ml.html"],[122,"ns_spacetime.ml.html"],[29,"ns_local_iface.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,20,0],[4,907,115],[5,103,33],[4,582,73],[6,62,3],[4,134,8],[4,337,45],[7,11459,318],[3,24,1],[5,91,32],[6,66,4],[3,28,2],[8,59,18],[6,58,2],[3,32,3],[9,51,18],[6,53,1]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

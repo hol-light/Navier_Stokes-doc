@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_r3_iface.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_r3_iface.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_r3_iface.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-definition"><a href="#L20" title="NS_R3_COMPARISON_STATEMENT">NS_R3_COMPARISON_STATEMENT</a></li>
+<li class="k-constant"><a href="#L21" title="NS_R3_COMPARISON_STATEMENT">NS_R3_COMPARISON_STATEMENT</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_spacetime.ml.html">src/ns_spacetime.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_endgame_c.ml.html">src/ns_endgame_c.ml</a></li><li><a href="ns_m6_base.ml.html">src/ns_m6_base.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="36"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* The statement of the comparison lemma on R^3 with unrestricted            *)</c>
+<c>(* pressure (paper Lemma 10.5; Lean NavierStokesR3.WholeSpaceUniqueness.    *)</c>
+<c>(* classical_uniqueness_on_Icc).  Stated in the classical notions of        *)</c>
+<c>(* ns_statement / ns_spacetime, at any positive viscosity.                  *)</c>
+<c>(*                                                                           *)</c>
+<c>(* (u1,p1) is the reference solution: C-infinity up to the closed slab      *)</c>
+<c>(* R^3 x [0,tmax] and vanishing outside a fixed compact set K.  (u2,p2) is  *)</c>
+<c>(* any C-infinity solution with the same force and initial value whose      *)</c>
+<c>(* spatial L2 norm is bounded on [0,tmax]; nothing is assumed about the     *)</c>
+<c>(* growth of p2 or of the derivatives of u2 at spatial infinity.            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_spacetime.ml.html"><g>"src/ns_spacetime.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_R3_COMPARISON_STATEMENT</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>NS_R3_COMPARISON_STATEMENT</d> &lt;=&gt;
+  <a s=7>!</a><v>nu</v> <v>tmax</v> (<v>f</v>:<a s=8>real</a>^3-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>^3) (<v>u1</v>:<a s=8>real</a>^3-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>^3) (<v>p1</v>:<a s=8>real</a>^3-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>)
+         (<v>u2</v>:<a s=8>real</a>^3-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>^3) (<v>p2</v>:<a s=8>real</a>^3-&gt;<a s=8>real</a>-&gt;<a s=8>real</a>) (<v>K</v>:<a s=8>real</a>^3-&gt;bool) <v>M</v>.
+     <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>nu</v> <a s=14>/\</a> <m c=1>&amp;</m>0 <m c=3>&lt;=</m> <v>tmax</v> <a s=14>/\</a> <a s=18>compact</a> <v>K</v> <a s=14>/\</a>
+     (<a s=7>!</a><v>m</v> <v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=14>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
+            <a s=19>==&gt;</a> <a s=20>ns_regular_upto</a> <v>m</v> <v>tmax</v> (\<v>x</v> <v>t</v>. <v>u1</v> <v>x</v> <v>t</v><a s=21>$</a><v>i</v>) <a s=14>/\</a>
+                <a s=20>ns_regular_upto</a> <v>m</v> <v>tmax</v> (\<v>x</v> <v>t</v>. <v>u2</v> <v>x</v> <v>t</v><a s=21>$</a><v>i</v>)) <a s=14>/\</a>
+     (<a s=7>!</a><v>m</v>. <a s=20>ns_regular_upto</a> <v>m</v> <v>tmax</v> <v>p1</v> <a s=14>/\</a> <a s=20>ns_regular_upto</a> <v>m</v> <v>tmax</v> <v>p2</v>) <a s=14>/\</a>
+     <a s=22>ns_equations_upto</a> <v>nu</v> <v>tmax</v> <v>f</v> <v>u1</v> <v>p1</v> <a s=14>/\</a> <a s=22>ns_equations_upto</a> <v>nu</v> <v>tmax</v> <v>f</v> <v>u2</v> <v>p2</v> <a s=14>/\</a>
+     (<a s=7>!</a><v>x</v> <v>t</v>. <m c=1>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=14>/\</a> <v>t</v> <m c=3>&lt;=</m> <v>tmax</v> <a s=14>/\</a> <a s=23>~</a>(<v>x</v> <a s=24>IN</a> <v>K</v>) <a s=19>==&gt;</a> <v>u1</v> <v>x</v> <v>t</v> = <a s=25>vec</a> 0 <a s=14>/\</a> <v>p1</v> <v>x</v> <v>t</v> = <m c=1>&amp;</m>0) <a s=14>/\</a>
+     (<a s=7>!</a><v>t</v>. <m c=1>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=14>/\</a> <v>t</v> <m c=3>&lt;=</m> <v>tmax</v>
+          <a s=19>==&gt;</a> (\<v>x</v>. <a s=26>lift</a>(<a s=27>norm</a>(<v>u2</v> <v>x</v> <v>t</v>) <m c=4>pow</m> 2)) <a s=31>integrable_on</a> (:<a s=8>real</a>^3) <a s=14>/\</a>
+              <a s=32>drop</a>(<a s=33>integral</a> (:<a s=8>real</a>^3) (\<v>x</v>. <a s=26>lift</a>(<a s=27>norm</a>(<v>u2</v> <v>x</v> <v>t</v>) <m c=4>pow</m> 2))) <m c=3>&lt;=</m> <v>M</v>) <a s=14>/\</a>
+     (<a s=7>!</a><v>x</v>. <v>u1</v> <v>x</v> (<m c=1>&amp;</m>0) = <v>u2</v> <v>x</v> (<m c=1>&amp;</m>0))
+     <a s=19>==&gt;</a> <a s=7>!</a><v>x</v> <v>t</v>. <m c=1>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=14>/\</a> <v>t</v> <m c=3>&lt;=</m> <v>tmax</v> <a s=19>==&gt;</a> <v>u1</v> <v>x</v> <v>t</v> = <v>u2</v> <v>x</v> <v>t</v>`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[115,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[221,"../../hol-light/bool.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[122,"ns_spacetime.ml.html"],[226,"../../hol-light/cart.ml.html"],[269,"../../hol-light/sets.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,20,0],[4,575,19],[5,150,27],[3,21,1],[6,244,70],[7,1556,379],[8,87,568],[1,397,242],[8,78,565],[1,1767,256],[9,278,274],[6,98,68],[8,75,564],[9,274,273],[10,44795,2797],[11,5297,2539],[6,159,69],[12,87,22],[13,116,107],[12,98,23],[6,429,74],[14,39,680],[15,87,1241],[15,3807,1269],[15,411,1243],[8,173,577],[1,1779,260],[7,65,376],[16,1714,931],[15,3810,1270],[16,1717,932]];window.HOLDOC_SETS=[[4,5],[9,10],[11,12,13],[15,16,17],[28,29,30]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_m6_base.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_m6_base.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_m6_base.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (68)</summary><ul class="outline"><li class="k-definition"><a href="#L27" title="nsr_test">nsr_test</a></li>
+<li class="k-constant"><a href="#L28" title="nsr_test">nsr_test</a></li>
+<li class="k-definition"><a href="#L32" title="nsr_div">nsr_div</a></li>
+<li class="k-constant"><a href="#L33" title="nsr_div">nsr_div</a></li>
+<li class="k-definition"><a href="#L36" title="nsr_grad">nsr_grad</a></li>
+<li class="k-constant"><a href="#L37" title="nsr_grad">nsr_grad</a></li>
+<li class="k-definition"><a href="#L40" title="nsr_lap">nsr_lap</a></li>
+<li class="k-constant"><a href="#L41" title="nsr_lap">nsr_lap</a></li>
+<li class="k-definition"><a href="#L44" title="nsr_gradsq">nsr_gradsq</a></li>
+<li class="k-constant"><a href="#L45" title="nsr_gradsq">nsr_gradsq</a></li>
+<li class="k-definition"><a href="#L49" title="nsr_l2grad">nsr_l2grad</a></li>
+<li class="k-constant"><a href="#L50" title="nsr_l2grad">nsr_l2grad</a></li>
+<li class="k-definition"><a href="#L54" title="nsr_conv">nsr_conv</a></li>
+<li class="k-constant"><a href="#L55" title="nsr_conv">nsr_conv</a></li>
+<li class="k-definition"><a href="#L66" title="nsr_c">nsr_c</a></li>
+<li class="k-constant"><a href="#L67" title="nsr_c">nsr_c</a></li>
+<li class="k-definition"><a href="#L71" title="nsr_N">nsr_N</a></li>
+<li class="k-constant"><a href="#L72" title="nsr_N">nsr_N</a></li>
+<li class="k-definition"><a href="#L74" title="nsr_D">nsr_D</a></li>
+<li class="k-constant"><a href="#L75" title="nsr_D">nsr_D</a></li>
+<li class="k-definition"><a href="#L78" title="nsr_K">nsr_K</a></li>
+<li class="k-constant"><a href="#L79" title="nsr_K">nsr_K</a></li>
+<li class="k-definition"><a href="#L86" title="nsr_rhoe">nsr_rhoe</a></li>
+<li class="k-constant"><a href="#L87" title="nsr_rhoe">nsr_rhoe</a></li>
+<li class="k-definition"><a href="#L96" title="nsr_riesz_e">nsr_riesz_e</a></li>
+<li class="k-constant"><a href="#L97" title="nsr_riesz_e">nsr_riesz_e</a></li>
+<li class="k-definition"><a href="#L99" title="nsr_riesz">nsr_riesz</a></li>
+<li class="k-constant"><a href="#L100" title="nsr_riesz">nsr_riesz</a></li>
+<li class="k-definition"><a href="#L104" title="nsr_kappa">nsr_kappa</a></li>
+<li class="k-constant"><a href="#L105" title="nsr_kappa">nsr_kappa</a></li>
+<li class="k-definition"><a href="#L115" title="nsr_q">nsr_q</a></li>
+<li class="k-constant"><a href="#L116" title="nsr_q">nsr_q</a></li>
+<li class="k-definition"><a href="#L119" title="nsr_theta">nsr_theta</a></li>
+<li class="k-constant"><a href="#L120" title="nsr_theta">nsr_theta</a></li>
+<li class="k-definition"><a href="#L122" title="nsr_rho">nsr_rho</a></li>
+<li class="k-constant"><a href="#L123" title="nsr_rho">nsr_rho</a></li>
+<li class="k-definition"><a href="#L125" title="nsr_theta_s">nsr_theta_s</a></li>
+<li class="k-constant"><a href="#L126" title="nsr_theta_s">nsr_theta_s</a></li>
+<li class="k-definition"><a href="#L128" title="nsr_rho_s">nsr_rho_s</a></li>
+<li class="k-constant"><a href="#L129" title="nsr_rho_s">nsr_rho_s</a></li>
+<li class="k-definition"><a href="#L136" title="nsr_cut">nsr_cut</a></li>
+<li class="k-constant"><a href="#L137" title="nsr_cut">nsr_cut</a></li>
+<li class="k-definition"><a href="#L142" title="nsr_C1">nsr_C1</a></li>
+<li class="k-constant"><a href="#L143" title="nsr_C1">nsr_C1</a></li>
+<li class="k-definition"><a href="#L146" title="nsr_C2">nsr_C2</a></li>
+<li class="k-constant"><a href="#L147" title="nsr_C2">nsr_C2</a></li>
+<li class="k-definition"><a href="#L155" title="nsr_energy">nsr_energy</a></li>
+<li class="k-constant"><a href="#L156" title="nsr_energy">nsr_energy</a></li>
+<li class="k-definition"><a href="#L159" title="nsr_diss">nsr_diss</a></li>
+<li class="k-constant"><a href="#L160" title="nsr_diss">nsr_diss</a></li>
+<li class="k-definition"><a href="#L163" title="nsr_bl6">nsr_bl6</a></li>
+<li class="k-constant"><a href="#L164" title="nsr_bl6">nsr_bl6</a></li>
+<li class="k-definition"><a href="#L168" title="nsr_fluxtest">nsr_fluxtest</a></li>
+<li class="k-constant"><a href="#L169" title="nsr_fluxtest">nsr_fluxtest</a></li>
+<li class="k-definition"><a href="#L175" title="nsr_envelope">nsr_envelope</a></li>
+<li class="k-constant"><a href="#L176" title="nsr_envelope">nsr_envelope</a></li>
+<li class="k-definition"><a href="#L180" title="nsr_tensor">nsr_tensor</a></li>
+<li class="k-constant"><a href="#L181" title="nsr_tensor">nsr_tensor</a></li>
+<li class="k-definition"><a href="#L186" title="nsr_regular">nsr_regular</a></li>
+<li class="k-constant"><a href="#L187" title="nsr_regular">nsr_regular</a></li>
+<li class="k-definition"><a href="#L197" title="nsr_weak_div">nsr_weak_div</a></li>
+<li class="k-constant"><a href="#L198" title="nsr_weak_div">nsr_weak_div</a></li>
+<li class="k-definition"><a href="#L206" title="nsr_weak_ns">nsr_weak_ns</a></li>
+<li class="k-constant"><a href="#L207" title="nsr_weak_ns">nsr_weak_ns</a></li>
+<li class="k-definition"><a href="#L221" title="nsr_rpair">nsr_rpair</a></li>
+<li class="k-constant"><a href="#L222" title="nsr_rpair">nsr_rpair</a></li>
+<li class="k-theorem"><a href="#L234" title="NSR_K_TRACE_ALG">NSR_K_TRACE_ALG</a></li>
+<li class="k-theorem"><a href="#L243" title="NSR_K_TRACE">NSR_K_TRACE</a></li></ul></details>
+<details open><summary>Loads (8)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_r3_iface.ml.html">src/ns_r3_iface.ml</a></li><li><a href="ns_energy.ml.html">src/ns_energy.ml</a></li><li><a href="ns_periodic_uniq.ml.html">src/ns_periodic_uniq.ml</a></li><li><a href="ns_cutoff.ml.html">src/ns_cutoff.ml</a></li></ul></details>
+<details><summary>Loaded by (13)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="nsr_bridge.ml.html">src/nsr_bridge.ml</a></li><li><a href="nsr_closure.ml.html">src/nsr_closure.ml</a></li><li><a href="nsr_commutator.ml.html">src/nsr_commutator.ml</a></li><li><a href="nsr_energy_w.ml.html">src/nsr_energy_w.ml</a></li><li><a href="nsr_flux.ml.html">src/nsr_flux.ml</a></li><li><a href="nsr_integrability.ml.html">src/nsr_integrability.ml</a></li><li><a href="nsr_kernels.ml.html">src/nsr_kernels.ml</a></li><li><a href="nsr_lp_tools.ml.html">src/nsr_lp_tools.ml</a></li><li><a href="nsr_pressure_id.ml.html">src/nsr_pressure_id.ml</a></li><li><a href="nsr_riesz.ml.html">src/nsr_riesz.ml</a></li><li><a href="nsr_riesz_l2.ml.html">src/nsr_riesz_l2.ml</a></li><li><a href="nsr_sobolev.ml.html">src/nsr_sobolev.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="255"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* File ns_m6_base.ml: the shared vocabulary of the comparison lemma on R^3  *)</c>
+<c>(* with unrestricted pressure (paper Lemma 10.5, statement                   *)</c>
+<c>(* NS_R3_COMPARISON_STATEMENT of ns_r3_iface.ml), proved by a real-variable  *)</c>
+<c>(* route.  Definitions only, followed by one sanity lemma on the kernels.    *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Conventions.  Spatial points x, y, z : real^3.  Scalar fields at a fixed *)</c>
+<c>(* time are real^3-&gt;real^1 (so smooth_map_on, partial_derivative, integral, *)</c>
+<c>(* lnorm apply directly), vector fields real^3-&gt;real^3.  Integrals are over *)</c>
+<c>(* the whole space (:real^3).  Prefix nsr_ for constants, NSR_ for theorems.*)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_r3_iface.ml.html"><g>"src/ns_r3_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_energy.ml.html"><g>"src/ns_energy.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_periodic_uniq.ml.html"><g>"src/ns_periodic_uniq.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_cutoff.ml.html"><g>"src/ns_cutoff.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Spatial calculus vocabulary.                                              *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* Test functions: smooth with bounded (hence compact closure) support.     *)</c>
+<k>let</k> <d s=3>nsr_test</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>nsr_test</d> (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^N) &lt;=&gt;
+    <a s=8>smooth_map_on</a> (:<a s=7>real</a>^3) f <a s=9>/\</a> <a s=10>bounded</a> {x | <a s=11>~</a>(f x = <a s=12>vec</a> 0)}`</t>;;
+
+<c>(* Divergence, gradient, Laplacian, squared gradient norm of spatial fields. *)</c>
+<k>let</k> <d s=13>nsr_div</d> = <m c=0>new_definition</m>
+ <t>`<d s=14>nsr_div</d> (V:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) (x:<a s=7>real</a>^3) =
+    <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>i</v>. <a s=17>partial_derivative</a> <v>i</v> V x<a s=18>$</a><v>i</v>)`</t>;;
+
+<k>let</k> <d s=19>nsr_grad</d> = <m c=0>new_definition</m>
+ <t>`<d s=20>nsr_grad</d> (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^1) (x:<a s=7>real</a>^3) =
+    (<a s=21>lambda</a> <v>k</v>. <a s=22>drop</a>(<a s=17>partial_derivative</a> <v>k</v> f x)):<a s=7>real</a>^3`</t>;;
+
+<k>let</k> <d s=23>nsr_lap</d> = <m c=0>new_definition</m>
+ <t>`<d s=24>nsr_lap</d> (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^N) (x:<a s=7>real</a>^3) =
+    <a s=25>vsum</a>(1<a s=16>..</a>3) (\<v>j</v>. <a s=17>partial_derivative</a> <v>j</v> (<a s=17>partial_derivative</a> <v>j</v> f) x)`</t>;;
+
+<k>let</k> <d s=26>nsr_gradsq</d> = <m c=0>new_definition</m>
+ <t>`<d s=27>nsr_gradsq</d> (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^N) (x:<a s=7>real</a>^3) =
+    <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>j</v>. <a s=28>norm</a>(<a s=17>partial_derivative</a> <v>j</v> f x) <m c=1>pow</m> 2)`</t>;;
+
+<c>(* L2 norm of the gradient, the right side of the Sobolev inequality.       *)</c>
+<k>let</k> <d s=32>nsr_l2grad</d> = <m c=0>new_definition</m>
+ <t>`<d s=33>nsr_l2grad</d> (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^N) =
+    <a s=34>sqrt</a>(<a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(<a s=27>nsr_gradsq</a> f <v>x</v>))))`</t>;;
+
+<c>(* Convolution of a scalar kernel with a field.                             *)</c>
+<k>let</k> <d s=37>nsr_conv</d> = <m c=0>new_definition</m>
+ <t>`<d s=38>nsr_conv</d> (k:<a s=7>real</a>^3-&gt;<a s=7>real</a>) (f:<a s=7>real</a>^3-&gt;<a s=7>real</a>^N) (y:<a s=7>real</a>^3) =
+    <a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. k(y <m c=2>-</m> <v>x</v>) <a s=43>%</a> f <v>x</v>)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Newtonian kernels.  s = |z|^2 + e^2; for e = 0 and z = 0 every formula   *)</c>
+<c>(* below is 0 by the HOL convention x / 0 = 0, so nsr_D (&amp;0) i is the       *)</c>
+<c>(* locally integrable kernel d_i N of the Newtonian potential N = c / |z|.  *)</c>
+<c>(* The constant c (= 1 / (4 pi)) is defined as the reciprocal of the        *)</c>
+<c>(* integral of the approximate identity, so no polar coordinates are used. *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=44>nsr_c</d> = <m c=0>new_definition</m>
+ <t>`<d s=45>nsr_c</d> =
+    <a s=46>inv</a>(<a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3)
+          (\<v>z</v>. <a s=36>lift</a>(<m c=3>&amp;</m>3 <m c=4>/</m> ((<m c=3>&amp;</m>1 <m c=5>+</m> <a s=28>norm</a> <v>z</v> <m c=1>pow</m> 2) <m c=1>pow</m> 2 <m c=6>*</m> <a s=34>sqrt</a>(<m c=3>&amp;</m>1 <m c=5>+</m> <a s=28>norm</a> <v>z</v> <m c=1>pow</m> 2))))))`</t>;;
+
+<k>let</k> <d s=57>nsr_N</d> = <m c=0>new_definition</m>
+ <t>`<d s=58>nsr_N</d> e (z:<a s=7>real</a>^3) = <a s=45>nsr_c</a> <m c=4>/</m> <a s=34>sqrt</a>(<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2)`</t>;;
+
+<k>let</k> <d s=59>nsr_D</d> = <m c=0>new_definition</m>
+ <t>`<d s=60>nsr_D</d> e i (z:<a s=7>real</a>^3) =
+    <m c=7>--</m>(<a s=45>nsr_c</a> <m c=6>*</m> z<a s=18>$</a>i) <m c=4>/</m> ((<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2) <m c=6>*</m> <a s=34>sqrt</a>(<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2))`</t>;;
+
+<k>let</k> <d s=63>nsr_K</d> = <m c=0>new_definition</m>
+ <t>`<d s=64>nsr_K</d> e i j (z:<a s=7>real</a>^3) =
+    <a s=45>nsr_c</a> <m c=6>*</m> (<m c=3>&amp;</m>3 <m c=6>*</m> z<a s=18>$</a>i <m c=6>*</m> z<a s=18>$</a>j <m c=4>/</m>
+             ((<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2) <m c=1>pow</m> 2 <m c=6>*</m> <a s=34>sqrt</a>(<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2)) <m c=2>-</m>
+             (if i = j then <m c=3>&amp;</m>1 else <m c=3>&amp;</m>0) <m c=4>/</m>
+             ((<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2) <m c=6>*</m> <a s=34>sqrt</a>(<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2)))`</t>;;
+
+<c>(* minus the Laplacian of nsr_N e: an approximate identity of integral 1.   *)</c>
+<k>let</k> <d s=65>nsr_rhoe</d> = <m c=0>new_definition</m>
+ <t>`<d s=66>nsr_rhoe</d> e (z:<a s=7>real</a>^3) =
+    <m c=3>&amp;</m>3 <m c=6>*</m> <a s=45>nsr_c</a> <m c=6>*</m> e <m c=1>pow</m> 2 <m c=4>/</m>
+    ((<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2) <m c=1>pow</m> 2 <m c=6>*</m> <a s=34>sqrt</a>(<a s=28>norm</a> z <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2))`</t>;;
+
+<c>(* Regularized second-derivative operator d_i d_j (N_e * phi) and the        *)</c>
+<c>(* singular one d_i d_j (N * phi) = (d_i N) * (d_j phi) on tests.  Since     *)</c>
+<c>(* N * phi = (-Lap)^(-1) phi, the multiplier of nsr_riesz i j is            *)</c>
+<c>(* -xi_i xi_j / |xi|^2: it is exactly the paper's R_i R_j, and the paper's   *)</c>
+<c>(* Riesz pressure is pi* = sum_ij nsr_riesz i j g_ij (as a functional).      *)</c>
+<k>let</k> <d s=67>nsr_riesz_e</d> = <m c=0>new_definition</m>
+ <t>`<d s=68>nsr_riesz_e</d> e i j (phi:<a s=7>real</a>^3-&gt;<a s=7>real</a>^1) = <a s=38>nsr_conv</a> (<a s=64>nsr_K</a> e i j) phi`</t>;;
+
+<k>let</k> <d s=69>nsr_riesz</d> = <m c=0>new_definition</m>
+ <t>`<d s=70>nsr_riesz</d> i j (phi:<a s=7>real</a>^3-&gt;<a s=7>real</a>^1) =
+    <a s=38>nsr_conv</a> (<a s=60>nsr_D</a> (<m c=3>&amp;</m>0) i) (<a s=17>partial_derivative</a> j phi)`</t>;;
+
+<c>(* Commutator majorant 4 c |z|^-3 min(L |z|, H).                            *)</c>
+<k>let</k> <d s=71>nsr_kappa</d> = <m c=0>new_definition</m>
+ <t>`<d s=72>nsr_kappa</d> L H (z:<a s=7>real</a>^3) = <m c=3>&amp;</m>4 <m c=6>*</m> <a s=45>nsr_c</a> <m c=6>*</m> min (L <m c=6>*</m> <a s=28>norm</a> z) H <m c=4>/</m> <a s=28>norm</a> z <m c=1>pow</m> 3`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Radial mollifiers for the mean value argument.  theta = N_0 outside the  *)</c>
+<c>(* unit ball (theta = c q(|x|^2), q(s) = s^(-1/2) for s &gt;= 1), rho =        *)</c>
+<c>(* -Lap theta is supported in the unit ball, and the scaled theta_ep equal  *)</c>
+<c>(* N_0 outside the ball of radius ep, so rho_ep - rho_de = Lap(theta_de -   *)</c>
+<c>(* theta_ep) with compact support: no 1D ODE and no polar coordinates.      *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=73>nsr_q</d> = <m c=0>new_definition</m>
+ <t>`<d s=74>nsr_q</d> s = (<m c=3>&amp;</m>1 <m c=2>-</m> <a s=75>smooth_step</a>(<m c=3>&amp;</m>2 <m c=6>*</m> s <m c=2>-</m> <m c=3>&amp;</m>1)) <m c=6>*</m> <m c=3>&amp;</m>2 <m c=5>+</m>
+            <a s=75>smooth_step</a>(<m c=3>&amp;</m>2 <m c=6>*</m> s <m c=2>-</m> <m c=3>&amp;</m>1) <m c=6>*</m> <a s=46>inv</a>(<a s=34>sqrt</a> s)`</t>;;
+
+<k>let</k> <d s=76>nsr_theta</d> = <m c=0>new_definition</m>
+ <t>`<d s=77>nsr_theta</d> (x:<a s=7>real</a>^3) = <a s=45>nsr_c</a> <m c=6>*</m> <a s=74>nsr_q</a>(<a s=28>norm</a> x <m c=1>pow</m> 2)`</t>;;
+
+<k>let</k> <d s=78>nsr_rho</d> = <m c=0>new_definition</m>
+ <t>`<d s=79>nsr_rho</d> (x:<a s=7>real</a>^3) = <m c=7>--</m>(<a s=22>drop</a>(<a s=24>nsr_lap</a> (\<v>y</v>. <a s=36>lift</a>(<a s=77>nsr_theta</a> <v>y</v>)) x))`</t>;;
+
+<k>let</k> <d s=80>nsr_theta_s</d> = <m c=0>new_definition</m>
+ <t>`<d s=81>nsr_theta_s</d> ep (x:<a s=7>real</a>^3) = <a s=46>inv</a> ep <m c=6>*</m> <a s=77>nsr_theta</a>(<a s=46>inv</a> ep <a s=43>%</a> x)`</t>;;
+
+<k>let</k> <d s=82>nsr_rho_s</d> = <m c=0>new_definition</m>
+ <t>`<d s=83>nsr_rho_s</d> ep (x:<a s=7>real</a>^3) = <a s=46>inv</a>(ep <m c=1>pow</m> 3) <m c=6>*</m> <a s=79>nsr_rho</a>(<a s=46>inv</a> ep <a s=43>%</a> x)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* One cutoff psi_R = smooth_bump R (2R) and its powers: weight psi^8,       *)</c>
+<c>(* L6 cutoff psi^4, commutator multiplier psi^2 (the Lean repair).          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=84>nsr_cut</d> = <m c=0>new_definition</m>
+ <t>`<d s=85>nsr_cut</d> R (x:<a s=7>real</a>^3) = <a s=86>smooth_bump</a> R (<m c=3>&amp;</m>2 <m c=6>*</m> R) x`</t>;;
+
+<c>(* Derivative bounds of the cutoff, as chosen constants (their defining     *)</c>
+<c>(* properties are lemma NSR_CUT_DERIV_BOUNDS of nsr_kernels.ml):            *)</c>
+<c>(* |grad psi_R| &lt;= C1 / R and |Hess psi_R| &lt;= C2 / R^2 (Frobenius norm).     *)</c>
+<k>let</k> <d s=87>nsr_C1</d> = <m c=0>new_definition</m>
+ <t>`<d s=88>nsr_C1</d> = @<v>C</v>. <m c=3>&amp;</m>1 <m c=8>&lt;=</m> <v>C</v> <a s=9>/\</a>
+               <a s=92>!</a><v>R</v> <v>x</v>. <m c=3>&amp;</m>0 <m c=9>&lt;</m> <v>R</v> <a s=96>==&gt;</a> <a s=34>sqrt</a>(<a s=27>nsr_gradsq</a> (\<v>y</v>. <a s=36>lift</a>(<a s=85>nsr_cut</a> <v>R</v> <v>y</v>)) <v>x</v>) <m c=8>&lt;=</m> <v>C</v> <m c=4>/</m> <v>R</v>`</t>;;
+
+<k>let</k> <d s=97>nsr_C2</d> = <m c=0>new_definition</m>
+ <t>`<d s=98>nsr_C2</d> = @<v>C</v>. <m c=3>&amp;</m>1 <m c=8>&lt;=</m> <v>C</v> <a s=9>/\</a>
+               <a s=92>!</a><v>R</v> <v>x</v>. <m c=3>&amp;</m>0 <m c=9>&lt;</m> <v>R</v>
+                     <a s=96>==&gt;</a> <a s=34>sqrt</a>(<a s=15>sum</a>(1<a s=16>..</a>3) (\<v>k</v>. <a s=27>nsr_gradsq</a>
+                               (<a s=17>partial_derivative</a> <v>k</v> (\<v>y</v>. <a s=36>lift</a>(<a s=85>nsr_cut</a> <v>R</v> <v>y</v>))) <v>x</v>))
+                         <m c=8>&lt;=</m> <v>C</v> <m c=4>/</m> <v>R</v> <m c=1>pow</m> 2`</t>;;
+
+<c>(* E_R = int psi^8 |W|^2, A_R = (int psi^8 |grad W|^2)^(1/2),               *)</c>
+<c>(* B_R = || psi^4 W ||_6 for a vector field W at a fixed time.              *)</c>
+<k>let</k> <d s=99>nsr_energy</d> = <m c=0>new_definition</m>
+ <t>`<d s=100>nsr_energy</d> R (W:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) =
+    <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(<a s=85>nsr_cut</a> R <v>x</v> <m c=1>pow</m> 8 <m c=6>*</m> <a s=28>norm</a>(W <v>x</v>) <m c=1>pow</m> 2)))`</t>;;
+
+<k>let</k> <d s=101>nsr_diss</d> = <m c=0>new_definition</m>
+ <t>`<d s=102>nsr_diss</d> R (W:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) =
+    <a s=34>sqrt</a>(<a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(<a s=85>nsr_cut</a> R <v>x</v> <m c=1>pow</m> 8 <m c=6>*</m> <a s=27>nsr_gradsq</a> W <v>x</v>))))`</t>;;
+
+<k>let</k> <d s=103>nsr_bl6</d> = <m c=0>new_definition</m>
+ <t>`<d s=104>nsr_bl6</d> R (W:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) =
+    <a s=105>lnorm</a> (:<a s=7>real</a>^3) (<m c=3>&amp;</m>6) (\<v>x</v>. <a s=85>nsr_cut</a> R <v>x</v> <m c=1>pow</m> 4 <a s=43>%</a> W <v>x</v>)`</t>;;
+
+<c>(* The flux test grad(psi^8) . W = div(psi^8 W) when div W = 0.             *)</c>
+<k>let</k> <d s=106>nsr_fluxtest</d> = <m c=0>new_definition</m>
+ <t>`<d s=107>nsr_fluxtest</d> R (W:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) (x:<a s=7>real</a>^3) =
+    <a s=36>lift</a>(<a s=15>sum</a>(1<a s=16>..</a>3) (\<v>k</v>. <a s=22>drop</a>(<a s=17>partial_derivative</a> <v>k</v> (\<v>y</v>. <a s=36>lift</a>(<a s=85>nsr_cut</a> R <v>y</v> <m c=1>pow</m> 8)) x) <m c=6>*</m>
+                        W x<a s=18>$</a><v>k</v>))`</t>;;
+
+<c>(* The pressure flux envelope of the corrected argument (sqrt only):        *)</c>
+<c>(* (B^(1/2) + 1) (A / R + R^-2) + R^(-3/2) B.                               *)</c>
+<k>let</k> <d s=108>nsr_envelope</d> = <m c=0>new_definition</m>
+ <t>`<d s=109>nsr_envelope</d> R A B = (<a s=34>sqrt</a> B <m c=5>+</m> <m c=3>&amp;</m>1) <m c=6>*</m> (A <m c=4>/</m> R <m c=5>+</m> <m c=3>&amp;</m>1 <m c=4>/</m> R <m c=1>pow</m> 2) <m c=5>+</m> B <m c=4>/</m> (R <m c=6>*</m> <a s=34>sqrt</a> R)`</t>;;
+
+<c>(* The difference stress g_ij = v_i v_j - u_i u_j = W_i W_j + W_i U_j +      *)</c>
+<c>(* U_i W_j at one time, W = v - u, U = u.                                   *)</c>
+<k>let</k> <d s=110>nsr_tensor</d> = <m c=0>new_definition</m>
+ <t>`<d s=111>nsr_tensor</d> (W:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) (U:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) i j (x:<a s=7>real</a>^3) =
+    W x<a s=18>$</a>i <m c=6>*</m> W x<a s=18>$</a>j <m c=5>+</m> W x<a s=18>$</a>i <m c=6>*</m> U x<a s=18>$</a>j <m c=5>+</m> U x<a s=18>$</a>i <m c=6>*</m> W x<a s=18>$</a>j`</t>;;
+
+<c>(* Classical C-infinity regularity up to the closed slab, as in the        *)</c>
+<c>(* hypotheses of NS_R3_COMPARISON_STATEMENT.                                *)</c>
+<k>let</k> <d s=112>nsr_regular</d> = <m c=0>new_definition</m>
+ <t>`<d s=113>nsr_regular</d> tmax (u:<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>^3) (p:<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>) &lt;=&gt;
+    (<a s=92>!</a><v>m</v> <v>i</v>. 1 <m c=8>&lt;=</m> <v>i</v> <a s=9>/\</a> <v>i</v> <m c=8>&lt;=</m> 3 <a s=96>==&gt;</a> <a s=114>ns_regular_upto</a> <v>m</v> tmax (\<v>x</v> <v>t</v>. u <v>x</v> <v>t</v><a s=18>$</a><v>i</v>)) <a s=9>/\</a>
+    (<a s=92>!</a><v>m</v>. <a s=114>ns_regular_upto</a> <v>m</v> tmax p)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Weak forms used by the pressure identification (space-time fields        *)</c>
+<c>(* w x t, pr x t, g i j x t on R^3 x [0,T]).                                *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* div w = 0 tested against scalar tests at every time.                     *)</c>
+<k>let</k> <d s=115>nsr_weak_div</d> = <m c=0>new_definition</m>
+ <t>`<d s=116>nsr_weak_div</d> tmax (w:<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>^3) &lt;=&gt;
+    <a s=92>!</a><v>t</v> (<v>phi</v>:<a s=7>real</a>^3-&gt;<a s=7>real</a>^1).
+      <m c=3>&amp;</m>0 <m c=8>&lt;=</m> <v>t</v> <a s=9>/\</a> <v>t</v> <m c=8>&lt;=</m> tmax <a s=9>/\</a> <a s=6>nsr_test</a> <v>phi</v>
+      <a s=96>==&gt;</a> <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(w <v>x</v> <v>t</v> <a s=117>dot</a> <a s=20>nsr_grad</a> <v>phi</v> <v>x</v>))) = <m c=3>&amp;</m>0`</t>;;
+
+<c>(* d/dt &lt;w,Phi&gt; = int pr div Phi + sum_ij int g_ij d_j Phi_i + nu &lt;w, Lap Phi&gt;, *)</c>
+<c>(* the momentum equation dw/dt + div g = nu Lap w - grad pr tested against   *)</c>
+<c>(* a time-independent test field (one-sided derivatives at 0 and T).        *)</c>
+<k>let</k> <d s=118>nsr_weak_ns</d> = <m c=0>new_definition</m>
+ <t>`<d s=119>nsr_weak_ns</d> nu tmax (w:<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>^3) (pr:<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>)
+              (g:num-&gt;num-&gt;<a s=7>real</a>^3-&gt;<a s=7>real</a>-&gt;<a s=7>real</a>) &lt;=&gt;
+    <a s=92>!</a>(<v>Phi</v>:<a s=7>real</a>^3-&gt;<a s=7>real</a>^3) <v>t</v>.
+      <a s=6>nsr_test</a> <v>Phi</v> <a s=9>/\</a> <m c=3>&amp;</m>0 <m c=8>&lt;=</m> <v>t</v> <a s=9>/\</a> <v>t</v> <m c=8>&lt;=</m> tmax
+      <a s=96>==&gt;</a> ((\<v>s</v>. <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(w <v>x</v> <v>s</v> <a s=117>dot</a> <v>Phi</v> <v>x</v>))))
+           <a s=120>has_real_derivative</a>
+           (<a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(pr <v>x</v> <v>t</v> <m c=6>*</m> <a s=14>nsr_div</a> <v>Phi</v> <v>x</v>))) <m c=5>+</m>
+            <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>i</v>. <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>j</v>.
+              <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3)
+                     (\<v>x</v>. <a s=36>lift</a>(g <v>i</v> <v>j</v> <v>x</v> <v>t</v> <m c=6>*</m> <a s=17>partial_derivative</a> <v>j</v> <v>Phi</v> <v>x</v><a s=18>$</a><v>i</v>))))) <m c=5>+</m>
+            nu <m c=6>*</m> <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(w <v>x</v> <v>t</v> <a s=117>dot</a> <a s=24>nsr_lap</a> <v>Phi</v> <v>x</v>)))))
+          (<a s=121>atreal</a> <v>t</v> <a s=122>within</a> real_interval[<m c=3>&amp;</m>0,tmax])`</t>;;
+
+<c>(* The Riesz pairing sum_ij int g_ij (nsr_riesz i j psi) of a scalar test.   *)</c>
+<k>let</k> <d s=123>nsr_rpair</d> = <m c=0>new_definition</m>
+ <t>`<d s=124>nsr_rpair</d> (g:num-&gt;num-&gt;<a s=7>real</a>^3-&gt;<a s=7>real</a>) (psi:<a s=7>real</a>^3-&gt;<a s=7>real</a>^1) =
+    <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>i</v>. <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>j</v>.
+      <a s=22>drop</a>(<a s=35>integral</a> (:<a s=7>real</a>^3) (\<v>x</v>. <a s=36>lift</a>(g <v>i</v> <v>j</v> <v>x</v> <m c=6>*</m> <a s=22>drop</a>(<a s=70>nsr_riesz</a> <v>i</v> <v>j</v> psi <v>x</v>))))))`</t>;;
+
+print_string <g>"NS_M6_DRAFT_F0_LOADED\n"</g>;;
+
+<c>(* ========================================================================= *)</c>
+<c>(* A sanity lemma on the explicit kernel formulas above: the trace of the    *)</c>
+<c>(* second-derivative kernel K_e is minus the approximate identity rho_e,     *)</c>
+<c>(* i.e. -Lap N_e = rho_e.                                                    *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>let</k> <d s=125>NSR_K_TRACE_ALG</d> = <a s=126>prove</a>
+ (<t>`<a s=92>!</a><v>a</v> <v>b</v> <v>c</v> <v>e</v> <v>s</v> <v>r</v> <v>c0</v>.
+     <v>s</v> = <v>a</v> <m c=6>*</m> <v>a</v> <m c=5>+</m> <v>b</v> <m c=6>*</m> <v>b</v> <m c=5>+</m> <v>c</v> <m c=6>*</m> <v>c</v> <m c=5>+</m> <v>e</v> <m c=1>pow</m> 2 <a s=9>/\</a> <a s=11>~</a>(<v>s</v> = <m c=3>&amp;</m>0) <a s=9>/\</a> <a s=11>~</a>(<v>r</v> = <m c=3>&amp;</m>0)
+     <a s=96>==&gt;</a> <v>c0</v> <m c=6>*</m> (<m c=3>&amp;</m>3 <m c=6>*</m> <v>a</v> <m c=6>*</m> <v>a</v> <m c=4>/</m> (<v>s</v> <m c=1>pow</m> 2 <m c=6>*</m> <v>r</v>) <m c=2>-</m> <m c=3>&amp;</m>1 <m c=4>/</m> (<v>s</v> <m c=6>*</m> <v>r</v>)) <m c=5>+</m>
+         <v>c0</v> <m c=6>*</m> (<m c=3>&amp;</m>3 <m c=6>*</m> <v>b</v> <m c=6>*</m> <v>b</v> <m c=4>/</m> (<v>s</v> <m c=1>pow</m> 2 <m c=6>*</m> <v>r</v>) <m c=2>-</m> <m c=3>&amp;</m>1 <m c=4>/</m> (<v>s</v> <m c=6>*</m> <v>r</v>)) <m c=5>+</m>
+         <v>c0</v> <m c=6>*</m> (<m c=3>&amp;</m>3 <m c=6>*</m> <v>c</v> <m c=6>*</m> <v>c</v> <m c=4>/</m> (<v>s</v> <m c=1>pow</m> 2 <m c=6>*</m> <v>r</v>) <m c=2>-</m> <m c=3>&amp;</m>1 <m c=4>/</m> (<v>s</v> <m c=6>*</m> <v>r</v>)) =
+         <m c=7>--</m>(<m c=3>&amp;</m>3 <m c=6>*</m> <v>c0</v> <m c=6>*</m> <v>e</v> <m c=1>pow</m> 2 <m c=4>/</m> (<v>s</v> <m c=1>pow</m> 2 <m c=6>*</m> <v>r</v>))`</t>,
+  <a s=127>CONV_TAC</a> <a s=128>REAL_FIELD</a>);;
+
+<k>let</k> <d s=129>NSR_K_TRACE</d> = <a s=126>prove</a>
+ (<t>`<a s=92>!</a><v>e</v> (<v>z</v>:<a s=7>real</a>^3). <m c=3>&amp;</m>0 <m c=9>&lt;</m> <v>e</v> <a s=96>==&gt;</a> <a s=15>sum</a>(1<a s=16>..</a>3) (\<v>i</v>. <a s=64>nsr_K</a> <v>e</v> <v>i</v> <v>i</v> <v>z</v>) = <m c=7>--</m>(<a s=66>nsr_rhoe</a> <v>e</v> <v>z</v>)`</t>,
+  <a s=130>REPEAT</a> <a s=131>STRIP_TAC</a> <a s=132>THEN</a>
+  <a s=133>REWRITE_TAC</a>[<a s=63>nsr_K</a>; <a s=65>nsr_rhoe</a>; <a s=134>SUM_3</a>] <a s=132>THEN</a>
+  <a s=135>MATCH_MP_TAC</a> <a s=125>NSR_K_TRACE_ALG</a> <a s=132>THEN</a>
+  <a s=136>SUBGOAL_THEN</a> <t>`<m c=3>&amp;</m>0 <m c=9>&lt;</m> <a s=28>norm</a>(z:<a s=7>real</a>^3) <m c=1>pow</m> 2 <m c=5>+</m> e <m c=1>pow</m> 2`</t> <a s=137>ASSUME_TAC</a> <a s=138>THENL</a>
+   [<a s=135>MATCH_MP_TAC</a>(<m c=10>REAL_ARITH</m> <t>`<m c=3>&amp;</m>0 <m c=8>&lt;=</m> x <a s=9>/\</a> <m c=3>&amp;</m>0 <m c=9>&lt;</m> v <a s=96>==&gt;</a> <m c=3>&amp;</m>0 <m c=9>&lt;</m> x <m c=5>+</m> v`</t>) <a s=132>THEN</a>
+    <a s=142>ASM_SIMP_TAC</a>[<a s=143>REAL_POW_LE</a>; <a s=144>NORM_POS_LE</a>; <a s=145>REAL_POW_LT</a>];
+    <a s=146>ALL_TAC</a>] <a s=132>THEN</a>
+  <a s=142>ASM_SIMP_TAC</a>[<a s=147>SQRT_POS_LT</a>; <a s=148>REAL_LT_IMP_NZ</a>] <a s=132>THEN</a>
+  <a s=133>REWRITE_TAC</a>[<a s=149>NORM_POW_2</a>; <a s=150>DOT_3</a>] <a s=132>THEN</a> <m c=11>REAL_ARITH_TAC</m>);;
+
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[31,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[120,"ns_smooth.ml.html"],[221,"../../hol-light/bool.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[248,"../../hol-light/iterate.ml.html"],[226,"../../hol-light/cart.ml.html"],[246,"../../hol-light/int.ml.html"],[264,"../../hol-light/real.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"],[218,"../../hol-light/arith.ml.html"],[15,"ns_cutoff.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[207,"../../hol-light/Multivariate/lpspaces.ml.html"],[122,"ns_spacetime.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[273,"../../hol-light/tactics.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[270,"../../hol-light/simp.ml.html"],[265,"../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,27,0],[4,575,19],[5,150,27],[3,28,35],[6,1556,379],[7,897,113],[8,98,68],[9,4821,2538],[8,429,74],[10,87,1241],[3,32,1],[3,33,36],[11,2070,351],[11,19,341],[7,2055,115],[12,116,107],[3,36,2],[3,37,37],[12,127,108],[10,3810,1270],[3,40,3],[3,41,38],[10,1229,1245],[3,44,4],[3,45,39],[10,411,1243],[13,173,577],[1,1779,260],[6,65,376],[3,49,5],[3,50,40],[14,1618,335],[15,1717,932],[10,3807,1269],[3,54,6],[3,55,41],[13,122,571],[1,1764,255],[16,842,281],[10,2662,1254],[10,80,1240],[3,66,7],[3,67,42],[6,58,374],[13,87,568],[1,397,242],[1,1783,261],[6,62,375],[13,105,570],[16,49,270],[10,2659,1253],[13,130,572],[16,146,271],[6,54,373],[3,71,8],[3,72,43],[3,74,9],[3,75,44],[13,95,569],[10,2656,1252],[3,78,10],[3,79,45],[3,86,11],[3,87,46],[3,96,12],[3,97,47],[3,99,13],[3,100,48],[3,104,14],[3,105,49],[3,115,15],[3,116,50],[17,20,33],[3,119,16],[3,120,51],[3,122,17],[3,123,52],[3,125,18],[3,126,53],[3,128,19],[3,129,54],[3,136,20],[3,137,55],[17,23,34],[3,142,21],[3,143,56],[13,75,564],[16,274,273],[18,44795,2797],[8,244,70],[13,78,565],[1,1767,256],[16,278,274],[8,159,69],[3,146,22],[3,147,57],[3,155,23],[3,156,58],[3,159,24],[3,160,59],[3,163,25],[3,164,60],[19,301,63],[3,168,26],[3,169,61],[3,175,27],[3,176,62],[3,180,28],[3,181,63],[3,186,29],[3,187,64],[20,87,22],[3,197,30],[3,198,65],[10,96,1242],[3,206,31],[3,207,66],[21,2810,1420],[21,1391,1416],[18,10781,2710],[3,221,32],[3,222,67],[3,234,33],[22,907,115],[22,350,46],[23,645,47],[3,243,34],[22,183,16],[22,688,89],[22,134,8],[24,666,55],[10,41,6],[22,582,73],[22,705,92],[22,249,32],[22,134,9],[23,557,40],[25,536,31],[25,690,33],[24,738,76],[14,622,133],[10,431,94],[14,628,134],[22,177,14],[14,1860,322],[14,371,80],[10,460,101],[10,106,17],[23,566,41],[14,101,13]];window.HOLDOC_SETS=[[4,5],[29,30,31],[39,40,41,42],[47,48],[49,50],[51,52,53],[54,55,56],[61,62],[89,90,91],[93,94,95],[139,140,141],[151,152]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

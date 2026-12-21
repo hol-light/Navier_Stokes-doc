@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>holtrace/trace.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">holtrace/trace.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/holtrace/trace.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-value"><a href="#L17" title="ns_name_fail">ns_name_fail</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/green.ml.html">100/green.ml</a></li><li><a href="../make.ml.html">make.ml</a></li><li class="missing">update_database.ml</li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="28"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Trace the whole development with HOLTrace (holtrace-save mode).  Run in  *)</c>
+<c>(* the repository root, in a HOL Light session started from a HOLTrace-     *)</c>
+<c>(* patched HOL Light with HOLTRACE_SAVE set to the output file; see         *)</c>
+<c>(* holtrace/README.md or holtrace/run_holtrace.sh.                          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="../../hol-light/100/green.ml.html"><g>"100/green.ml"</g></a>;;
+Printf.printf <g>"LIBRARY_DONE cpu=%.0f\n%!"</g> (Sys.time());;
+<a s=1>loadt</a> <a href="../make.ml.html"><g>"make.ml"</g></a>;;
+Printf.printf <g>"DEVELOPMENT_DONE cpu=%.0f\n%!"</g> (Sys.time());;
+
+<c>(* Name every theorem bound in the session, then the headline theorems.     *)</c>
+<a s=0>needs</a> <g>"update_database.ml"</g>;;
+update_database();;
+Printf.printf <g>"THEOREMS_LISTED %d\n"</g> (List.length !<a s=2>theorems</a>);;
+<k>let</k> <d s=3>ns_name_fail</d> = ref 0;;
+List.iter (<k>fun</k> <m c=0>p</m> -&gt; <k>try</k> holtrace_nameonethm <m c=0>p</m> <k>with</k> Failure _ -&gt; incr <a s=3>ns_name_fail</a>) (List.rev !<a s=2>theorems</a>);;
+Printf.printf <g>"NAMES_FAILED %d\n"</g> !<a s=3>ns_name_fail</a>;;
+holtrace_nameonethm (<g>"NS_BREAKDOWN_PERIODIC"</g>, <a s=6>NS_BREAKDOWN_PERIODIC</a>);;
+holtrace_nameonethm (<g>"NS_BREAKDOWN_R3"</g>, <a s=7>NS_BREAKDOWN_R3</a>);;
+holtrace_nameonethm (<g>"NS_THEOREM_1_1"</g>, <a s=8>NS_THEOREM_1_1</a>);;
+holtrace_nameonethm (<g>"NS_THEOREM_1_1_FULL"</g>, <a s=9>NS_THEOREM_1_1_FULL</a>);;
+holtrace_nameonethm (<g>"NS_THEOREM_3_1"</g>, <a s=10>NS_THEOREM_3_1</a>);;
+holtrace_nameonethm (<g>"NS_THEOREM_3_1_HEAT"</g>, <a s=11>NS_THEOREM_3_1_HEAT</a>);;
+holtrace_stop();;
+Printf.printf <g>"AXIOMS_COUNT %d\n"</g> (List.length (<a s=12>axioms</a>()));;
+Printf.printf <g>"TRACE_DONE cpu=%.0f\n%!"</g> (Sys.time());;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[235,"../../hol-light/help.ml.html"],[9,""],[273,"../../hol-light/tactics.ml.html"],[23,"../src/ns_grand_final.ml.html"],[164,"../src/ns_thm11_full.ml.html"],[167,"../src/ns_thm31_heat.ml.html"],[233,"../../hol-light/fusion.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[0,113,11],[1,92,2],[2,17,0],[0,51,6],[3,988,125],[4,20,0],[4,24,1],[4,28,2],[5,17,0],[4,32,3],[6,166,3],[7,573,63]];window.HOLDOC_SETS=[[4,5]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

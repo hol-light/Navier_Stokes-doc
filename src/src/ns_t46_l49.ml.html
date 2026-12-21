@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_t46_l49.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_t46_l49.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_t46_l49.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (3)</summary><ul class="outline"><li class="k-theorem"><a href="#L26" title="NS_T46L49_EDGE_EQ">NS_T46L49_EDGE_EQ</a></li>
+<li class="k-theorem"><a href="#L35" title="NS_T46L49_EDGE">NS_T46L49_EDGE</a></li>
+<li class="k-theorem"><a href="#L53" title="NS_LEMMA_4_9">NS_LEMMA_4_9</a></li></ul></details>
+<details open><summary>Loads (8)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_t46_l49_base.ml.html">src/ns_t46_l49_base.ml</a></li><li><a href="ns_t46_l49x.ml.html">src/ns_t46_l49x.ml</a></li><li><a href="ns_t46_l49h.ml.html">src/ns_t46_l49h.ml</a></li><li><a href="ns_t46_l49r.ml.html">src/ns_t46_l49r.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_t46_asm.ml.html">src/ns_t46_asm.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="79"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_t46_l49: the assembly of Lemma 4.9 (the outer family with outer   *)</c>
+<c>(* edge and terminal collar; paper, Appendix A), NS_LEMMA_4_9.               *)</c>
+<c>(*   h0: header: the shared definitions ns_t46_l49_base.ml (fragment f0) and *)</c>
+<c>(*       the three component units:                                          *)</c>
+<c>(*       ns_t46_l49x (A8, A9, A10, COLLAR, HEAT_EXT), ns_t46_l49h (A7),      *)</c>
+<c>(*       ns_t46_l49r (A4 = Prop A.4 with Lemma A.5);                         *)</c>
+<c>(*   f2: the assembly NS_T46L49_EDGE_EQ, NS_T46L49_EDGE, NS_LEMMA_4_9.       *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_t46_l49_base.ml.html"><g>"src/ns_t46_l49_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_t46_l49x.ml.html"><g>"src/ns_t46_l49x.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_t46_l49h.ml.html"><g>"src/ns_t46_l49h.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_t46_l49r.ml.html"><g>"src/ns_t46_l49r.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<c>(* ========================================================================= *)</c>
+<c>(* Fragment f2: the assembly of NS_LEMMA_4_9 from the components.          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* The edge predicate is the hypothesis block implying the two conclusion   *)</c>
+<c>(* blocks (this checks the copies in ns_t46_l49_base.ml).                    *)</c>
+<k>let</k> <d s=3>NS_T46L49_EDGE_EQ</d> = <a s=4>prove</a>
+ (<t>`<a s=5>!</a><v>h</v> <v>Rstar</v> <v>xtail</v> (<v>cinf</v>:<a s=6>real</a>-&gt;<a s=6>real</a>) (<v>Fo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1) (<v>Uo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1).
+     <a s=7>ns_bp_outer_edge</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>cinf</v> <v>Fo</v> <v>Uo</v> &lt;=&gt;
+     <a s=5>!</a><v>XR</v> (<v>Fp</v>:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1) (<v>U</v>:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1) (<v>Pi</v>:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1).
+       <a s=8>ns_l49_edge_hyp</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>cinf</v> <v>Fo</v> <v>Uo</v> <v>XR</v> <v>Fp</v> <v>U</v> <v>Pi</v>
+       <a s=9>==&gt;</a> <a s=10>ns_l49_edge_c1</a> <v>h</v> <v>XR</v> <v>xtail</v> <v>Fp</v> <v>U</v> <v>Pi</v> <a s=11>/\</a> <a s=12>ns_l49_edge_c23</a> <v>h</v> <v>XR</v> <v>xtail</v> <v>Fp</v> <v>U</v> <v>Pi</v>`</t>,
+  <a s=13>REWRITE_TAC</a>[<a s=14>ns_bp_outer_edge</a>; <a s=15>ns_l49_edge_hyp</a>; <a s=16>ns_l49_edge_c1</a>; <a s=17>ns_l49_edge_c23</a>]);;
+
+<c>(* Lemma A.8 and Prop A.10 give the outer edge property.                     *)</c>
+<k>let</k> <d s=18>NS_T46L49_EDGE</d> = <a s=4>prove</a>
+ (<t>`<a s=5>!</a><v>h</v> <v>Rstar</v> <v>xtail</v> <v>rho</v> (<v>cinf</v>:<a s=6>real</a>-&gt;<a s=6>real</a>) (<v>Fo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1) (<v>Uo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1).
+     <a s=19>ns_l49_ext</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>rho</v> <v>cinf</v> <v>Fo</v> <v>Uo</v> <a s=9>==&gt;</a> <a s=7>ns_bp_outer_edge</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>cinf</v> <v>Fo</v> <v>Uo</v>`</t>,
+  <a s=20>REPEAT</a> <a s=21>GEN_TAC</a> <a s=22>THEN</a> <a s=23>DISCH_TAC</a> <a s=22>THEN</a> <a s=13>REWRITE_TAC</a>[<a s=3>NS_T46L49_EDGE_EQ</a>] <a s=22>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=25>X_GEN_TAC</a> [<t>`XR:<a s=6>real</a>`</t>; <t>`Fp:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>; <t>`U:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>;
+                       <t>`Pi:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=22>THEN</a>
+  <a s=23>DISCH_TAC</a> <a s=22>THEN</a> <a s=26>CONJ_TAC</a> <a s=27>THENL</a>
+   [<a s=28>MP_TAC</a>(<a s=29>ISPECL</a> [<t>`h:<a s=6>real</a>`</t>; <t>`Rstar:<a s=6>real</a>`</t>; <t>`xtail:<a s=6>real</a>`</t>; <t>`rho:<a s=6>real</a>`</t>; <t>`cinf:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>;
+                   <t>`Fo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>; <t>`Uo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=30>NS_T46L49_A8</a>);
+    <a s=28>MP_TAC</a>(<a s=29>ISPECL</a> [<t>`h:<a s=6>real</a>`</t>; <t>`Rstar:<a s=6>real</a>`</t>; <t>`xtail:<a s=6>real</a>`</t>; <t>`rho:<a s=6>real</a>`</t>; <t>`cinf:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>;
+                   <t>`Fo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>; <t>`Uo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=31>NS_T46L49_A10</a>)] <a s=22>THEN</a>
+  <a s=32>ASM_REWRITE_TAC</a>[] <a s=22>THEN</a> <a s=33>DISCH_THEN</a> <a s=34>MATCH_MP_TAC</a> <a s=22>THEN</a> <a s=32>ASM_REWRITE_TAC</a>[]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Lemma 4.9: the reference profile (A4), rescaled and heat-edited (A7),     *)</c>
+<c>(* has the outer edge (A8, A10) and the terminal collar (COLLAR).           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=35>NS_LEMMA_4_9</d> = <a s=4>prove</a>
+ (<t>`<a s=36>?</a><v>h</v> <v>lam</v> <v>Pstar</v> <v>Md</v> <v>Rstar</v> (<v>Pi0</v>:<a s=6>real</a>-&gt;<a s=6>real</a>) <v>xgood</v> <v>xv</v> <v>xtail</v> (<v>al</v>:num-&gt;<a s=6>real</a>) (<v>be</v>:num-&gt;<a s=6>real</a>)
+    (<v>cpatch</v>:<a s=6>real</a>-&gt;<a s=6>real</a>) (<v>cinf</v>:<a s=6>real</a>-&gt;<a s=6>real</a>) (<v>Fo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1) (<v>Uo</v>:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1).
+     <a s=37>ns_bp_outer</a> <v>h</v> <v>lam</v> <v>Pstar</v> <v>Md</v> <v>Rstar</v> <v>Pi0</v> <v>xgood</v> <v>xv</v> <v>xtail</v> <v>al</v> <v>be</v> <v>cpatch</v> <v>cinf</v> <v>Fo</v> <v>Uo</v> <a s=11>/\</a>
+     <a s=7>ns_bp_outer_edge</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>cinf</v> <v>Fo</v> <v>Uo</v> <a s=11>/\</a>
+     <a s=38>ns_bp_outer_term</a> <v>h</v> <v>Rstar</v> <v>xtail</v> <v>cinf</v> <v>Fo</v>`</t>,
+  <a s=28>MP_TAC</a> <a s=39>NS_T46L49_A4</a> <a s=22>THEN</a> <a s=13>REWRITE_TAC</a>[<a s=40>LEFT_IMP_EXISTS_THM</a>] <a s=22>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=25>X_GEN_TAC</a>
+   [<t>`h:<a s=6>real</a>`</t>; <t>`lam:<a s=6>real</a>`</t>; <t>`Pstar:<a s=6>real</a>`</t>; <t>`Md:<a s=6>real</a>`</t>; <t>`Pi0:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>; <t>`xgood:<a s=6>real</a>`</t>;
+    <t>`xv:<a s=6>real</a>`</t>; <t>`xtail:<a s=6>real</a>`</t>; <t>`al:num-&gt;<a s=6>real</a>`</t>; <t>`be:num-&gt;<a s=6>real</a>`</t>; <t>`c1:<a s=6>real</a>`</t>; <t>`cex:<a s=6>real</a>`</t>;
+    <t>`rho:<a s=6>real</a>`</t>; <t>`xc:<a s=6>real</a>`</t>; <t>`Fn:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>; <t>`Un:<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=22>THEN</a>
+  <a s=33>DISCH_THEN</a>(<a s=28>MP_TAC</a> <a s=41>o</a> <a s=42>MATCH_MP</a> <a s=43>NS_T46L49_A7</a>) <a s=22>THEN</a> <a s=13>REWRITE_TAC</a>[<a s=40>LEFT_IMP_EXISTS_THM</a>] <a s=22>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=25>X_GEN_TAC</a>
+   [<t>`Rstar:<a s=6>real</a>`</t>; <t>`cpatch:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>; <t>`cinf:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>;
+    <t>`Fo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>; <t>`Uo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=22>THEN</a>
+  <a s=44>STRIP_TAC</a> <a s=22>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=45>EXISTS_TAC</a>
+   [<t>`h:<a s=6>real</a>`</t>; <t>`lam:<a s=6>real</a>`</t>; <t>`Pstar:<a s=6>real</a>`</t>; <t>`Md:<a s=6>real</a>`</t>; <t>`Rstar:<a s=6>real</a>`</t>; <t>`Pi0:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>;
+    <t>`xgood:<a s=6>real</a>`</t>; <t>`xv:<a s=6>real</a>`</t>; <t>`xtail:<a s=6>real</a>`</t>; <t>`al:num-&gt;<a s=6>real</a>`</t>; <t>`be:num-&gt;<a s=6>real</a>`</t>;
+    <t>`cpatch:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>; <t>`cinf:<a s=6>real</a>-&gt;<a s=6>real</a>`</t>; <t>`Fo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>;
+    <t>`Uo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=22>THEN</a>
+  <a s=32>ASM_REWRITE_TAC</a>[] <a s=22>THEN</a> <a s=26>CONJ_TAC</a> <a s=27>THENL</a>
+   [<a s=34>MATCH_MP_TAC</a> <a s=18>NS_T46L49_EDGE</a> <a s=22>THEN</a> <a s=45>EXISTS_TAC</a> <t>`rho:<a s=6>real</a>`</t> <a s=22>THEN</a> <a s=32>ASM_REWRITE_TAC</a>[];
+    <a s=34>MATCH_MP_TAC</a> <a s=46>NS_T46L49_COLLAR</a> <a s=22>THEN</a>
+    <a s=24>MAP_EVERY</a> <a s=45>EXISTS_TAC</a> [<t>`rho:<a s=6>real</a>`</t>; <t>`Uo:<a s=6>real</a>-&gt;<a s=6>real</a>^2-&gt;<a s=6>real</a>^1`</t>] <a s=22>THEN</a>
+    <a s=32>ASM_REWRITE_TAC</a>[]]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[139,""],[273,"../../hol-light/tactics.ml.html"],[221,"../../hol-light/bool.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[134,"ns_t46_base.ml.html"],[140,"ns_t46_l49_base.ml.html"],[270,"../../hol-light/simp.ml.html"],[144,"ns_t46_l49x.ml.html"],[142,"ns_t46_l49r.ml.html"],[275,"../../hol-light/theorems.ml.html"],[249,"../../hol-light/lib.ml.html"],[230,"../../hol-light/drule.ml.html"],[141,"ns_t46_l49h.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,26,0],[4,907,115],[5,244,70],[6,1556,379],[7,301,75],[8,180,13],[5,159,69],[8,203,14],[5,98,68],[8,208,15],[9,666,55],[7,300,25],[8,179,5],[8,202,6],[8,207,7],[3,35,1],[8,72,11],[4,183,16],[4,518,65],[4,134,8],[4,432,57],[4,192,19],[4,472,62],[4,538,67],[4,134,9],[4,446,58],[5,294,36],[10,3242,105],[10,7130,230],[9,675,59],[4,639,79],[4,582,73],[3,53,2],[5,326,71],[7,205,74],[7,373,77],[11,133,6],[12,333,54],[13,28,7],[14,501,17],[15,8538,263],[4,688,89],[4,474,64],[10,154,6]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

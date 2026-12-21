@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audit/check.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">audit/check.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/check.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-value"><a href="#L26" title="ns_sanity">ns_sanity</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="make.ml.html">audit/make.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="56"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Load the development and the statement audit, and print the audit        *)</c>
+<c>(* results: the independent formalization of Clay (C) and (D) is proved and *)</c>
+<c>(* equivalent to src/ns_statement.ml, and the 24 sanity theorems hold, all   *)</c>
+<c>(* without hypotheses and from HOL Light's three standard axioms only.       *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>loadt</a> <a href="make.ml.html"><g>"audit/make.ml"</g></a>;;
+
+<a s=1>CLAY_BLIND_C_PROVED</a>;;
+<a s=2>CLAY_BLIND_D_PROVED</a>;;
+<a s=3>NS_CLAY_C_EQUIV_BLIND</a>;;
+<a s=4>NS_CLAY_D_EQUIV_BLIND</a>;;
+
+Printf.printf <g>"CLAY_BLIND_C_PROVED    hypotheses %d  conclusion is CLAY_BLIND_C: %b\n"</g>
+  (List.length (<a s=5>hyp</a> <a s=1>CLAY_BLIND_C_PROVED</a>)) (<a s=6>concl</a> <a s=1>CLAY_BLIND_C_PROVED</a> = <t>`<a s=7>CLAY_BLIND_C</a>`</t>);;
+Printf.printf <g>"CLAY_BLIND_D_PROVED    hypotheses %d  conclusion is CLAY_BLIND_D: %b\n"</g>
+  (List.length (<a s=5>hyp</a> <a s=2>CLAY_BLIND_D_PROVED</a>)) (<a s=6>concl</a> <a s=2>CLAY_BLIND_D_PROVED</a> = <t>`<a s=8>CLAY_BLIND_D</a>`</t>);;
+Printf.printf <g>"NS_CLAY_C_EQUIV_BLIND  hypotheses %d  conclusion: %b\n"</g>
+  (List.length (<a s=5>hyp</a> <a s=3>NS_CLAY_C_EQUIV_BLIND</a>))
+  (<a s=6>concl</a> <a s=3>NS_CLAY_C_EQUIV_BLIND</a> = <t>`<a s=9>NS_BREAKDOWN_R3_STATEMENT</a> &lt;=&gt; <a s=7>CLAY_BLIND_C</a>`</t>);;
+Printf.printf <g>"NS_CLAY_D_EQUIV_BLIND  hypotheses %d  conclusion: %b\n"</g>
+  (List.length (<a s=5>hyp</a> <a s=4>NS_CLAY_D_EQUIV_BLIND</a>))
+  (<a s=6>concl</a> <a s=4>NS_CLAY_D_EQUIV_BLIND</a> = <t>`<a s=10>NS_BREAKDOWN_PERIODIC_STATEMENT</a> &lt;=&gt; <a s=8>CLAY_BLIND_D</a>`</t>);;
+
+<k>let</k> <d s=11>ns_sanity</d> =
+  [<g>"NS_SANITY_ZERO_SOLVES_R3"</g>, <a s=12>NS_SANITY_ZERO_SOLVES_R3</a>;
+   <g>"NS_SANITY_ZERO_SOLVES_PERIODIC"</g>, <a s=13>NS_SANITY_ZERO_SOLVES_PERIODIC</a>;
+   <g>"NS_SANITY_TAYLOR_GREEN"</g>, <a s=14>NS_SANITY_TAYLOR_GREEN</a>;
+   <g>"NS_SANITY_TG_WRONG_PRESSURE"</g>, <a s=15>NS_SANITY_TG_WRONG_PRESSURE</a>;
+   <g>"NS_SANITY_TG_ANTIVISCOUS"</g>, <a s=16>NS_SANITY_TG_ANTIVISCOUS</a>;
+   <g>"NS_SANITY_ENERGY_TEETH"</g>, <a s=17>NS_SANITY_ENERGY_TEETH</a>;
+   <g>"NS_SANITY_DECAY_TEETH"</g>, <a s=18>NS_SANITY_DECAY_TEETH</a>;
+   <g>"NS_SANITY_SMOOTH_TEETH"</g>, <a s=19>NS_SANITY_SMOOTH_TEETH</a>;
+   <g>"NS_SANITY_EQUATIONS_TEETH"</g>, <a s=20>NS_SANITY_EQUATIONS_TEETH</a>;
+   <g>"NS_SANITY_BLOWUP_MEANING"</g>, <a s=21>NS_SANITY_BLOWUP_MEANING</a>;
+   <g>"NS_SANITY_FORCE_SUPPORT"</g>, <a s=22>NS_SANITY_FORCE_SUPPORT</a>;
+   <g>"NS_SANITY_FULL_NOT_VACUOUS"</g>, <a s=23>NS_SANITY_FULL_NOT_VACUOUS</a>;
+   <g>"NS_SANITY_ERRATUM_BITES"</g>, <a s=24>NS_SANITY_ERRATUM_BITES</a>;
+   <g>"NS_SANITY_FORCED_R3"</g>, <a s=25>NS_SANITY_FORCED_R3</a>;
+   <g>"NS_SANITY_FORCED_R3_CLASS"</g>, <a s=26>NS_SANITY_FORCED_R3_CLASS</a>;
+   <g>"NS_SANITY_FORCE_MUST_ACT"</g>, <a s=27>NS_SANITY_FORCE_MUST_ACT</a>;
+   <g>"NS_SANITY_NEGATIVE_TIMES_IRRELEVANT"</g>, <a s=28>NS_SANITY_NEGATIVE_TIMES_IRRELEVANT</a>;
+   <g>"NS_SANITY_STEP_SMOOTH"</g>, <a s=29>NS_SANITY_STEP_SMOOTH</a>;
+   <g>"NS_SANITY_INDICES"</g>, <a s=30>NS_SANITY_INDICES</a>;
+   <g>"NS_SANITY_ENERGY_MORE"</g>, <a s=31>NS_SANITY_ENERGY_MORE</a>;
+   <g>"NS_SANITY_SMOOTH_MORE"</g>, <a s=32>NS_SANITY_SMOOTH_MORE</a>;
+   <g>"NS_SANITY_DECAY_MORE"</g>, <a s=33>NS_SANITY_DECAY_MORE</a>;
+   <g>"NS_SANITY_INDEX_BRIDGE"</g>, <a s=34>NS_SANITY_INDEX_BRIDGE</a>;
+   <g>"NS_SANITY_PRESSURE_SHIFT"</g>, <a s=35>NS_SANITY_PRESSURE_SHIFT</a>];;
+
+List.iter (<k>fun</k> (n,<m c=0>th</m>) -&gt; Printf.printf <g>"%-38s hypotheses %d\n"</g> n (List.length (<a s=5>hyp</a> <m c=0>th</m>))) <a s=11>ns_sanity</a>;;
+Printf.printf <g>"SANITY_THEOREMS %d\n"</g> (List.length <a s=11>ns_sanity</a>);;
+Printf.printf <g>"AXIOMS_COUNT %d\n"</g> (List.length (<a s=49>axioms</a>()));;
+List.iter (<k>fun</k> <m c=0>th</m> -&gt; print_string (<g>"AXIOM "</g> ^ <a s=50>string_of_term</a> (<a s=6>concl</a> <m c=0>th</m>) ^ <g>"\n"</g>)) (<a s=49>axioms</a>());;
+print_string <g>"NAVIER_STOKES_AUDIT_CHECK_DONE\n"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[3,"ns_clay_blind_final.ml.html"],[4,"ns_clay_equiv.ml.html"],[233,"../../hol-light/fusion.ml.html"],[1,"clay_blind.ml.html"],[123,"../src/ns_statement.ml.html"],[0,""],[5,"ns_statement_sanity.ml.html"],[248,"../../hol-light/iterate.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[194,"../../hol-light/Library/products.ml.html"],[189,"../../hol-light/Library/grouptheory.ml.html"],[262,"../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,113,11],[1,18,0],[1,22,1],[2,1041,65],[2,1045,66],[3,490,51],[3,492,52],[4,258,42],[4,282,43],[5,91,32],[5,103,33],[6,26,0],[7,531,54],[7,540,55],[7,516,53],[7,577,58],[7,602,59],[7,637,60],[7,645,61],[7,747,65],[7,793,69],[7,812,70],[7,912,73],[7,551,56],[7,961,75],[7,2681,187],[7,2693,188],[7,1283,96],[7,1058,80],[7,1072,81],[7,1106,88],[7,1332,100],[7,1442,104],[7,2740,190],[7,1140,89],[7,1256,95],[8,1992,204],[8,2849,315],[9,2525,311],[9,2533,312],[10,2065,329],[11,1786,248],[11,10490,1214],[12,24230,1971],[12,25162,2035],[13,352,46],[13,667,97],[13,1071,155],[14,1177,141],[3,573,63],[15,749,71]];window.HOLDOC_SETS=[[36,37,38,39,40,41,42,43,44,45,46,47,48]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

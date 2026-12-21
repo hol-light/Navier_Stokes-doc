@@ -1,0 +1,364 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audit/clay_blind.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">audit/clay_blind.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/clay_blind.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (44)</summary><ul class="outline"><li class="k-definition"><a href="#L41" title="clay_blind_has_pd3">clay_blind_has_pd3</a></li>
+<li class="k-constant"><a href="#L42" title="clay_blind_has_pd3">clay_blind_has_pd3</a></li>
+<li class="k-definition"><a href="#L45" title="clay_blind_pd3">clay_blind_pd3</a></li>
+<li class="k-constant"><a href="#L46" title="clay_blind_pd3">clay_blind_pd3</a></li>
+<li class="k-definition"><a href="#L57" title="clay_blind_smooth3">clay_blind_smooth3</a></li>
+<li class="k-constant"><a href="#L58" title="clay_blind_smooth3">clay_blind_smooth3</a></li>
+<li class="k-definition"><a href="#L66" title="clay_blind_smooth3_field">clay_blind_smooth3_field</a></li>
+<li class="k-constant"><a href="#L67" title="clay_blind_smooth3_field">clay_blind_smooth3_field</a></li>
+<li class="k-definition"><a href="#L74" title="clay_blind_vpd3">clay_blind_vpd3</a></li>
+<li class="k-constant"><a href="#L75" title="clay_blind_vpd3">clay_blind_vpd3</a></li>
+<li class="k-definition"><a href="#L80" title="clay_blind_div_free3">clay_blind_div_free3</a></li>
+<li class="k-constant"><a href="#L81" title="clay_blind_div_free3">clay_blind_div_free3</a></li>
+<li class="k-definition"><a href="#L98" title="clay_blind_has_pd">clay_blind_has_pd</a></li>
+<li class="k-constant"><a href="#L99" title="clay_blind_has_pd">clay_blind_has_pd</a></li>
+<li class="k-definition"><a href="#L104" title="clay_blind_pd">clay_blind_pd</a></li>
+<li class="k-constant"><a href="#L105" title="clay_blind_pd">clay_blind_pd</a></li>
+<li class="k-definition"><a href="#L123" title="clay_blind_smooth">clay_blind_smooth</a></li>
+<li class="k-constant"><a href="#L124" title="clay_blind_smooth">clay_blind_smooth</a></li>
+<li class="k-definition"><a href="#L133" title="clay_blind_smooth_field">clay_blind_smooth_field</a></li>
+<li class="k-constant"><a href="#L134" title="clay_blind_smooth_field">clay_blind_smooth_field</a></li>
+<li class="k-definition"><a href="#L141" title="clay_blind_vpd">clay_blind_vpd</a></li>
+<li class="k-constant"><a href="#L142" title="clay_blind_vpd">clay_blind_vpd</a></li>
+<li class="k-definition"><a href="#L155" title="clay_blind_momentum">clay_blind_momentum</a></li>
+<li class="k-constant"><a href="#L156" title="clay_blind_momentum">clay_blind_momentum</a></li>
+<li class="k-definition"><a href="#L164" title="clay_blind_incompressible">clay_blind_incompressible</a></li>
+<li class="k-constant"><a href="#L165" title="clay_blind_incompressible">clay_blind_incompressible</a></li>
+<li class="k-definition"><a href="#L168" title="clay_blind_initial_condition">clay_blind_initial_condition</a></li>
+<li class="k-constant"><a href="#L169" title="clay_blind_initial_condition">clay_blind_initial_condition</a></li>
+<li class="k-definition"><a href="#L187" title="clay_blind_initial_decay">clay_blind_initial_decay</a></li>
+<li class="k-constant"><a href="#L188" title="clay_blind_initial_decay">clay_blind_initial_decay</a></li>
+<li class="k-definition"><a href="#L192" title="clay_blind_force_decay">clay_blind_force_decay</a></li>
+<li class="k-constant"><a href="#L193" title="clay_blind_force_decay">clay_blind_force_decay</a></li>
+<li class="k-definition"><a href="#L210" title="clay_blind_bounded_energy">clay_blind_bounded_energy</a></li>
+<li class="k-constant"><a href="#L211" title="clay_blind_bounded_energy">clay_blind_bounded_energy</a></li>
+<li class="k-definition"><a href="#L230" title="clay_blind_periodic_data">clay_blind_periodic_data</a></li>
+<li class="k-constant"><a href="#L231" title="clay_blind_periodic_data">clay_blind_periodic_data</a></li>
+<li class="k-definition"><a href="#L236" title="clay_blind_force_time_decay">clay_blind_force_time_decay</a></li>
+<li class="k-constant"><a href="#L237" title="clay_blind_force_time_decay">clay_blind_force_time_decay</a></li>
+<li class="k-definition"><a href="#L243" title="clay_blind_periodic_solution">clay_blind_periodic_solution</a></li>
+<li class="k-constant"><a href="#L244" title="clay_blind_periodic_solution">clay_blind_periodic_solution</a></li>
+<li class="k-definition"><a href="#L257" title="CLAY_BLIND_C">CLAY_BLIND_C</a></li>
+<li class="k-constant"><a href="#L258" title="CLAY_BLIND_C">CLAY_BLIND_C</a></li>
+<li class="k-definition"><a href="#L281" title="CLAY_BLIND_D">CLAY_BLIND_D</a></li>
+<li class="k-constant"><a href="#L282" title="CLAY_BLIND_D">CLAY_BLIND_D</a></li></ul></details>
+<details><summary>Loads (0)</summary><ul></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="make.ml.html">audit/make.ml</a></li><li><a href="ns_clay_equiv.ml.html">audit/ns_clay_equiv.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="294"></pre><pre class="src"><a s=0>type_invention_error</a> := <k>true</k>;;
+
+<c>(* ========================================================================= *)</c>
+<c>(* An independent (blind) formalization of the Clay Millennium problem      *)</c>
+<c>(* statements (C) and (D), breakdown of Navier-Stokes solutions on R^3 and  *)</c>
+<c>(* on R^3/Z^3, written from the official problem description alone:         *)</c>
+<c>(*   C. L. Fefferman, Existence and smoothness of the Navier-Stokes          *)</c>
+<c>(*   equation, Clay Mathematics Institute, including its errata.             *)</c>
+<c>(* Equation numbers (1) to (11) refer to that text.                          *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Conventions.                                                              *)</c>
+<c>(*  - The text fixes n = 3: points of R^3 are x:real^3, times are t:real.    *)</c>
+<c>(*  - Fields on R^3 x [0,oo) are curried. A scalar field (the pressure) has  *)</c>
+<c>(*    type real^3-&gt;real-&gt;real, a vector field (velocity, force) has type     *)</c>
+<c>(*    real^3-&gt;real-&gt;real^3, with components u x t$i for i = 1,2,3. HOL       *)</c>
+<c>(*    functions are total; the values at times t &lt; 0 are junk and none of    *)</c>
+<c>(*    the conditions below looks at them.                                    *)</c>
+<c>(*  - Space-time coordinate directions are coded by numbers k &lt;= 3:          *)</c>
+<c>(*    k = 1,2,3 is the space coordinate x_k, and k = 0 is the time t         *)</c>
+<c>(*    (as in the physics convention x_0 = t).                                *)</c>
+<c>(*  - Iterated partial derivatives are indexed by finite sequences w of      *)</c>
+<c>(*    directions: ITLIST D [k1;k2;...;kr] h is D k1 (D k2 (... (D kr h))).   *)</c>
+<c>(*    For a smooth function the result only depends on how often each        *)</c>
+<c>(*    direction occurs in w (symmetry of mixed partials), so quantifying     *)</c>
+<c>(*    over all sequences w is the same as quantifying over all multi-indices *)</c>
+<c>(*    alpha of the text, with d_x^alpha given by any w that contains         *)</c>
+<c>(*    alpha_i copies of i.                                                   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Partial derivatives of functions on R^3.                                  *)</c>
+<c>(* clay_blind_has_pd3 i g d x: the partial derivative of g : R^3 -&gt; R in the *)</c>
+<c>(* direction e_i = basis i exists at x and equals d, i.e. the function       *)</c>
+<c>(* s |-&gt; g(x + s e_i) has (two-sided) derivative d at s = 0.                 *)</c>
+<c>(* clay_blind_pd3 i g is that partial derivative as a function. Its value is *)</c>
+<c>(* unspecified where the derivative does not exist; it is only ever applied  *)</c>
+<c>(* to functions that are required to be smooth, where it is the genuine      *)</c>
+<c>(* derivative (the derivative of a real function at a point is unique).      *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=1>clay_blind_has_pd3</d> = <m c=0>new_definition</m>
+ <t>`<d s=4>clay_blind_has_pd3</d> (i:num) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) (d:<a s=5>real</a>) (x:<a s=5>real</a>^3) &lt;=&gt;
+    ((\<v>s</v>. g(x <m c=1>+</m> <v>s</v> <a s=9>%</a> <a s=10>basis</a> i)) <a s=11>has_real_derivative</a> d) (<a s=12>atreal</a> (<m c=2>&amp;</m>0))`</t>;;
+
+<k>let</k> <d s=15>clay_blind_pd3</d> = <m c=0>new_definition</m>
+ <t>`<d s=16>clay_blind_pd3</d> (i:num) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) (x:<a s=5>real</a>^3) =
+    @<v>d</v>. <a s=4>clay_blind_has_pd3</a> i g <v>d</v> x`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* C-infinity on R^3 (used for the initial data u0): along every finite      *)</c>
+<c>(* sequence w of coordinate directions in 1..3 the iterated partial          *)</c>
+<c>(* derivative is continuous on R^3, and all its first partial derivatives    *)</c>
+<c>(* exist at every point. Hence partial derivatives of all orders exist and   *)</c>
+<c>(* are continuous, which is the usual definition of C-infinity(R^3).         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=17>clay_blind_smooth3</d> = <m c=0>new_definition</m>
+ <t>`<d s=18>clay_blind_smooth3</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) &lt;=&gt;
+    <a s=19>!</a><v>w</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>w</v>
+        <a s=25>==&gt;</a> (<a s=26>lift</a> <a s=27>o</a> <a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> <v>w</v> g) <a s=29>continuous_on</a> (:<a s=5>real</a>^3) <a s=24>/\</a>
+            (<a s=19>!</a><v>i</v> <v>x</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
+                   <a s=25>==&gt;</a> <a s=30>?</a><v>d</v>. <a s=4>clay_blind_has_pd3</a> <v>i</v> (<a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> <v>w</v> g) <v>d</v> <v>x</v>)`</t>;;
+
+<c>(* A vector field on R^3 is smooth when its three components are.           *)</c>
+
+<k>let</k> <d s=31>clay_blind_smooth3_field</d> = <m c=0>new_definition</m>
+ <t>`<d s=32>clay_blind_smooth3_field</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=25>==&gt;</a> <a s=18>clay_blind_smooth3</a> (\<v>x</v>. g <v>x</v><a s=33>$</a><v>i</v>)`</t>;;
+
+<c>(* The iterated derivative along w of a vector field on R^3, taken           *)</c>
+<c>(* componentwise; this is the vector d_x^alpha u0(x) whose Euclidean norm    *)</c>
+<c>(* appears in (4).                                                           *)</c>
+
+<k>let</k> <d s=34>clay_blind_vpd3</d> = <m c=0>new_definition</m>
+ <t>`<d s=35>clay_blind_vpd3</d> (w:num list) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (x:<a s=5>real</a>^3) =
+    (<a s=36>lambda</a> <v>i</v>. <a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> w (\<v>y</v>. g <v>y</v><a s=33>$</a><v>i</v>) x):<a s=5>real</a>^3`</t>;;
+
+<c>(* Divergence-free vector field on R^3: div u0 = 0 everywhere.               *)</c>
+
+<k>let</k> <d s=37>clay_blind_div_free3</d> = <m c=0>new_definition</m>
+ <t>`<d s=38>clay_blind_div_free3</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>x</v>. <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>i</v>. <a s=16>clay_blind_pd3</a> <v>i</v> (\<v>y</v>. g <v>y</v><a s=33>$</a><v>i</v>) <v>x</v>) = <m c=2>&amp;</m>0`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Partial derivatives of functions on R^3 x [0,oo).                         *)</c>
+<c>(* clay_blind_has_pd k h d x t, for a point (x,t) with t &gt;= 0:               *)</c>
+<c>(*  - k = 0: the time derivative of h at (x,t) exists and equals d. It is    *)</c>
+<c>(*    taken within [0,oo), so at t = 0 it is the one-sided derivative from   *)</c>
+<c>(*    the right (the only one that makes sense on R^3 x [0,oo)); for t &gt; 0   *)</c>
+<c>(*    it is the ordinary two-sided derivative.                               *)</c>
+<c>(*  - k = 1,2,3: the partial derivative in x_k, taken in the slice at the    *)</c>
+<c>(*    fixed time t (two-sided, also at t = 0).                               *)</c>
+<c>(* clay_blind_pd k h is that derivative as a function (unspecified where it  *)</c>
+<c>(* does not exist; it is unique where it exists, also at t = 0, since every  *)</c>
+<c>(* t &gt;= 0 is a limit point of [0,oo)).                                       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=41>clay_blind_has_pd</d> = <m c=0>new_definition</m>
+ <t>`<d s=42>clay_blind_has_pd</d> (k:num) (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (d:<a s=5>real</a>) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) &lt;=&gt;
+    if k = 0
+    then ((\<v>s</v>. h x <v>s</v>) <a s=11>has_real_derivative</a> d) (<a s=12>atreal</a> t <a s=43>within</a> {s | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> s})
+    else <a s=4>clay_blind_has_pd3</a> k (\<v>y</v>. h <v>y</v> t) d x`</t>;;
+
+<k>let</k> <d s=44>clay_blind_pd</d> = <m c=0>new_definition</m>
+ <t>`<d s=45>clay_blind_pd</d> (k:num) (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) =
+    @<v>d</v>. <a s=42>clay_blind_has_pd</a> k h <v>d</v> x t`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* C-infinity on R^3 x [0,oo), as in (6) and (11). Along every finite        *)</c>
+<c>(* sequence w of space-time directions the iterated partial derivative is    *)</c>
+<c>(* jointly continuous in (x,t) on the closed set R^3 x [0,oo), and all its   *)</c>
+<c>(* first partial derivatives exist at every point of R^3 x [0,oo), the time  *)</c>
+<c>(* derivative being one-sided at t = 0.                                      *)</c>
+<c>(* Reading of the text: C-infinity up to the boundary t = 0. This is         *)</c>
+<c>(* equivalent to (a) h is C-infinity on R^3 x (0,oo) and every partial       *)</c>
+<c>(* derivative extends continuously to R^3 x [0,oo), and, by the Seeley       *)</c>
+<c>(* extension theorem, to (b) h is the restriction of a C-infinity function   *)</c>
+<c>(* on R^3 x R. The continuity is the joint continuity of the uncurried       *)</c>
+<c>(* function on the subset (:real^3) PCROSS {lift t | &amp;0 &lt;= t} of             *)</c>
+<c>(* real^(3,1)finite_sum, i.e. R^3 x [0,oo).                                  *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=46>clay_blind_smooth</d> = <m c=0>new_definition</m>
+ <t>`<d s=47>clay_blind_smooth</d> (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) &lt;=&gt;
+    <a s=19>!</a><v>w</v>. <a s=20>ALL</a> (\<v>k</v>. <v>k</v> <m c=3>&lt;=</m> 3) <v>w</v>
+        <a s=25>==&gt;</a> (\<v>z</v>. <a s=26>lift</a>(<a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> <v>w</v> h (<a s=48>fstcart</a> <v>z</v>) (<a s=49>drop</a>(<a s=50>sndcart</a> <v>z</v>))))
+              <a s=29>continuous_on</a> ((:<a s=5>real</a>^3) <a s=51>PCROSS</a> {<a s=26>lift</a> t | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> t}) <a s=24>/\</a>
+            (<a s=19>!</a><v>k</v> <v>x</v> <v>t</v>. <v>k</v> <m c=3>&lt;=</m> 3 <a s=24>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                     <a s=25>==&gt;</a> <a s=30>?</a><v>d</v>. <a s=42>clay_blind_has_pd</a> <v>k</v> (<a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> <v>w</v> h) <v>d</v> <v>x</v> <v>t</v>)`</t>;;
+
+<c>(* A vector field on R^3 x [0,oo) is smooth when its three components are.  *)</c>
+
+<k>let</k> <d s=52>clay_blind_smooth_field</d> = <m c=0>new_definition</m>
+ <t>`<d s=53>clay_blind_smooth_field</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=25>==&gt;</a> <a s=47>clay_blind_smooth</a> (\<v>x</v> <v>t</v>. u <v>x</v> <v>t</v><a s=33>$</a><v>i</v>)`</t>;;
+
+<c>(* The iterated derivative along w of a vector field on R^3 x [0,oo), taken  *)</c>
+<c>(* componentwise; with w = APPEND a (REPLICATE m 0) it is the vector         *)</c>
+<c>(* d_x^alpha d_t^m f(x,t) of (5) and (9).                                    *)</c>
+
+<k>let</k> <d s=54>clay_blind_vpd</d> = <m c=0>new_definition</m>
+ <t>`<d s=55>clay_blind_vpd</d> (w:num list) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) =
+    (<a s=36>lambda</a> <v>i</v>. <a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> w (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) x t):<a s=5>real</a>^3`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The Navier-Stokes system with viscosity nu and force f, for the unknown   *)</c>
+<c>(* velocity u and pressure p, on R^3 x [0,oo) (x in R^3, t &gt;= 0, including   *)</c>
+<c>(* t = 0 with the one-sided time derivative, as the text says t &gt;= 0).       *)</c>
+<c>(* (1) du_i/dt + sum_j u_j du_i/dx_j = nu Laplacian(u_i) - dp/dx_i + f_i,    *)</c>
+<c>(*     for i = 1,2,3, the Laplacian being sum_j d^2/dx_j^2.                  *)</c>
+<c>(* (2) div u = sum_i du_i/dx_i = 0.                                          *)</c>
+<c>(* (3) u(x,0) = u0(x) for x in R^3.                                          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=56>clay_blind_momentum</d> = <m c=0>new_definition</m>
+ <t>`<d s=57>clay_blind_momentum</d> (nu:<a s=5>real</a>) (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3)
+                      (p:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>x</v> <v>t</v> <v>i</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=24>/\</a> 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
+            <a s=25>==&gt;</a> <a s=45>clay_blind_pd</a> 0 (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v> <m c=1>+</m>
+                <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>j</v>. u <v>x</v> <v>t</v><a s=33>$</a><v>j</v> <m c=4>*</m> <a s=45>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v>) =
+                nu <m c=4>*</m> <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>j</v>. <a s=45>clay_blind_pd</a> <v>j</v> (<a s=45>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>)) <v>x</v> <v>t</v>) <m c=5>-</m>
+                <a s=45>clay_blind_pd</a> <v>i</v> p <v>x</v> <v>t</v> <m c=1>+</m> f <v>x</v> <v>t</v><a s=33>$</a><v>i</v>`</t>;;
+
+<k>let</k> <d s=65>clay_blind_incompressible</d> = <m c=0>new_definition</m>
+ <t>`<d s=66>clay_blind_incompressible</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=25>==&gt;</a> <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>i</v>. <a s=45>clay_blind_pd</a> <v>i</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v>) = <m c=2>&amp;</m>0`</t>;;
+
+<k>let</k> <d s=67>clay_blind_initial_condition</d> = <m c=0>new_definition</m>
+ <t>`<d s=68>clay_blind_initial_condition</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>x</v>. u <v>x</v> (<m c=2>&amp;</m>0) = u0 <v>x</v>`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Conditions on the data in the R^3 case.                                   *)</c>
+<c>(* (4) |d_x^alpha u0(x)| &lt;= C_alphaK (1 + |x|)^(-K) on R^3, any alpha, K.     *)</c>
+<c>(* (5) |d_x^alpha d_t^m f(x,t)| &lt;= C_alphamK (1 + |x| + t)^(-K) on           *)</c>
+<c>(*     R^3 x [0,oo), any alpha, m, K.                                        *)</c>
+<c>(* |.| is the Euclidean norm (on R^3 for vector-valued quantities). The      *)</c>
+<c>(* exponent K ranges over the natural numbers: since 1 + |x| &gt;= 1, a bound   *)</c>
+<c>(* for one K implies the bounds for all real exponents up to K, so this is   *)</c>
+<c>(* the same as letting K range over all reals (or all positive reals). The   *)</c>
+<c>(* constant C may depend on alpha, m and K but not on x or t. The spatial    *)</c>
+<c>(* multi-index alpha is given by a sequence a of directions in 1..3 (see     *)</c>
+<c>(* Conventions), and d_t^m is the sequence REPLICATE m 0 of m time           *)</c>
+<c>(* directions, applied first as in d_x^alpha d_t^m.                          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=69>clay_blind_initial_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=70>clay_blind_initial_decay</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>a</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+           <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v>. <a s=71>norm</a>(<a s=35>clay_blind_vpd3</a> <v>a</v> u0 <v>x</v>) <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=71>norm</a> <v>x</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
+
+<k>let</k> <d s=77>clay_blind_force_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=78>clay_blind_force_decay</d> (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+             <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                           <a s=25>==&gt;</a> <a s=71>norm</a>(<a s=55>clay_blind_vpd</a> (<a s=79>APPEND</a> <v>a</v> (<a s=80>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
+                               <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=71>norm</a> <v>x</v> <m c=1>+</m> <v>t</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* (7) Bounded energy: there is a constant C with                            *)</c>
+<c>(*     integral over R^3 of |u(x,t)|^2 dx &lt; C for all t &gt;= 0.                *)</c>
+<c>(* The integral is the Lebesgue integral of the nonnegative function         *)</c>
+<c>(* x |-&gt; |u(x,t)|^2. It is required to be finite (absolutely_integrable_on   *)</c>
+<c>(* is Lebesgue integrability; for a nonnegative function it is the same as   *)</c>
+<c>(* integrable_on) and its value (the HOL integral, which agrees with the     *)</c>
+<c>(* Lebesgue integral for such functions) is below C. C is one constant for   *)</c>
+<c>(* all t (it may depend on the solution).                                    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=81>clay_blind_bounded_energy</d> = <m c=0>new_definition</m>
+ <t>`<d s=82>clay_blind_bounded_energy</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=30>?</a><v>C</v>. <a s=19>!</a><v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+            <a s=25>==&gt;</a> (\<v>x</v>. <a s=26>lift</a>(<a s=71>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2)) <a s=83>absolutely_integrable_on</a> (:<a s=5>real</a>^3) <a s=24>/\</a>
+                <a s=49>drop</a>(<a s=84>integral</a> (:<a s=5>real</a>^3) (\<v>x</v>. <a s=26>lift</a>(<a s=71>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2))) <m c=8>&lt;</m> <v>C</v>`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The periodic setting, e_j = basis j the j-th unit vector of R^3.          *)</c>
+<c>(* (8) u0(x + e_j) = u0(x) and f(x + e_j,t) = f(x,t), 1 &lt;= j &lt;= 3, for all   *)</c>
+<c>(*     x in R^3 and t &gt;= 0 (f lives on R^3 x [0,oo)).                        *)</c>
+<c>(* (9) |d_x^alpha d_t^m f(x,t)| &lt;= C_alphamK (1 + |t|)^(-K) on               *)</c>
+<c>(*     R^3 x [0,oo), any alpha, m, K (conventions as for (5)).               *)</c>
+<c>(* (10) u(x,t) = u(x + e_j,t) on R^3 x [0,oo), 1 &lt;= j &lt;= 3, together with    *)</c>
+<c>(*     the condition p(x + e_j,t) = p(x,t) of the errata. The errata asks    *)</c>
+<c>(*     for this pressure condition to be made explicit in (8); since it      *)</c>
+<c>(*     constrains the unknown p, it can only be a requirement on solutions,  *)</c>
+<c>(*     so it is added to the solution conditions (10). (The other erratum,   *)</c>
+<c>(*     a sign correction of the weak formulation, does not affect (C), (D).) *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=88>clay_blind_periodic_data</d> = <m c=0>new_definition</m>
+ <t>`<d s=89>clay_blind_periodic_data</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>j</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=24>/\</a> <v>j</v> <m c=3>&lt;=</m> 3
+        <a s=25>==&gt;</a> (<a s=19>!</a><v>x</v>. u0(<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) = u0 <v>x</v>) <a s=24>/\</a>
+            (<a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=25>==&gt;</a> f (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> = f <v>x</v> <v>t</v>)`</t>;;
+
+<k>let</k> <d s=90>clay_blind_force_time_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=91>clay_blind_force_time_decay</d> (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+             <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                           <a s=25>==&gt;</a> <a s=71>norm</a>(<a s=55>clay_blind_vpd</a> (<a s=79>APPEND</a> <v>a</v> (<a s=80>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
+                               <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <m c=9>abs</m> <v>t</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
+
+<k>let</k> <d s=94>clay_blind_periodic_solution</d> = <m c=0>new_definition</m>
+ <t>`<d s=95>clay_blind_periodic_solution</d> (p:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
+    <a s=19>!</a><v>j</v> <v>x</v> <v>t</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=24>/\</a> <v>j</v> <m c=3>&lt;=</m> 3 <a s=24>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+            <a s=25>==&gt;</a> u <v>x</v> <v>t</v> = u (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> <a s=24>/\</a> p (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> = p <v>x</v> <v>t</v>`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* (C) Breakdown of Navier-Stokes solutions on R^3. Take nu &gt; 0 and n = 3.   *)</c>
+<c>(* Then there exist a smooth, divergence-free vector field u0 on R^3 and a   *)</c>
+<c>(* smooth f on R^3 x [0,oo), satisfying (4), (5), for which there exist no   *)</c>
+<c>(* solutions (p,u) of (1), (2), (3), (6), (7) on R^3 x [0,oo).               *)</c>
+<c>(* The viscosity nu &gt; 0 is arbitrary: the statement is for every nu &gt; 0,     *)</c>
+<c>(* and the data may depend on nu.                                            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=96>CLAY_BLIND_C</d> = <m c=0>new_definition</m>
+ <t>`<d s=97>CLAY_BLIND_C</d> &lt;=&gt;
+    <a s=19>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
+         <a s=25>==&gt;</a> <a s=30>?</a><v>u0</v> <v>f</v>. <a s=32>clay_blind_smooth3_field</a> <v>u0</v> <a s=24>/\</a>
+                    <a s=38>clay_blind_div_free3</a> <v>u0</v> <a s=24>/\</a>
+                    <a s=53>clay_blind_smooth_field</a> <v>f</v> <a s=24>/\</a>
+                    <a s=70>clay_blind_initial_decay</a> <v>u0</v> <a s=24>/\</a>
+                    <a s=78>clay_blind_force_decay</a> <v>f</v> <a s=24>/\</a>
+                    <a s=98>~</a>(<a s=30>?</a><v>p</v> <v>u</v>. <a s=57>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=24>/\</a>
+                            <a s=66>clay_blind_incompressible</a> <v>u</v> <a s=24>/\</a>
+                            <a s=68>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=24>/\</a>
+                            <a s=47>clay_blind_smooth</a> <v>p</v> <a s=24>/\</a>
+                            <a s=53>clay_blind_smooth_field</a> <v>u</v> <a s=24>/\</a>
+                            <a s=82>clay_blind_bounded_energy</a> <v>u</v>)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* (D) Breakdown of Navier-Stokes solutions on R^3/Z^3. Take nu &gt; 0 and      *)</c>
+<c>(* n = 3. Then there exist a smooth, divergence-free vector field u0 on R^3  *)</c>
+<c>(* and a smooth f on R^3 x [0,oo), satisfying (8), (9), for which there      *)</c>
+<c>(* exist no solutions (p,u) of (1), (2), (3), (10), (11) on R^3 x [0,oo),    *)</c>
+<c>(* where (10) includes the periodicity of p from the errata and (11) is the  *)</c>
+<c>(* smoothness of p and u, as in (6).                                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=99>CLAY_BLIND_D</d> = <m c=0>new_definition</m>
+ <t>`<d s=100>CLAY_BLIND_D</d> &lt;=&gt;
+    <a s=19>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
+         <a s=25>==&gt;</a> <a s=30>?</a><v>u0</v> <v>f</v>. <a s=32>clay_blind_smooth3_field</a> <v>u0</v> <a s=24>/\</a>
+                    <a s=38>clay_blind_div_free3</a> <v>u0</v> <a s=24>/\</a>
+                    <a s=53>clay_blind_smooth_field</a> <v>f</v> <a s=24>/\</a>
+                    <a s=89>clay_blind_periodic_data</a> <v>u0</v> <v>f</v> <a s=24>/\</a>
+                    <a s=91>clay_blind_force_time_decay</a> <v>f</v> <a s=24>/\</a>
+                    <a s=98>~</a>(<a s=30>?</a><v>p</v> <v>u</v>. <a s=57>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=24>/\</a>
+                            <a s=66>clay_blind_incompressible</a> <v>u</v> <a s=24>/\</a>
+                            <a s=68>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=24>/\</a>
+                            <a s=95>clay_blind_periodic_solution</a> <v>p</v> <v>u</v> <a s=24>/\</a>
+                            <a s=47>clay_blind_smooth</a> <v>p</v> <a s=24>/\</a>
+                            <a s=53>clay_blind_smooth_field</a> <v>u</v>)`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[261,"../../hol-light/preterm.ml.html"],[1,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[266,"../../hol-light/realax.ml.html"],[221,"../../hol-light/bool.ml.html"],[250,"../../hol-light/lists.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[276,"../../hol-light/trivia.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[226,"../../hol-light/cart.ml.html"],[248,"../../hol-light/iterate.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"]];window.HOLDOC_SYMBOLS=[[0,27,2],[1,41,0],[2,575,19],[3,150,27],[1,42,22],[4,1556,379],[5,105,570],[6,49,270],[7,2659,1253],[7,80,1240],[7,1837,1246],[8,2810,1420],[8,1391,1416],[5,87,568],[9,397,242],[1,45,1],[1,46,23],[1,57,2],[1,58,24],[10,244,70],[11,66,159],[5,75,564],[6,274,273],[12,44795,2797],[10,98,68],[10,159,69],[7,3807,1269],[13,19,17],[11,74,161],[14,6521,2543],[10,326,71],[1,66,3],[1,67,25],[15,116,107],[1,74,4],[1,75,26],[15,127,108],[1,80,5],[1,81,27],[16,2070,351],[16,19,341],[1,98,6],[1,99,28],[12,10781,2710],[1,104,7],[1,105,29],[1,123,8],[1,124,30],[15,185,110],[7,3810,1270],[15,188,111],[15,551,113],[1,133,9],[1,134,31],[1,141,10],[1,142,32],[1,155,11],[1,156,33],[5,130,572],[6,146,271],[4,54,373],[5,122,571],[9,1764,255],[6,842,281],[7,2662,1254],[1,164,12],[1,165,34],[1,168,13],[1,169,35],[1,187,14],[1,188,36],[7,411,1243],[9,1783,261],[4,62,375],[5,173,577],[9,1779,260],[4,65,376],[1,192,15],[1,193,37],[11,35,151],[11,58,157],[1,210,16],[1,211,38],[17,9573,939],[17,1717,932],[5,78,565],[9,1767,256],[6,278,274],[1,230,17],[1,231,39],[1,236,18],[1,237,40],[5,142,573],[9,1776,259],[1,243,19],[1,244,41],[1,257,20],[1,258,42],[10,429,74],[1,281,21],[1,282,43]];window.HOLDOC_SETS=[[2,3],[6,7,8],[13,14],[21,22,23],[58,59,60],[61,62,63,64],[72,73],[74,75,76],[85,86,87],[92,93]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>check.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">Navier_Stokes</a>
+<span class="path">check.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/check.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-value"><a href="#L18" title="ns_check">ns_check</a></li></ul></details>
+<details open><summary>Loads (1)</summary><ul><li><a href="make.ml.html">make.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="33"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Load the development and print its main results.  Each headline theorem  *)</c>
+<c>(* must have no hypotheses and conclude exactly its statement constant, and *)</c>
+<c>(* the only axioms must be HOL Light's three standard ones (ETA_AX,         *)</c>
+<c>(* SELECT_AX, INFINITY_AX).                                                  *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>loadt</a> <a href="make.ml.html"><g>"make.ml"</g></a>;;
+
+<a s=1>NS_BREAKDOWN_PERIODIC</a>;;
+<a s=2>NS_BREAKDOWN_R3</a>;;
+<a s=3>NS_THEOREM_1_1_FULL</a>;;
+<a s=4>NS_THEOREM_1_1</a>;;
+<a s=5>NS_THEOREM_3_1_HEAT</a>;;
+<a s=6>NS_THEOREM_3_1</a>;;
+<a s=7>NS_HEAT_SWIRL_PDE</a>;;
+
+<k>let</k> <d s=8>ns_check</d> (name,th,stmt) =
+  Printf.printf <g>"%-22s hypotheses %d  conclusion is %s: %b\n"</g>
+    <a href="#L18">name</a> (List.length (<a s=9>hyp</a> <a href="#L18">th</a>)) <a href="#L18">stmt</a> (<a s=10>concl</a> <a href="#L18">th</a> = <a s=11>mk_const</a>(<a href="#L18">stmt</a>,[]));;
+
+List.iter <a s=8>ns_check</a>
+  [<g>"NS_BREAKDOWN_PERIODIC"</g>, <a s=1>NS_BREAKDOWN_PERIODIC</a>, <g>"NS_BREAKDOWN_PERIODIC_STATEMENT"</g>;
+   <g>"NS_BREAKDOWN_R3"</g>, <a s=2>NS_BREAKDOWN_R3</a>, <g>"NS_BREAKDOWN_R3_STATEMENT"</g>;
+   <g>"NS_THEOREM_1_1_FULL"</g>, <a s=3>NS_THEOREM_1_1_FULL</a>, <g>"NS_THEOREM_1_1_FULL_STATEMENT"</g>;
+   <g>"NS_THEOREM_1_1"</g>, <a s=4>NS_THEOREM_1_1</a>, <g>"NS_THEOREM_1_1_STATEMENT"</g>;
+   <g>"NS_THEOREM_3_1_HEAT"</g>, <a s=5>NS_THEOREM_3_1_HEAT</a>, <g>"NS_THEOREM_3_1_HEAT_STATEMENT"</g>;
+   <g>"NS_THEOREM_3_1"</g>, <a s=6>NS_THEOREM_3_1</a>, <g>"NS_THEOREM_3_1_STATEMENT"</g>];;
+
+Printf.printf <g>"NS_HEAT_SWIRL_PDE      hypotheses %d\n"</g> (List.length (<a s=9>hyp</a> <a s=7>NS_HEAT_SWIRL_PDE</a>));;
+Printf.printf <g>"AXIOMS_COUNT %d\n"</g> (List.length (<a s=12>axioms</a>()));;
+List.iter (<k>fun</k> <m c=0>th</m> -&gt; print_string (<g>"AXIOM "</g> ^ <a s=26>string_of_term</a> (<a s=10>concl</a> <m c=0>th</m>) ^ <g>"\n"</g>)) (<a s=12>axioms</a>());;
+print_string <g>"NAVIER_STOKES_CHECK_DONE\n"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../hol-light/hol_loader.ml.html"],[23,"src/ns_grand_final.ml.html"],[164,"src/ns_thm11_full.ml.html"],[167,"src/ns_thm31_heat.ml.html"],[6,""],[233,"../hol-light/fusion.ml.html"],[248,"../hol-light/iterate.ml.html"],[216,"../hol-light/Multivariate/transcendentals.ml.html"],[198,"../hol-light/Multivariate/complex_algebra.ml.html"],[217,"../hol-light/Multivariate/vectors.ml.html"],[215,"../hol-light/Multivariate/topology.ml.html"],[194,"../hol-light/Library/products.ml.html"],[189,"../hol-light/Library/grouptheory.ml.html"],[262,"../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,113,11],[1,20,0],[1,24,1],[2,17,0],[1,28,2],[3,166,3],[1,32,3],[3,297,10],[4,18,0],[5,490,51],[5,492,52],[5,259,25],[5,573,63],[6,1992,204],[6,2849,315],[7,2525,311],[7,2533,312],[8,2065,329],[9,1786,248],[9,10490,1214],[10,24230,1971],[10,25162,2035],[11,352,46],[11,667,97],[11,1071,155],[12,1177,141],[13,749,71]];window.HOLDOC_SETS=[[13,14,15,16,17,18,19,20,21,22,23,24,25]];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

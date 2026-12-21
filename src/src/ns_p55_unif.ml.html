@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_p55_unif.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_p55_unif.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_p55_unif.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-definition"><a href="#L15" title="ns_p55l52_unif">ns_p55l52_unif</a></li>
+<li class="k-constant"><a href="#L16" title="ns_p55l52_unif">ns_p55l52_unif</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_p55_base.ml.html">src/ns_p55_base.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_p55_l51u.ml.html">src/ns_p55_l51u.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="25"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_p55_unif: the uniformity predicate of the inner profiles,         *)</c>
+<c>(* identical to the definition in ns_p55_l52, so that Lemma 5.1 can export   *)</c>
+<c>(* it: Lemma 5.2 needs this parameter regularity of the profiles of Lemma    *)</c>
+<c>(* 5.1, so the interface of Prop 5.5 carries it.  Loading both this unit and *)</c>
+<c>(* ns_p55_l52 is a benign redefinition.                                      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_p55_base.ml.html"><g>"src/ns_p55_base.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>ns_p55l52_unif</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>ns_p55l52_unif</d> a (Fi:num-&gt;<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (Ui:num-&gt;<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) &lt;=&gt;
+    <a s=8>!</a><v>n</v>. 1 <m c=1>&lt;=</m> <v>n</v>
+        <a s=12>==&gt;</a> (<a s=13>?</a><v>d</v>. <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>d</v> <a s=19>/\</a>
+                 <a s=20>smooth_map_on</a> {w:<a s=7>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=23>$</a>1 <a s=19>/\</a> w<a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(w<a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Fi <v>n</v>) <a s=19>/\</a>
+                 <a s=20>smooth_map_on</a> {w:<a s=7>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=23>$</a>1 <a s=19>/\</a> w<a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(w<a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Ui <v>n</v>)) <a s=19>/\</a>
+            (<a s=8>!</a><v>l</v>. <a s=29>ALL</a> (\<v>i</v>. 1 <m c=1>&lt;=</m> <v>i</v> <a s=19>/\</a> <v>i</v> <m c=1>&lt;=</m> 2) <v>l</v>
+                 <a s=12>==&gt;</a> <a s=13>?</a><v>M</v>. <a s=8>!</a><v>w</v>. <m c=2>&amp;</m>0 <m c=1>&lt;=</m> <v>w</v><a s=23>$</a>1 <a s=19>/\</a> <v>w</v><a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(<v>w</v><a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1
+                             <a s=12>==&gt;</a> <a s=30>norm</a>(<a s=31>iterated_partial</a> <v>l</v> (Fi <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v> <a s=19>/\</a>
+                                 <a s=30>norm</a>(<a s=31>iterated_partial</a> <v>l</v> (Ui <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v>)`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[41,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[120,"ns_smooth.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[226,"../../hol-light/cart.ml.html"],[250,"../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,15,0],[4,575,19],[5,150,27],[3,16,1],[6,1556,379],[7,244,70],[8,75,564],[9,274,273],[10,44795,2797],[7,159,69],[7,326,71],[8,87,568],[1,397,242],[8,78,565],[1,1767,256],[9,278,274],[7,98,68],[11,897,113],[8,95,569],[12,2656,1252],[13,116,107],[8,173,577],[1,1779,260],[6,65,376],[8,142,573],[1,1776,259],[14,66,159],[12,411,1243],[11,2059,116]];window.HOLDOC_SETS=[[4,5],[9,10,11],[14,15],[16,17,18],[21,22],[24,25,26],[27,28]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

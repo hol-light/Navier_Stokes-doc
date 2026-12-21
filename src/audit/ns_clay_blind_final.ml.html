@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>audit/ns_clay_blind_final.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">audit/ns_clay_blind_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/audit/ns_clay_blind_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-theorem"><a href="#L18" title="CLAY_BLIND_C_PROVED">CLAY_BLIND_C_PROVED</a></li>
+<li class="k-theorem"><a href="#L22" title="CLAY_BLIND_D_PROVED">CLAY_BLIND_D_PROVED</a></li></ul></details>
+<details open><summary>Loads (2)</summary><ul><li><a href="../src/ns_grand_final.ml.html">src/ns_grand_final.ml</a></li><li><a href="ns_clay_equiv.ml.html">audit/ns_clay_equiv.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="make.ml.html">audit/make.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="25"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_clay_blind_final: the blind formalization of the                 *)</c>
+<c>(* Clay alternatives (C) and (D), clay_blind.ml, written independently from *)</c>
+<c>(* Fefferman's text, as plain theorems:                                     *)</c>
+<c>(*   CLAY_BLIND_C_PROVED : |- CLAY_BLIND_C                                   *)</c>
+<c>(*   CLAY_BLIND_D_PROVED : |- CLAY_BLIND_D                                   *)</c>
+<c>(* from the project's NS_BREAKDOWN_R3 and NS_BREAKDOWN_PERIODIC             *)</c>
+<c>(* (ns_grand_final.ml) and the implications of ns_clay_equiv.ml.            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="../src/ns_grand_final.ml.html"><g>"src/ns_grand_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_clay_equiv.ml.html"><g>"audit/ns_clay_equiv.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>CLAY_BLIND_C_PROVED</d> = <a s=4>prove</a>
+ (<t>`<a s=5>CLAY_BLIND_C</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=7>NS_CLAY_C_IMPLIES_BLIND</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=10>NS_BREAKDOWN_R3</a>);;
+
+<k>let</k> <d s=11>CLAY_BLIND_D_PROVED</d> = <a s=4>prove</a>
+ (<t>`<a s=12>CLAY_BLIND_D</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=13>NS_CLAY_D_IMPLIES_BLIND</a> <a s=8>THEN</a> <a s=9>ACCEPT_TAC</a> <a s=14>NS_BREAKDOWN_PERIODIC</a>);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[3,""],[273,"../../hol-light/tactics.ml.html"],[1,"clay_blind.ml.html"],[4,"ns_clay_equiv.ml.html"],[23,"../src/ns_grand_final.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,18,0],[4,907,115],[5,258,42],[4,582,73],[6,327,29],[4,134,8],[4,337,45],[7,24,1],[3,22,1],[5,282,43],[6,347,30],[7,20,0]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

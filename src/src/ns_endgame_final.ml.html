@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_endgame_final.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_endgame_final.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_endgame_final.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-theorem"><a href="#L27" title="NS_FIXED_FROM_THEOREM_4_6X">NS_FIXED_FROM_THEOREM_4_6X</a></li>
+<li class="k-theorem"><a href="#L53" title="NS_THEOREM_3_1_FROM_THEOREM_4_6X">NS_THEOREM_3_1_FROM_THEOREM_4_6X</a></li>
+<li class="k-theorem"><a href="#L58" title="NS_FINAL_THEOREM_1_1">NS_FINAL_THEOREM_1_1</a></li>
+<li class="k-theorem"><a href="#L62" title="NS_FINAL_PERIODIC">NS_FINAL_PERIODIC</a></li>
+<li class="k-theorem"><a href="#L66" title="NS_FINAL_R3">NS_FINAL_R3</a></li></ul></details>
+<details open><summary>Loads (11)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_sec69_asm.ml.html">src/ns_sec69_asm.ml</a></li><li><a href="ns_p55_asm.ml.html">src/ns_p55_asm.ml</a></li><li><a href="ns_endgame_m3.ml.html">src/ns_endgame_m3.ml</a></li><li><a href="ns_endgame_c.ml.html">src/ns_endgame_c.ml</a></li><li><a href="ns_endgame_thm11.ml.html">src/ns_endgame_thm11.ml</a></li><li><a href="nsr_closure.ml.html">src/nsr_closure.ml</a></li><li><a href="ns_iface46x.ml.html">src/ns_iface46x.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_grand_final.ml.html">src/ns_grand_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="69"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_endgame_final: the top of the whole development.  The Theorem    *)</c>
+<c>(* 4.6 statement NS_THEOREM_4_6X_STATEMENT (Theorem 4.6 together with the   *)</c>
+<c>(* explicit flat weight (6.23), U(0,0) &lt;&gt; 0, the terminal collar (A.12) and  *)</c>
+<c>(* the uniform analytic collar, properties that the subsequent sections use  *)</c>
+<c>(* but that the paper's statement of Theorem 4.6 leaves implicit) implies    *)</c>
+<c>(* Theorem 3.1, Theorem 1.1 and both Clay alternatives (C) and (D).          *)</c>
+<c>(*                                                                           *)</c>
+<c>(* The proofs rest on the component theorems of the Proposition 5.5 layer    *)</c>
+<c>(* (ns_p55_asm), the Sections 6-9 layer (ns_sec69_asm) and the comparison    *)</c>
+<c>(* lemma (nsr_closure).  The only hypothesis of the theorems proved here is  *)</c>
+<c>(* NS_THEOREM_4_6X_STATEMENT.                                                *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_sec69_asm.ml.html"><g>"src/ns_sec69_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_p55_asm.ml.html"><g>"src/ns_p55_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_endgame_m3.ml.html"><g>"src/ns_endgame_m3.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_endgame_c.ml.html"><g>"src/ns_endgame_c.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_endgame_thm11.ml.html"><g>"src/ns_endgame_thm11.ml"</g></a>;;
+<a s=0>needs</a> <a href="nsr_closure.ml.html"><g>"src/nsr_closure.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_iface46x.ml.html"><g>"src/ns_iface46x.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_FIXED_FROM_THEOREM_4_6X</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_4_6X_STATEMENT</a> <a s=6>==&gt;</a> <a s=7>?</a><v>c</v>:ns69ctx. <a s=8>ns69_fixed</a> <v>c</v> <a s=9>/\</a> <a s=10>ns_base_ext_gauge</a> <v>c</v>`</t>,
+  <a s=11>REWRITE_TAC</a>[<a s=12>NS_THEOREM_4_6X_STATEMENT</a>; <a s=13>LEFT_IMP_EXISTS_THM</a>] <a s=14>THEN</a>
+  <a s=15>MAP_EVERY</a> <a s=16>X_GEN_TAC</a>
+   [<t>`h:<a s=17>real</a>`</t>; <t>`lam:<a s=17>real</a>`</t>; <t>`Xa:<a s=17>real</a>`</t>; <t>`Xb:<a s=17>real</a>`</t>; <t>`Xan:<a s=17>real</a>`</t>; <t>`Xv:<a s=17>real</a>`</t>; <t>`cinf:<a s=17>real</a>`</t>; <t>`cpatch:<a s=17>real</a>`</t>;
+    <t>`p1:<a s=17>real</a>`</t>; <t>`p2:<a s=17>real</a>`</t>; <t>`m1:<a s=17>real</a>`</t>; <t>`m2:<a s=17>real</a>`</t>; <t>`Fp:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>; <t>`U:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>;
+    <t>`Pi:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>; <t>`aa:<a s=17>real</a>`</t>; <t>`ab:<a s=17>real</a>`</t>] <a s=14>THEN</a>
+  <a s=18>STRIP_TAC</a> <a s=14>THEN</a>
+  <a s=19>MP_TAC</a>(<a s=20>ISPECL</a> [<t>`h:<a s=17>real</a>`</t>; <t>`lam:<a s=17>real</a>`</t>; <t>`Xa:<a s=17>real</a>`</t>; <t>`Xb:<a s=17>real</a>`</t>; <t>`Xan:<a s=17>real</a>`</t>; <t>`Xv:<a s=17>real</a>`</t>; <t>`cinf:<a s=17>real</a>`</t>;
+                 <t>`cpatch:<a s=17>real</a>`</t>; <t>`p1:<a s=17>real</a>`</t>; <t>`p2:<a s=17>real</a>`</t>; <t>`m1:<a s=17>real</a>`</t>; <t>`m2:<a s=17>real</a>`</t>; <t>`Fp:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>;
+                 <t>`U:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>; <t>`Pi:<a s=17>real</a>^2-&gt;<a s=17>real</a>^1`</t>] <a s=21>NS_P55_BASE_FIELD</a>) <a s=14>THEN</a>
+  <a s=22>ANTS_TAC</a> <a s=23>THENL</a> [<a s=24>ASM_REWRITE_TAC</a>[]; <a s=25>ALL_TAC</a>] <a s=14>THEN</a>
+  <a s=26>DISCH_THEN</a>(<a s=27>X_CHOOSE_THEN</a> <t>`Xplus:<a s=17>real</a>`</t> (<a s=27>X_CHOOSE_THEN</a> <t>`j0:<a s=17>real</a>`</t>
+   (<a s=27>X_CHOOSE_THEN</a> <t>`AB:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^3`</t> (<a s=27>X_CHOOSE_THEN</a> <t>`BB:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^3`</t>
+   (<a s=27>X_CHOOSE_THEN</a> <t>`pB:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^1`</t> (<a s=27>X_CHOOSE_THEN</a> <t>`Tth:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^1`</t>
+   (<a s=27>X_CHOOSE_THEN</a> <t>`Tz:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^1`</t> (<a s=27>X_CHOOSE_THEN</a> <t>`EB:<a s=17>real</a>^(3,1)finite_sum-&gt;<a s=17>real</a>^3`</t>
+   <a s=28>STRIP_ASSUME_TAC</a>)))))))) <a s=14>THEN</a>
+  <a s=29>EXISTS_TAC</a>
+   <t>`(h,lam,Xa,Xb,Xan,Xv,cinf,cpatch,p1,p2,m1,m2,Fp,U,Pi,aa,ab,
+     Xplus,j0,AB,BB,pB,Tth,Tz,EB):ns69ctx`</t> <a s=14>THEN</a>
+  <a s=11>REWRITE_TAC</a>[<a s=30>ns69_fixed</a>; <a s=31>ns_base_ext_gauge</a>] <a s=14>THEN</a> <a s=11>REWRITE_TAC</a> <a s=32>ns69ctx_accessors</a> <a s=14>THEN</a>
+  <a s=24>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=33>REPEAT</a> <a s=34>CONJ_TAC</a> <a s=14>THEN</a>
+  <a s=35>TRY</a>(<a s=29>EXISTS_TAC</a> <t>`c0:<a s=17>real</a>`</t> <a s=14>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=36>NO_TAC</a>) <a s=14>THEN</a>
+  <a s=35>TRY</a>(<a s=29>EXISTS_TAC</a> <t>`Xe:<a s=17>real</a>`</t> <a s=14>THEN</a> <a s=24>ASM_REWRITE_TAC</a>[] <a s=14>THEN</a> <a s=36>NO_TAC</a>) <a s=14>THEN</a>
+  <a s=24>ASM_REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=37>NS_THEOREM_3_1_FROM_THEOREM_4_6X</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_4_6X_STATEMENT</a> <a s=6>==&gt;</a> <a s=38>NS_THEOREM_3_1_STATEMENT</a>`</t>,
+  <a s=26>DISCH_THEN</a>(<a s=19>MP_TAC</a> <a s=39>o</a> <a s=40>MATCH_MP</a> <a s=3>NS_FIXED_FROM_THEOREM_4_6X</a>) <a s=14>THEN</a>
+  <a s=41>MATCH_ACCEPT_TAC</a> <a s=42>NS_SEC69_THEOREM_3_1</a>);;
+
+<k>let</k> <d s=43>NS_FINAL_THEOREM_1_1</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_4_6X_STATEMENT</a> <a s=6>==&gt;</a> <a s=44>NS_THEOREM_1_1_STATEMENT</a>`</t>,
+  <a s=45>MESON_TAC</a>[<a s=37>NS_THEOREM_3_1_FROM_THEOREM_4_6X</a>; <a s=46>NS_THEOREM_1_1_FROM_THEOREM_3_1</a>]);;
+
+<k>let</k> <d s=47>NS_FINAL_PERIODIC</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_4_6X_STATEMENT</a> <a s=6>==&gt;</a> <a s=48>NS_BREAKDOWN_PERIODIC_STATEMENT</a>`</t>,
+  <a s=45>MESON_TAC</a>[<a s=37>NS_THEOREM_3_1_FROM_THEOREM_4_6X</a>; <a s=49>NS_PERIODIC_BREAKDOWN_FROM_THEOREM_3_1</a>]);;
+
+<k>let</k> <d s=50>NS_FINAL_R3</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_4_6X_STATEMENT</a> <a s=6>==&gt;</a> <a s=51>NS_BREAKDOWN_R3_STATEMENT</a>`</t>,
+  <a s=45>MESON_TAC</a>[<a s=37>NS_THEOREM_3_1_FROM_THEOREM_4_6X</a>; <a s=52>NS_R3_BREAKDOWN_FROM_THEOREM_3_1</a>; <a s=53>NS_R3_COMPARISON</a>]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[18,""],[273,"../../hol-light/tactics.ml.html"],[25,"ns_iface46x.ml.html"],[221,"../../hol-light/bool.ml.html"],[118,"ns_sec69_base.ml.html"],[270,"../../hol-light/simp.ml.html"],[275,"../../hol-light/theorems.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[34,"ns_p55_asm.ml.html"],[29,"ns_local_iface.ml.html"],[249,"../../hol-light/lib.ml.html"],[230,"../../hol-light/drule.ml.html"],[117,"ns_sec69_asm.ml.html"],[122,"ns_spacetime.ml.html"],[254,"../../hol-light/meson.ml.html"],[20,"ns_endgame_thm11.ml.html"],[123,"ns_statement.ml.html"],[19,"ns_endgame_m3.ml.html"],[16,"ns_endgame_c.ml.html"],[173,"nsr_closure.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,27,0],[4,907,115],[5,30,6],[6,159,69],[6,326,71],[7,293,271],[6,98,68],[7,1500,420],[8,666,55],[5,29,2],[9,333,54],[4,134,8],[4,192,19],[4,472,62],[10,1556,379],[4,688,89],[4,446,58],[6,294,36],[11,5236,240],[4,762,100],[4,134,9],[8,675,59],[4,177,14],[4,639,79],[4,642,80],[4,671,85],[4,474,64],[7,292,54],[7,1499,205],[7,279,52],[4,183,16],[4,538,67],[4,180,15],[4,174,13],[3,53,1],[12,51,18],[13,28,7],[14,501,17],[4,574,72],[15,1373,49],[3,58,2],[16,59,18],[17,981,71],[18,14,0],[3,62,3],[19,103,33],[20,88,4],[3,66,4],[19,91,32],[21,184,3],[22,1177,29]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_thm11_full.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_thm11_full.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_thm11_full.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L17" title="NS_THEOREM_1_1_FULL">NS_THEOREM_1_1_FULL</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_grand_final.ml.html">src/ns_grand_final.ml</a></li><li><a href="ns_thm11_full_impl.ml.html">src/ns_thm11_full_impl.ml</a></li></ul></details>
+<details><summary>Loaded by (1)</summary><ul><li><a href="../make.ml.html">make.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="21"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_thm11_full: the paper's Theorem 1.1 in full, including its last   *)</c>
+<c>(* sentence:                                                                 *)</c>
+<c>(*   NS_THEOREM_1_1_FULL : |- NS_THEOREM_1_1_FULL_STATEMENT                  *)</c>
+<c>(* from NS_THEOREM_1_1 (ns_grand_final.ml), the comparison lemma             *)</c>
+<c>(* NS_R3_COMPARISON (paper Lemma 10.5, nsr_closure.ml) and                   *)</c>
+<c>(* NS_THEOREM_1_1_FULL_FROM_PARTS (ns_thm11_full_impl.ml).                   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_grand_final.ml.html"><g>"src/ns_grand_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_thm11_full_impl.ml.html"><g>"src/ns_thm11_full_impl.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_THEOREM_1_1_FULL</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_1_1_FULL_STATEMENT</a>`</t>,
+  <a s=6>MATCH_MP_TAC</a> <a s=7>NS_THEOREM_1_1_FULL_FROM_PARTS</a> <a s=8>THEN</a>
+  <a s=9>REWRITE_TAC</a>[<a s=10>NS_THEOREM_1_1</a>; <a s=11>NS_R3_COMPARISON</a>]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[164,""],[273,"../../hol-light/tactics.ml.html"],[166,"ns_thm11_full_statement.ml.html"],[165,"ns_thm11_full_impl.ml.html"],[270,"../../hol-light/simp.ml.html"],[23,"ns_grand_final.ml.html"],[173,"nsr_closure.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,17,0],[4,907,115],[5,15,1],[4,582,73],[6,108,1],[4,134,8],[7,666,55],[8,28,2],[9,1177,29]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

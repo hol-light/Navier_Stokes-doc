@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>make.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../static/style.css">
+</head>
+<body data-root="..">
+<header>
+<a class="home" href="../index.html">Navier_Stokes</a>
+<span class="path">make.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/make.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (0)</summary><ul class="outline"></ul></details>
+<details open><summary>Loads (177)</summary><ul><li><a href="../hol-light/Multivariate/cauchy.ml.html">Multivariate/cauchy.ml</a></li><li><a href="../hol-light/Multivariate/lpspaces.ml.html">Multivariate/lpspaces.ml</a></li><li><a href="../hol-light/100/green.ml.html">100/green.ml</a></li><li><a href="src/ns_statement.ml.html">src/ns_statement.ml</a></li><li><a href="src/ns_smooth.ml.html">src/ns_smooth.ml</a></li><li><a href="src/ns_spacetime.ml.html">src/ns_spacetime.ml</a></li><li><a href="src/ns_smooth_elem.ml.html">src/ns_smooth_elem.ml</a></li><li><a href="src/ns_heat_factor.ml.html">src/ns_heat_factor.ml</a></li><li><a href="src/ns_profiles.ml.html">src/ns_profiles.ml</a></li><li><a href="src/ns_cone.ml.html">src/ns_cone.ml</a></li><li><a href="src/ns_moment_matrix.ml.html">src/ns_moment_matrix.ml</a></li><li><a href="src/ns_cutoff.ml.html">src/ns_cutoff.ml</a></li><li><a href="src/ns_param_avg.ml.html">src/ns_param_avg.ml</a></li><li><a href="src/ns_local_iface.ml.html">src/ns_local_iface.ml</a></li><li><a href="src/ns_qscale.ml.html">src/ns_qscale.ml</a></li><li><a href="../hol-light/Multivariate/cross.ml.html">Multivariate/cross.ml</a></li><li><a href="src/ns_vcalc.ml.html">src/ns_vcalc.ml</a></li><li><a href="src/ns_similarity.ml.html">src/ns_similarity.ml</a></li><li><a href="src/ns_moment_form.ml.html">src/ns_moment_form.ml</a></li><li><a href="src/ns_axisym.ml.html">src/ns_axisym.ml</a></li><li><a href="src/ns_leading_field.ml.html">src/ns_leading_field.ml</a></li><li><a href="src/ns_base_iface.ml.html">src/ns_base_iface.ml</a></li><li><a href="src/ns_jet_bounds.ml.html">src/ns_jet_bounds.ml</a></li><li><a href="src/ns_time_ext.ml.html">src/ns_time_ext.ml</a></li><li><a href="src/ns_scaling.ml.html">src/ns_scaling.ml</a></li><li><a href="src/ns_p55_base.ml.html">src/ns_p55_base.ml</a></li><li><a href="src/ns_iface46x.ml.html">src/ns_iface46x.ml</a></li><li><a href="src/ns_t46_base.ml.html">src/ns_t46_base.ml</a></li><li><a href="src/ns_t46_l44.ml.html">src/ns_t46_l44.ml</a></li><li><a href="src/ns_t46_l47.ml.html">src/ns_t46_l47.ml</a></li><li><a href="src/ns_t46_l49_base.ml.html">src/ns_t46_l49_base.ml</a></li><li><a href="src/ns_t46_l49x_heat.ml.html">src/ns_t46_l49x_heat.ml</a></li><li><a href="src/ns_t46_flatprim.ml.html">src/ns_t46_flatprim.ml</a></li><li><a href="src/ns_t46_l49x.ml.html">src/ns_t46_l49x.ml</a></li><li><a href="src/ns_t46_l49h.ml.html">src/ns_t46_l49h.ml</a></li><li><a href="src/ns_t46_l49r_base.ml.html">src/ns_t46_l49r_base.ml</a></li><li><a href="src/ns_t46_mfode.ml.html">src/ns_t46_mfode.ml</a></li><li><a href="src/ns_t46_a4a.ml.html">src/ns_t46_a4a.ml</a></li><li><a href="src/ns_t46_a4b_pressure.ml.html">src/ns_t46_a4b_pressure.ml</a></li><li><a href="src/ns_t46_a4tools.ml.html">src/ns_t46_a4tools.ml</a></li><li><a href="src/ns_t46_a4breg.ml.html">src/ns_t46_a4breg.ml</a></li><li><a href="src/ns_t46_a4b.ml.html">src/ns_t46_a4b.ml</a></li><li><a href="src/ns_t46_a4tools2.ml.html">src/ns_t46_a4tools2.ml</a></li><li><a href="src/ns_t46_a4c.ml.html">src/ns_t46_a4c.ml</a></li><li><a href="src/ns_t46_a4d.ml.html">src/ns_t46_a4d.ml</a></li><li><a href="src/ns_t46_a4e.ml.html">src/ns_t46_a4e.ml</a></li><li><a href="src/ns_t46_l49r.ml.html">src/ns_t46_l49r.ml</a></li><li><a href="src/ns_t46_l49.ml.html">src/ns_t46_l49.ml</a></li><li><a href="src/ns_t46_p410_base.ml.html">src/ns_t46_p410_base.ml</a></li><li><a href="src/ns_p55_l51.ml.html">src/ns_p55_l51.ml</a></li><li><a href="src/ns_t46_p410d_a.ml.html">src/ns_t46_p410d_a.ml</a></li><li><a href="src/ns_t46_p410d.ml.html">src/ns_t46_p410d.ml</a></li><li><a href="src/ns_t46_p410a.ml.html">src/ns_t46_p410a.ml</a></li><li><a href="src/ns_t46_p410b_core.ml.html">src/ns_t46_p410b_core.ml</a></li><li><a href="src/ns_t46_p410b_core2.ml.html">src/ns_t46_p410b_core2.ml</a></li><li><a href="src/ns_t46_p410ce.ml.html">src/ns_t46_p410ce.ml</a></li><li><a href="src/ns_t46_p410late.ml.html">src/ns_t46_p410late.ml</a></li><li><a href="src/ns_t46_p410p3.ml.html">src/ns_t46_p410p3.ml</a></li><li><a href="src/ns_t46_p410fac.ml.html">src/ns_t46_p410fac.ml</a></li><li><a href="src/ns_t46_p410natpkg.ml.html">src/ns_t46_p410natpkg.ml</a></li><li><a href="src/ns_t46_p410col.ml.html">src/ns_t46_p410col.ml</a></li><li><a href="src/ns_t46_p410colconn.ml.html">src/ns_t46_p410colconn.ml</a></li><li><a href="src/ns_t46_p410b.ml.html">src/ns_t46_p410b.ml</a></li><li><a href="src/ns_t46_p410c.ml.html">src/ns_t46_p410c.ml</a></li><li><a href="src/ns_t46_p410.ml.html">src/ns_t46_p410.ml</a></li><li><a href="src/ns_t46_l411.ml.html">src/ns_t46_l411.ml</a></li><li><a href="src/ns_t46_mod.ml.html">src/ns_t46_mod.ml</a></li><li><a href="src/ns_t46_asm.ml.html">src/ns_t46_asm.ml</a></li><li><a href="src/ns_loc_iface.ml.html">src/ns_loc_iface.ml</a></li><li><a href="src/ns_bridge.ml.html">src/ns_bridge.ml</a></li><li><a href="src/ns_localize.ml.html">src/ns_localize.ml</a></li><li><a href="src/ns_force_limits.ml.html">src/ns_force_limits.ml</a></li><li><a href="src/ns_torus_inv.ml.html">src/ns_torus_inv.ml</a></li><li><a href="src/ns_sec69_base.ml.html">src/ns_sec69_base.ml</a></li><li><a href="src/ns_pf_sum.ml.html">src/ns_pf_sum.ml</a></li><li><a href="src/ns_pf_leadext.ml.html">src/ns_pf_leadext.ml</a></li><li><a href="src/ns_pf_labels.ml.html">src/ns_pf_labels.ml</a></li><li><a href="src/ns_pf_cov_defs.ml.html">src/ns_pf_cov_defs.ml</a></li><li><a href="src/ns_pf_phase_l71.ml.html">src/ns_pf_phase_l71.ml</a></li><li><a href="src/ns_pf_phase_jr.ml.html">src/ns_pf_phase_jr.ml</a></li><li><a href="src/ns_pf_phase_lcb.ml.html">src/ns_pf_phase_lcb.ml</a></li><li><a href="src/ns_pf_graph.ml.html">src/ns_pf_graph.ml</a></li><li><a href="src/ns_pf_classes.ml.html">src/ns_pf_classes.ml</a></li><li><a href="src/ns_pf_stagebounds_l97.ml.html">src/ns_pf_stagebounds_l97.ml</a></li><li><a href="src/ns_pf_sb_basejets.ml.html">src/ns_pf_sb_basejets.ml</a></li><li><a href="src/ns_pf_phase.ml.html">src/ns_pf_phase.ml</a></li><li><a href="src/ns_pf_pulse_l74.ml.html">src/ns_pf_pulse_l74.ml</a></li><li><a href="src/ns_pf_pulse.ml.html">src/ns_pf_pulse.ml</a></li><li><a href="src/ns_pf_cov_l77.ml.html">src/ns_pf_cov_l77.ml</a></li><li><a href="src/ns_pf_ucone.ml.html">src/ns_pf_ucone.ml</a></li><li><a href="src/ns_pf_cov_jets.ml.html">src/ns_pf_cov_jets.ml</a></li><li><a href="src/ns_pf_torus.ml.html">src/ns_pf_torus.ml</a></li><li><a href="src/ns_pf_cov.ml.html">src/ns_pf_cov.ml</a></li><li><a href="src/ns_pf_cov_env.ml.html">src/ns_pf_cov_env.ml</a></li><li><a href="src/ns_pf_cov_bhat.ml.html">src/ns_pf_cov_bhat.ml</a></li><li><a href="src/ns_pf_unfold.ml.html">src/ns_pf_unfold.ml</a></li><li><a href="src/ns_pf_cov_hscol.ml.html">src/ns_pf_cov_hscol.ml</a></li><li><a href="src/ns_pf_cov_camp.ml.html">src/ns_pf_cov_camp.ml</a></li><li><a href="src/ns_pf_cov_hsest.ml.html">src/ns_pf_cov_hsest.ml</a></li><li><a href="src/ns_pf_cov_hsjet.ml.html">src/ns_pf_cov_hsjet.ml</a></li><li><a href="src/ns_pf_cov_hsbox.ml.html">src/ns_pf_cov_hsbox.ml</a></li><li><a href="src/ns_pf_cov_explicit.ml.html">src/ns_pf_cov_explicit.ml</a></li><li><a href="src/ns_pf_cycle.ml.html">src/ns_pf_cycle.ml</a></li><li><a href="src/ns_pf_cycle_core.ml.html">src/ns_pf_cycle_core.ml</a></li><li><a href="src/ns_pf_meanfix.ml.html">src/ns_pf_meanfix.ml</a></li><li><a href="src/ns_pf_radial_l82.ml.html">src/ns_pf_radial_l82.ml</a></li><li><a href="src/ns_pf_rankupd_views.ml.html">src/ns_pf_rankupd_views.ml</a></li><li><a href="src/ns_pf_polar.ml.html">src/ns_pf_polar.ml</a></li><li><a href="src/ns_pf_state_p81.ml.html">src/ns_pf_state_p81.ml</a></li><li><a href="src/ns_pf_radial.ml.html">src/ns_pf_radial.ml</a></li><li><a href="src/ns_pf_wavecurl_f0.ml.html">src/ns_pf_wavecurl_f0.ml</a></li><li><a href="src/ns_pf_state_covid.ml.html">src/ns_pf_state_covid.ml</a></li><li><a href="src/ns_pf_state_res.ml.html">src/ns_pf_state_res.ml</a></li><li><a href="src/ns_pf_covclass.ml.html">src/ns_pf_covclass.ml</a></li><li><a href="src/ns_pf_meanc_rows.ml.html">src/ns_pf_meanc_rows.ml</a></li><li><a href="src/ns_pf_step_tools.ml.html">src/ns_pf_step_tools.ml</a></li><li><a href="src/ns_pf_stagebounds_wave.ml.html">src/ns_pf_stagebounds_wave.ml</a></li><li><a href="src/ns_pf_wavecurl_p91a.ml.html">src/ns_pf_wavecurl_p91a.ml</a></li><li><a href="src/ns_pf_wavecurl_flat.ml.html">src/ns_pf_wavecurl_flat.ml</a></li><li><a href="src/ns_pf_wavecurl.ml.html">src/ns_pf_wavecurl.ml</a></li><li><a href="src/ns_pf_wave_int_f1.ml.html">src/ns_pf_wave_int_f1.ml</a></li><li><a href="src/ns_pf_wave_int_f2a.ml.html">src/ns_pf_wave_int_f2a.ml</a></li><li><a href="src/ns_pf_wave_int_f2c.ml.html">src/ns_pf_wave_int_f2c.ml</a></li><li><a href="src/ns_pf_wave_int.ml.html">src/ns_pf_wave_int.ml</a></li><li><a href="src/ns_pf_mean_update.ml.html">src/ns_pf_mean_update.ml</a></li><li><a href="src/ns_pf_rankupd.ml.html">src/ns_pf_rankupd.ml</a></li><li><a href="src/ns_pf_step_meanup.ml.html">src/ns_pf_step_meanup.ml</a></li><li><a href="src/ns_pf_step3.ml.html">src/ns_pf_step3.ml</a></li><li><a href="src/ns_pf_step4.ml.html">src/ns_pf_step4.ml</a></li><li><a href="src/ns_pf_s1_resupd.ml.html">src/ns_pf_s1_resupd.ml</a></li><li><a href="src/ns_pf_bstress.ml.html">src/ns_pf_bstress.ml</a></li><li><a href="src/ns_pf_si_pre.ml.html">src/ns_pf_si_pre.ml</a></li><li><a href="src/ns_pf_bstress_cov.ml.html">src/ns_pf_bstress_cov.ml</a></li><li><a href="src/ns_pf_prim_pulse.ml.html">src/ns_pf_prim_pulse.ml</a></li><li><a href="src/ns_pf_s1_rnew.ml.html">src/ns_pf_s1_rnew.ml</a></li><li><a href="src/ns_pf_step1.ml.html">src/ns_pf_step1.ml</a></li><li><a href="src/ns_pf_step_init.ml.html">src/ns_pf_step_init.ml</a></li><li><a href="src/ns_pf_rot_equiv.ml.html">src/ns_pf_rot_equiv.ml</a></li><li><a href="src/ns_pf_stagebounds.ml.html">src/ns_pf_stagebounds.ml</a></li><li><a href="src/ns_pf_s2_covexact.ml.html">src/ns_pf_s2_covexact.ml</a></li><li><a href="src/ns_pf_step2.ml.html">src/ns_pf_step2.ml</a></li><li><a href="src/ns_pf_cycle_run.ml.html">src/ns_pf_cycle_run.ml</a></li><li><a href="src/ns_sec69_asm.ml.html">src/ns_sec69_asm.ml</a></li><li><a href="src/ns_p55_l52.ml.html">src/ns_p55_l52.ml</a></li><li><a href="src/ns_prop42.ml.html">src/ns_prop42.ml</a></li><li><a href="src/ns_p55_unif.ml.html">src/ns_p55_unif.ml</a></li><li><a href="src/ns_p55_l51u.ml.html">src/ns_p55_l51u.ml</a></li><li><a href="src/ns_p55_p53.ml.html">src/ns_p55_p53.ml</a></li><li><a href="src/ns_p55_l54.ml.html">src/ns_p55_l54.ml</a></li><li><a href="src/ns_p55_asm.ml.html">src/ns_p55_asm.ml</a></li><li><a href="src/ns_periodic_uniq.ml.html">src/ns_periodic_uniq.ml</a></li><li><a href="src/ns_endgame_d.ml.html">src/ns_endgame_d.ml</a></li><li><a href="src/ns_endgame_m3.ml.html">src/ns_endgame_m3.ml</a></li><li><a href="src/ns_r3_iface.ml.html">src/ns_r3_iface.ml</a></li><li><a href="src/ns_endgame_c.ml.html">src/ns_endgame_c.ml</a></li><li><a href="src/ns_energy.ml.html">src/ns_energy.ml</a></li><li><a href="src/ns_endgame_thm11.ml.html">src/ns_endgame_thm11.ml</a></li><li><a href="src/ns_m6_base.ml.html">src/ns_m6_base.ml</a></li><li><a href="src/nsr_bridge.ml.html">src/nsr_bridge.ml</a></li><li><a href="src/nsr_energy_w.ml.html">src/nsr_energy_w.ml</a></li><li><a href="src/nsr_integrability.ml.html">src/nsr_integrability.ml</a></li><li><a href="src/nsr_lp_tools.ml.html">src/nsr_lp_tools.ml</a></li><li><a href="src/nsr_sobolev.ml.html">src/nsr_sobolev.ml</a></li><li><a href="src/nsr_kernels.ml.html">src/nsr_kernels.ml</a></li><li><a href="src/nsr_riesz.ml.html">src/nsr_riesz.ml</a></li><li><a href="src/nsr_riesz_l2.ml.html">src/nsr_riesz_l2.ml</a></li><li><a href="src/nsr_commutator.ml.html">src/nsr_commutator.ml</a></li><li><a href="src/nsr_flux.ml.html">src/nsr_flux.ml</a></li><li><a href="src/nsr_pressure_id.ml.html">src/nsr_pressure_id.ml</a></li><li><a href="src/nsr_closure.ml.html">src/nsr_closure.ml</a></li><li><a href="src/ns_endgame_final.ml.html">src/ns_endgame_final.ml</a></li><li><a href="src/ns_grand_final.ml.html">src/ns_grand_final.ml</a></li><li><a href="src/ns_thm11_full_statement.ml.html">src/ns_thm11_full_statement.ml</a></li><li><a href="src/ns_thm11_full_impl.ml.html">src/ns_thm11_full_impl.ml</a></li><li><a href="src/ns_thm11_full.ml.html">src/ns_thm11_full.ml</a></li><li><a href="src/ns_thm31_heat_statement.ml.html">src/ns_thm31_heat_statement.ml</a></li><li><a href="src/ns_thm31_heat.ml.html">src/ns_thm31_heat.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="audit/make.ml.html">audit/make.ml</a></li><li><a href="check.ml.html">check.ml</a></li><li><a href="holtrace/trace.ml.html">holtrace/trace.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="194"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Navier_Stokes: finite time blowup for the incompressible Navier-Stokes    *)</c>
+<c>(* equations, and the Clay Millennium breakdown alternatives (C) and (D).    *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Start HOL Light in the root directory of this repository, then            *)</c>
+<c>(*   loadt "make.ml";;      (loads the development)                          *)</c>
+<c>(*   loadt "check.ml";;     (loads it and prints the main results)           *)</c>
+<c>(* See README.md.                                                            *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* Prerequisites from the HOL Light library: Multivariate up to cauchy.ml,  *)</c>
+<c>(* then lpspaces.ml and 100/green.ml.                                    *)</c>
+
+<a s=0>needs</a> <a href="../hol-light/Multivariate/cauchy.ml.html"><g>"Multivariate/cauchy.ml"</g></a>;;
+<a s=0>needs</a> <a href="../hol-light/Multivariate/lpspaces.ml.html"><g>"Multivariate/lpspaces.ml"</g></a>;;
+<a s=0>needs</a> <a href="../hol-light/100/green.ml.html"><g>"100/green.ml"</g></a>;;
+
+<c>(* The development, in dependency order (each file also loads its own       *)</c>
+<c>(* prerequisites with needs, so this list only makes the order explicit).   *)</c>
+
+<a s=0>needs</a> <a href="src/ns_statement.ml.html"><g>"src/ns_statement.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_smooth.ml.html"><g>"src/ns_smooth.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_spacetime.ml.html"><g>"src/ns_spacetime.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_smooth_elem.ml.html"><g>"src/ns_smooth_elem.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_heat_factor.ml.html"><g>"src/ns_heat_factor.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_profiles.ml.html"><g>"src/ns_profiles.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_cone.ml.html"><g>"src/ns_cone.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_moment_matrix.ml.html"><g>"src/ns_moment_matrix.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_cutoff.ml.html"><g>"src/ns_cutoff.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_param_avg.ml.html"><g>"src/ns_param_avg.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_local_iface.ml.html"><g>"src/ns_local_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_qscale.ml.html"><g>"src/ns_qscale.ml"</g></a>;;
+<a s=0>needs</a> <a href="../hol-light/Multivariate/cross.ml.html"><g>"Multivariate/cross.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_vcalc.ml.html"><g>"src/ns_vcalc.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_similarity.ml.html"><g>"src/ns_similarity.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_moment_form.ml.html"><g>"src/ns_moment_form.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_axisym.ml.html"><g>"src/ns_axisym.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_leading_field.ml.html"><g>"src/ns_leading_field.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_base_iface.ml.html"><g>"src/ns_base_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_jet_bounds.ml.html"><g>"src/ns_jet_bounds.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_time_ext.ml.html"><g>"src/ns_time_ext.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_scaling.ml.html"><g>"src/ns_scaling.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_base.ml.html"><g>"src/ns_p55_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_iface46x.ml.html"><g>"src/ns_iface46x.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_base.ml.html"><g>"src/ns_t46_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l44.ml.html"><g>"src/ns_t46_l44.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l47.ml.html"><g>"src/ns_t46_l47.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49_base.ml.html"><g>"src/ns_t46_l49_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49x_heat.ml.html"><g>"src/ns_t46_l49x_heat.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_flatprim.ml.html"><g>"src/ns_t46_flatprim.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49x.ml.html"><g>"src/ns_t46_l49x.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49h.ml.html"><g>"src/ns_t46_l49h.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49r_base.ml.html"><g>"src/ns_t46_l49r_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_mfode.ml.html"><g>"src/ns_t46_mfode.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4a.ml.html"><g>"src/ns_t46_a4a.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4b_pressure.ml.html"><g>"src/ns_t46_a4b_pressure.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4tools.ml.html"><g>"src/ns_t46_a4tools.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4breg.ml.html"><g>"src/ns_t46_a4breg.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4b.ml.html"><g>"src/ns_t46_a4b.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4tools2.ml.html"><g>"src/ns_t46_a4tools2.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4c.ml.html"><g>"src/ns_t46_a4c.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4d.ml.html"><g>"src/ns_t46_a4d.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_a4e.ml.html"><g>"src/ns_t46_a4e.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49r.ml.html"><g>"src/ns_t46_l49r.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l49.ml.html"><g>"src/ns_t46_l49.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410_base.ml.html"><g>"src/ns_t46_p410_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_l51.ml.html"><g>"src/ns_p55_l51.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410d_a.ml.html"><g>"src/ns_t46_p410d_a.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410d.ml.html"><g>"src/ns_t46_p410d.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410a.ml.html"><g>"src/ns_t46_p410a.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410b_core.ml.html"><g>"src/ns_t46_p410b_core.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410b_core2.ml.html"><g>"src/ns_t46_p410b_core2.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410ce.ml.html"><g>"src/ns_t46_p410ce.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410late.ml.html"><g>"src/ns_t46_p410late.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410p3.ml.html"><g>"src/ns_t46_p410p3.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410fac.ml.html"><g>"src/ns_t46_p410fac.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410natpkg.ml.html"><g>"src/ns_t46_p410natpkg.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410col.ml.html"><g>"src/ns_t46_p410col.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410colconn.ml.html"><g>"src/ns_t46_p410colconn.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410b.ml.html"><g>"src/ns_t46_p410b.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410c.ml.html"><g>"src/ns_t46_p410c.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_p410.ml.html"><g>"src/ns_t46_p410.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_l411.ml.html"><g>"src/ns_t46_l411.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_mod.ml.html"><g>"src/ns_t46_mod.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_t46_asm.ml.html"><g>"src/ns_t46_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_loc_iface.ml.html"><g>"src/ns_loc_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_bridge.ml.html"><g>"src/ns_bridge.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_localize.ml.html"><g>"src/ns_localize.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_force_limits.ml.html"><g>"src/ns_force_limits.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_torus_inv.ml.html"><g>"src/ns_torus_inv.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_sec69_base.ml.html"><g>"src/ns_sec69_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_sum.ml.html"><g>"src/ns_pf_sum.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_leadext.ml.html"><g>"src/ns_pf_leadext.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_labels.ml.html"><g>"src/ns_pf_labels.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_defs.ml.html"><g>"src/ns_pf_cov_defs.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_phase_l71.ml.html"><g>"src/ns_pf_phase_l71.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_phase_jr.ml.html"><g>"src/ns_pf_phase_jr.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_phase_lcb.ml.html"><g>"src/ns_pf_phase_lcb.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_graph.ml.html"><g>"src/ns_pf_graph.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_classes.ml.html"><g>"src/ns_pf_classes.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_stagebounds_l97.ml.html"><g>"src/ns_pf_stagebounds_l97.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_sb_basejets.ml.html"><g>"src/ns_pf_sb_basejets.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_phase.ml.html"><g>"src/ns_pf_phase.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_pulse_l74.ml.html"><g>"src/ns_pf_pulse_l74.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_pulse.ml.html"><g>"src/ns_pf_pulse.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_l77.ml.html"><g>"src/ns_pf_cov_l77.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_ucone.ml.html"><g>"src/ns_pf_ucone.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_jets.ml.html"><g>"src/ns_pf_cov_jets.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_torus.ml.html"><g>"src/ns_pf_torus.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov.ml.html"><g>"src/ns_pf_cov.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_env.ml.html"><g>"src/ns_pf_cov_env.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_bhat.ml.html"><g>"src/ns_pf_cov_bhat.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_unfold.ml.html"><g>"src/ns_pf_unfold.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_hscol.ml.html"><g>"src/ns_pf_cov_hscol.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_camp.ml.html"><g>"src/ns_pf_cov_camp.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_hsest.ml.html"><g>"src/ns_pf_cov_hsest.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_hsjet.ml.html"><g>"src/ns_pf_cov_hsjet.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_hsbox.ml.html"><g>"src/ns_pf_cov_hsbox.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cov_explicit.ml.html"><g>"src/ns_pf_cov_explicit.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cycle.ml.html"><g>"src/ns_pf_cycle.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cycle_core.ml.html"><g>"src/ns_pf_cycle_core.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_meanfix.ml.html"><g>"src/ns_pf_meanfix.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_radial_l82.ml.html"><g>"src/ns_pf_radial_l82.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_rankupd_views.ml.html"><g>"src/ns_pf_rankupd_views.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_polar.ml.html"><g>"src/ns_pf_polar.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_state_p81.ml.html"><g>"src/ns_pf_state_p81.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_radial.ml.html"><g>"src/ns_pf_radial.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wavecurl_f0.ml.html"><g>"src/ns_pf_wavecurl_f0.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_state_covid.ml.html"><g>"src/ns_pf_state_covid.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_state_res.ml.html"><g>"src/ns_pf_state_res.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_covclass.ml.html"><g>"src/ns_pf_covclass.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_meanc_rows.ml.html"><g>"src/ns_pf_meanc_rows.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step_tools.ml.html"><g>"src/ns_pf_step_tools.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_stagebounds_wave.ml.html"><g>"src/ns_pf_stagebounds_wave.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wavecurl_p91a.ml.html"><g>"src/ns_pf_wavecurl_p91a.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wavecurl_flat.ml.html"><g>"src/ns_pf_wavecurl_flat.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wavecurl.ml.html"><g>"src/ns_pf_wavecurl.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wave_int_f1.ml.html"><g>"src/ns_pf_wave_int_f1.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wave_int_f2a.ml.html"><g>"src/ns_pf_wave_int_f2a.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wave_int_f2c.ml.html"><g>"src/ns_pf_wave_int_f2c.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_wave_int.ml.html"><g>"src/ns_pf_wave_int.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_mean_update.ml.html"><g>"src/ns_pf_mean_update.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_rankupd.ml.html"><g>"src/ns_pf_rankupd.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step_meanup.ml.html"><g>"src/ns_pf_step_meanup.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step3.ml.html"><g>"src/ns_pf_step3.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step4.ml.html"><g>"src/ns_pf_step4.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_s1_resupd.ml.html"><g>"src/ns_pf_s1_resupd.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_bstress.ml.html"><g>"src/ns_pf_bstress.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_si_pre.ml.html"><g>"src/ns_pf_si_pre.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_bstress_cov.ml.html"><g>"src/ns_pf_bstress_cov.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_prim_pulse.ml.html"><g>"src/ns_pf_prim_pulse.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_s1_rnew.ml.html"><g>"src/ns_pf_s1_rnew.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step1.ml.html"><g>"src/ns_pf_step1.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step_init.ml.html"><g>"src/ns_pf_step_init.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_rot_equiv.ml.html"><g>"src/ns_pf_rot_equiv.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_stagebounds.ml.html"><g>"src/ns_pf_stagebounds.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_s2_covexact.ml.html"><g>"src/ns_pf_s2_covexact.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_step2.ml.html"><g>"src/ns_pf_step2.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_pf_cycle_run.ml.html"><g>"src/ns_pf_cycle_run.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_sec69_asm.ml.html"><g>"src/ns_sec69_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_l52.ml.html"><g>"src/ns_p55_l52.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_prop42.ml.html"><g>"src/ns_prop42.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_unif.ml.html"><g>"src/ns_p55_unif.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_l51u.ml.html"><g>"src/ns_p55_l51u.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_p53.ml.html"><g>"src/ns_p55_p53.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_l54.ml.html"><g>"src/ns_p55_l54.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_p55_asm.ml.html"><g>"src/ns_p55_asm.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_periodic_uniq.ml.html"><g>"src/ns_periodic_uniq.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_endgame_d.ml.html"><g>"src/ns_endgame_d.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_endgame_m3.ml.html"><g>"src/ns_endgame_m3.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_r3_iface.ml.html"><g>"src/ns_r3_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_endgame_c.ml.html"><g>"src/ns_endgame_c.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_energy.ml.html"><g>"src/ns_energy.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_endgame_thm11.ml.html"><g>"src/ns_endgame_thm11.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_m6_base.ml.html"><g>"src/ns_m6_base.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_bridge.ml.html"><g>"src/nsr_bridge.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_energy_w.ml.html"><g>"src/nsr_energy_w.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_integrability.ml.html"><g>"src/nsr_integrability.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_lp_tools.ml.html"><g>"src/nsr_lp_tools.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_sobolev.ml.html"><g>"src/nsr_sobolev.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_kernels.ml.html"><g>"src/nsr_kernels.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_riesz.ml.html"><g>"src/nsr_riesz.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_riesz_l2.ml.html"><g>"src/nsr_riesz_l2.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_commutator.ml.html"><g>"src/nsr_commutator.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_flux.ml.html"><g>"src/nsr_flux.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_pressure_id.ml.html"><g>"src/nsr_pressure_id.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/nsr_closure.ml.html"><g>"src/nsr_closure.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_endgame_final.ml.html"><g>"src/ns_endgame_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_grand_final.ml.html"><g>"src/ns_grand_final.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_thm11_full_statement.ml.html"><g>"src/ns_thm11_full_statement.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_thm11_full_impl.ml.html"><g>"src/ns_thm11_full_impl.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_thm11_full.ml.html"><g>"src/ns_thm11_full.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_thm31_heat_statement.ml.html"><g>"src/ns_thm31_heat_statement.ml"</g></a>;;
+<a s=0>needs</a> <a href="src/ns_thm31_heat.ml.html"><g>"src/ns_thm31_heat.ml"</g></a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../hol-light/hol_loader.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12]];window.HOLDOC_SETS=[];</script>
+<script src="../static/app.js"></script>
+</body>
+</html>

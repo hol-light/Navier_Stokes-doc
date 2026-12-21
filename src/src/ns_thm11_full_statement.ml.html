@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_thm11_full_statement.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_thm11_full_statement.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_thm11_full_statement.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-definition"><a href="#L14" title="NS_THEOREM_1_1_FULL_STATEMENT">NS_THEOREM_1_1_FULL_STATEMENT</a></li>
+<li class="k-constant"><a href="#L15" title="NS_THEOREM_1_1_FULL_STATEMENT">NS_THEOREM_1_1_FULL_STATEMENT</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_spacetime.ml.html">src/ns_spacetime.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../holtrace/replay.ml.html">holtrace/replay.ml</a></li><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_thm11_full_impl.ml.html">src/ns_thm11_full_impl.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="29"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* The statement of the paper's Theorem 1.1 in full (including its last      *)</c>
+<c>(* sentence, "Consequently, there is no smooth solution ... whose kinetic    *)</c>
+<c>(* energy is uniformly bounded"), in the notions of ns_statement.ml and      *)</c>
+<c>(* ns_spacetime.ml.  Proved as NS_THEOREM_1_1_FULL in ns_thm11_full.ml.      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_spacetime.ml.html"><g>"src/ns_spacetime.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_THEOREM_1_1_FULL_STATEMENT</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>NS_THEOREM_1_1_FULL_STATEMENT</d> &lt;=&gt;
+  <a s=7>!</a><v>nu</v>. <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>nu</v>
+       <a s=13>==&gt;</a> <a s=14>?</a>(<v>u</v>:<a s=15>real</a>^(3,1)finite_sum-&gt;<a s=15>real</a>^3) (<v>p</v>:<a s=15>real</a>^(3,1)finite_sum-&gt;<a s=15>real</a>^1)
+            (<v>f</v>:<a s=15>real</a>^(3,1)finite_sum-&gt;<a s=15>real</a>^3) (<v>K</v>:<a s=15>real</a>^3-&gt;bool).
+             <a s=16>ns_blowup_candidate</a> <v>nu</v> <v>u</v> <v>p</v> <v>f</v> <v>K</v> <a s=17>/\</a>
+             (<a s=14>?</a><v>C</v>. <a s=7>!</a><v>t</v>. <m c=1>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=17>/\</a> <v>t</v> <m c=2>&lt;</m> <m c=1>&amp;</m>1
+                      <a s=13>==&gt;</a> (\<v>x</v>. <a s=21>lift</a>(<a s=22>norm</a>(<v>u</v>(<a s=23>pastecart</a> <v>x</v> (<a s=21>lift</a> <v>t</v>))) <m c=4>pow</m> 2))
+                            <a s=27>integrable_on</a> (:<a s=15>real</a>^3) <a s=17>/\</a>
+                          <a s=28>drop</a>(<a s=29>integral</a> (:<a s=15>real</a>^3)
+                                 (\<v>x</v>. <a s=21>lift</a>(<a s=22>norm</a>(<v>u</v>(<a s=23>pastecart</a> <v>x</v> (<a s=21>lift</a> <v>t</v>))) <m c=4>pow</m> 2)))
+                          <m c=3>&lt;=</m> <v>C</v>) <a s=17>/\</a>
+             <a s=30>~</a>(<a s=14>?</a>(<v>v</v>:<a s=15>real</a>^3-&gt;<a s=15>real</a>-&gt;<a s=15>real</a>^3) (<v>q</v>:<a s=15>real</a>^3-&gt;<a s=15>real</a>-&gt;<a s=15>real</a>).
+                  <a s=31>ns_smooth_field</a> <v>v</v> <a s=17>/\</a> <a s=32>ns_smooth</a> <v>q</v> <a s=17>/\</a>
+                  <a s=33>ns_equations</a> <v>nu</v> (<a s=34>ns_curry</a> <v>f</v>) <v>v</v> <v>q</v> <a s=17>/\</a> (<a s=7>!</a><v>x</v>. <v>v</v> <v>x</v> (<m c=1>&amp;</m>0) = <a s=35>vec</a> 0) <a s=17>/\</a>
+                  <a s=36>ns_bounded_energy</a> <v>v</v>)`</t>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[166,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[122,"ns_spacetime.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[226,"../../hol-light/cart.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"],[123,"ns_statement.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,14,0],[4,575,19],[5,150,27],[3,15,1],[6,244,70],[7,87,568],[1,397,242],[7,78,565],[1,1767,256],[8,278,274],[6,159,69],[6,326,71],[9,1556,379],[10,41,17],[6,98,68],[7,75,564],[8,274,273],[11,44795,2797],[12,3807,1269],[12,411,1243],[13,180,109],[7,173,577],[1,1779,260],[9,65,376],[14,1714,931],[12,3810,1270],[14,1717,932],[6,429,74],[15,38,25],[15,30,24],[15,43,26],[10,74,19],[12,87,1241],[15,84,31]];window.HOLDOC_SETS=[[4,5],[8,9],[10,11,12],[18,19,20],[24,25,26]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

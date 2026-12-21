@@ -1,0 +1,489 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_cone.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_cone.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_cone.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (24)</summary><ul class="outline"><li class="k-definition"><a href="#L17" title="ns_cone_U">ns_cone_U</a></li>
+<li class="k-constant"><a href="#L18" title="ns_cone_U">ns_cone_U</a></li>
+<li class="k-definition"><a href="#L20" title="ns_relaxed_cone">ns_relaxed_cone</a></li>
+<li class="k-constant"><a href="#L21" title="ns_relaxed_cone">ns_relaxed_cone</a></li>
+<li class="k-definition"><a href="#L25" title="ns_admissible_cone">ns_admissible_cone</a></li>
+<li class="k-constant"><a href="#L26" title="ns_admissible_cone">ns_admissible_cone</a></li>
+<li class="k-theorem"><a href="#L32" title="NS_CONE_RADICAND_POS">NS_CONE_RADICAND_POS</a></li>
+<li class="k-theorem"><a href="#L43" title="NS_CONE_U_FACTOR">NS_CONE_U_FACTOR</a></li>
+<li class="k-theorem"><a href="#L63" title="NS_CONE_U_LE">NS_CONE_U_LE</a></li>
+<li class="k-theorem"><a href="#L80" title="NS_CONE_UPPER_ROOT_GE">NS_CONE_UPPER_ROOT_GE</a></li>
+<li class="k-theorem"><a href="#L95" title="NS_CONE_SUFF">NS_CONE_SUFF</a></li>
+<li class="k-theorem"><a href="#L115" title="NS_CONE_NEC">NS_CONE_NEC</a></li>
+<li class="k-theorem"><a href="#L135" title="NS_CONE_EQUIV_CORE">NS_CONE_EQUIV_CORE</a></li>
+<li class="k-theorem"><a href="#L151" title="NS_CONE_ADMISSIBLE_EQUIV">NS_CONE_ADMISSIBLE_EQUIV</a></li>
+<li class="k-theorem"><a href="#L163" title="NS_CONE_ADMISSIBLE_EQUIV_ALT">NS_CONE_ADMISSIBLE_EQUIV_ALT</a></li>
+<li class="k-theorem"><a href="#L176" title="NS_CONE_ADMISSIBLE_GAP">NS_CONE_ADMISSIBLE_GAP</a></li>
+<li class="k-theorem"><a href="#L194" title="NS_CONE_U_GT_2">NS_CONE_U_GT_2</a></li>
+<li class="k-theorem"><a href="#L227" title="NS_CONE_LARGE_P_ALG">NS_CONE_LARGE_P_ALG</a></li>
+<li class="k-theorem"><a href="#L288" title="NS_CONE_LARGE_P_POINT">NS_CONE_LARGE_P_POINT</a></li>
+<li class="k-theorem"><a href="#L325" title="NS_CONE_CONTINUOUS_MAP_COMPONENT">NS_CONE_CONTINUOUS_MAP_COMPONENT</a></li>
+<li class="k-theorem"><a href="#L335" title="NS_CONE_COMPACT_UPPER_BOUND">NS_CONE_COMPACT_UPPER_BOUND</a></li>
+<li class="k-theorem"><a href="#L353" title="NS_CONE_THRESHOLD_CONTINUOUS">NS_CONE_THRESHOLD_CONTINUOUS</a></li>
+<li class="k-theorem"><a href="#L395" title="NS_CONE_UNIFORM_LARGE_P">NS_CONE_UNIFORM_LARGE_P</a></li>
+<li class="k-theorem"><a href="#L427" title="NS_CONE_UNIFORM_LARGE_P_ADMISSIBLE">NS_CONE_UNIFORM_LARGE_P_ADMISSIBLE</a></li></ul></details>
+<details open><summary>Loads (4)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_smooth_elem.ml.html">src/ns_smooth_elem.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_t46_base.ml.html">src/ns_t46_base.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="439"></pre><pre class="src"><a s=0>needs</a> <a href="ns_smooth_elem.ml.html"><g>"src/ns_smooth_elem.ml"</g></a>;;
+<a s=1>prioritize_real</a>();;
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<c>(* ========================================================================= *)</c>
+<c>(* Unit ns_cone: the cone algebra of the paper, Lemma 4.5.                   *)</c>
+<c>(*   ns_cone_U P J is the lower root bound U(Pc,Jc) of (4.21);               *)</c>
+<c>(*   ns_relaxed_cone a bs ps1 ps2 is the relaxed cone condition (4.21) with  *)</c>
+<c>(*   ts = --bs / a, vs = a + bs^2/a, Pc = ps1 + ts ps2, Jc = ps2 - ts ps1;   *)</c>
+<c>(*   ns_admissible_cone adds vs &gt; 2.                                         *)</c>
+<c>(* Fragment f0: definitions; the factorisation of the quadratic             *)</c>
+<c>(* 2 (P - v)^2 - (v - 2) J^2 in v, with lower root ns_cone_U P J; the       *)</c>
+<c>(* equivalence of Lemma 4.5 (1), target NS_CONE_ADMISSIBLE_EQUIV; the gap  *)</c>
+<c>(* form NS_CONE_ADMISSIBLE_GAP; 2 &lt; ns_cone_U P J for P &gt; 2.                *)</c>
+<c>(* ========================================================================= *)</c>
+
+<k>let</k> <d s=3>ns_cone_U</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>ns_cone_U</d> P J = P <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4 <m c=5>-</m> <m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>;;
+
+<k>let</k> <d s=27>ns_relaxed_cone</d> = <m c=0>new_definition</m>
+ <t>`<d s=28>ns_relaxed_cone</d> a bs ps1 ps2 &lt;=&gt;
+    <m c=4>&amp;</m>0 <m c=8>&lt;</m> a <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> ps1 <m c=1>+</m> (<m c=9>--</m>bs <m c=3>/</m> a) <m c=7>*</m> ps2 <a s=32>/\</a>
+    a <m c=1>+</m> bs <m c=2>pow</m> 2 <m c=3>/</m> a <m c=8>&lt;</m> <a s=6>ns_cone_U</a> (ps1 <m c=1>+</m> (<m c=9>--</m>bs <m c=3>/</m> a) <m c=7>*</m> ps2) (ps2 <m c=5>-</m> (<m c=9>--</m>bs <m c=3>/</m> a) <m c=7>*</m> ps1)`</t>;;
+
+<k>let</k> <d s=35>ns_admissible_cone</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>ns_admissible_cone</d> a bs ps1 ps2 &lt;=&gt; <a s=28>ns_relaxed_cone</a> a bs ps1 ps2 <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> a <m c=1>+</m> bs <m c=2>pow</m> 2 <m c=3>/</m> a`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The radicand of ns_cone_U is nonnegative for P &gt;= 2.                      *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=37>NS_CONE_RADICAND_POS</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=10>&lt;=</m> <v>P</v> <a s=43>==&gt;</a> <m c=4>&amp;</m>0 <m c=10>&lt;=</m> (<v>P</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> <v>J</v> <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`J:<a s=49>real</a>`</t> <a s=50>REAL_LE_POW_2</a>) <a s=46>THEN</a>
+  <a s=51>ASM_REAL_ARITH_TAC</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Factorisation: with s the square root in ns_cone_U, the quadratic         *)</c>
+<c>(* 2 (P - v)^2 - (v - 2) J^2 equals 2 (v - v_minus) (v - v_plus), where      *)</c>
+<c>(* v_minus = ns_cone_U P J and v_plus = P + J^2/4 + abs J s.                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=52>NS_CONE_U_FACTOR</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>P</v> <v>J</v> <v>v</v>. <m c=4>&amp;</m>2 <m c=10>&lt;=</m> <v>P</v>
+     <a s=43>==&gt;</a> <m c=4>&amp;</m>2 <m c=7>*</m> (<v>v</v> <m c=5>-</m> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v>) <m c=7>*</m>
+         (<v>v</v> <m c=5>-</m> (<v>P</v> <m c=1>+</m> <v>J</v> <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4 <m c=1>+</m> <m c=6>abs</m> <v>J</v> <m c=7>*</m> <a s=26>sqrt</a>((<v>P</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> <v>J</v> <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16))) =
+         <m c=4>&amp;</m>2 <m c=7>*</m> (<v>P</v> <m c=5>-</m> <v>v</v>) <m c=2>pow</m> 2 <m c=5>-</m> (<v>v</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>J</v> <m c=2>pow</m> 2`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=3>ns_cone_U</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16) <m c=2>pow</m> 2 = (P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=57>SQRT_POW_2</a> <a s=46>THEN</a> <a s=58>ASM_SIMP_TAC</a>[<a s=37>NS_CONE_RADICAND_POS</a>];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`J:<a s=49>real</a>`</t> <a s=60>REAL_POW2_ABS</a>) <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`<a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>, <t>`s:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`<m c=6>abs</m>(J:<a s=49>real</a>)`</t>, <t>`aj:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=63>CONV_TAC</a> <a s=64>REAL_FIELD</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The lower root does not exceed P, and the upper root is at least P.       *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=65>NS_CONE_U_LE</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=10>&lt;=</m> <v>P</v> <a s=43>==&gt;</a> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v> <m c=10>&lt;=</m> <v>P</v>`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=3>ns_cone_U</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=6>abs</m> J <m c=3>/</m> <m c=4>&amp;</m>4 <m c=10>&lt;=</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=67>REAL_LE_RSQRT</a> <a s=46>THEN</a>
+    <a s=53>REWRITE_TAC</a>[<a s=68>REAL_POW_DIV</a>; <a s=60>REAL_POW2_ABS</a>] <a s=46>THEN</a>
+    <a s=63>CONV_TAC</a> <a s=69>REAL_RAT_REDUCE_CONV</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=6>abs</m> J <m c=7>*</m> <m c=6>abs</m> J <m c=3>/</m> <m c=4>&amp;</m>4 <m c=10>&lt;=</m> <m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=70>REAL_LE_LMUL</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=72>REAL_ABS_POS</a>];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`J:<a s=49>real</a>`</t> <a s=60>REAL_POW2_ABS</a>) <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=73>REAL_POW_2</a>] <a s=46>THEN</a>
+  <m c=11>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=76>NS_CONE_UPPER_ROOT_GE</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=10>&lt;=</m> <v>P</v>
+         <a s=43>==&gt;</a> <v>P</v> <m c=10>&lt;=</m> <v>P</v> <m c=1>+</m> <v>J</v> <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4 <m c=1>+</m> <m c=6>abs</m> <v>J</v> <m c=7>*</m> <a s=26>sqrt</a>((<v>P</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> <v>J</v> <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=10>&lt;=</m> <m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=77>REAL_LE_MUL</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=72>REAL_ABS_POS</a>] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=78>SQRT_POS_LE</a> <a s=46>THEN</a> <a s=58>ASM_SIMP_TAC</a>[<a s=37>NS_CONE_RADICAND_POS</a>];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`J:<a s=49>real</a>`</t> <a s=50>REAL_LE_POW_2</a>) <a s=46>THEN</a> <m c=11>REAL_ARITH_TAC</m>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Sufficient test: P &gt; 2, v &lt; P and (v - 2) J^2 &lt; 2 (P - v)^2 give          *)</c>
+<c>(* v &lt; ns_cone_U P J (for every real v, including v &lt;= 2).                  *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=79>NS_CONE_SUFF</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>v</v> <v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> <v>v</v> <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> (<v>v</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>J</v> <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <m c=7>*</m> (<v>P</v> <m c=5>-</m> <v>v</v>) <m c=2>pow</m> 2
+           <a s=43>==&gt;</a> <v>v</v> <m c=8>&lt;</m> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v>`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`P:<a s=49>real</a>`</t>; <t>`J:<a s=49>real</a>`</t>; <t>`v:<a s=49>real</a>`</t>] <a s=52>NS_CONE_U_FACTOR</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`P:<a s=49>real</a>`</t>; <t>`J:<a s=49>real</a>`</t>] <a s=76>NS_CONE_UPPER_ROOT_GE</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`P <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4 <m c=1>+</m> <m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>,
+           <t>`vp:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`<a s=6>ns_cone_U</a> P J`</t>, <t>`u:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=44>REPEAT</a> <a s=82>DISCH_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (v <m c=5>-</m> u) <m c=7>*</m> (v <m c=5>-</m> vp)`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=83>REAL_MUL_POS_LT</a>] <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Lemma 4.5 (1) in the variables P = Pc, J = Jc, v = vs.                    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=84>NS_CONE_NEC</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>v</v> <v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> <v>v</v> <m c=8>&lt;</m> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v>
+           <a s=43>==&gt;</a> <v>v</v> <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> (<v>v</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>J</v> <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <m c=7>*</m> (<v>P</v> <m c=5>-</m> <v>v</v>) <m c=2>pow</m> 2`</t>,
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`P:<a s=49>real</a>`</t>; <t>`J:<a s=49>real</a>`</t>] <a s=65>NS_CONE_U_LE</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=82>DISCH_TAC</a>] <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`P:<a s=49>real</a>`</t>; <t>`J:<a s=49>real</a>`</t>; <t>`v:<a s=49>real</a>`</t>] <a s=52>NS_CONE_U_FACTOR</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`P:<a s=49>real</a>`</t>; <t>`J:<a s=49>real</a>`</t>] <a s=76>NS_CONE_UPPER_ROOT_GE</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=86>UNDISCH_TAC</a> <t>`v <m c=8>&lt;</m> <a s=6>ns_cone_U</a> P J`</t> <a s=46>THEN</a> <a s=86>UNDISCH_TAC</a> <t>`<a s=6>ns_cone_U</a> P J <m c=10>&lt;=</m> P`</t> <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`P <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4 <m c=1>+</m> <m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16)`</t>,
+           <t>`vp:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=61>SPEC_TAC</a>(<t>`<a s=6>ns_cone_U</a> P J`</t>, <t>`u:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=44>REPEAT</a> <a s=82>DISCH_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (u <m c=5>-</m> v) <m c=7>*</m> (vp <m c=5>-</m> v)`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=87>REAL_LT_MUL</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=88>POP_ASSUM</a> <a s=47>MP_TAC</a> <a s=46>THEN</a> <m c=11>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=89>NS_CONE_EQUIV_CORE</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>v</v> <v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>v</v>
+     <a s=43>==&gt;</a> (<m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> <v>v</v> <m c=8>&lt;</m> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v> &lt;=&gt;
+          <v>v</v> <m c=8>&lt;</m> <v>P</v> <a s=32>/\</a> (<v>v</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>J</v> <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <m c=7>*</m> (<v>P</v> <m c=5>-</m> <v>v</v>) <m c=2>pow</m> 2)`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=90>EQ_TAC</a> <a s=55>THENL</a>
+   [<a s=91>MESON_TAC</a>[<a s=84>NS_CONE_NEC</a>];
+    <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+    <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>2 <m c=8>&lt;</m> P`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+    <a s=71>ASM_REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=56>MATCH_MP_TAC</a> <a s=79>NS_CONE_SUFF</a> <a s=46>THEN</a>
+    <a s=71>ASM_REWRITE_TAC</a>[]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Target 1 (Lemma 4.5 (1)): for vs &gt; 2 the relaxed cone condition, hence    *)</c>
+<c>(* the admissible one, is equivalent to (4.22).                              *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=92>NS_CONE_ADMISSIBLE_EQUIV</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v>. <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>
+    <a s=43>==&gt;</a> (<a s=28>ns_relaxed_cone</a> <v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v> &lt;=&gt;
+         <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=8>&lt;</m> <v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <a s=32>/\</a>
+         (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> (<v>ps2</v> <m c=5>-</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps1</v>) <m c=2>pow</m> 2 <m c=8>&lt;</m>
+         <m c=4>&amp;</m>2 <m c=7>*</m> (<v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <m c=5>-</m> (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>)) <m c=2>pow</m> 2)`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[<a s=27>ns_relaxed_cone</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=80>SPECL</a> [<t>`a <m c=1>+</m> bs <m c=2>pow</m> 2 <m c=3>/</m> a`</t>; <t>`ps1 <m c=1>+</m> (<m c=9>--</m>bs <m c=3>/</m> a) <m c=7>*</m> ps2`</t>;
+                <t>`ps2 <m c=5>-</m> (<m c=9>--</m>bs <m c=3>/</m> a) <m c=7>*</m> ps1`</t>] <a s=89>NS_CONE_EQUIV_CORE</a>) <a s=46>THEN</a>
+  <a s=71>ASM_REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=93>DISCH_THEN</a> <a s=94>SUBST1_TAC</a> <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<m c=12>REAL_ARITH</m> <t>`<a s=39>!</a><v>x</v> <v>y</v> <v>z</v>:<a s=49>real</a>. (<v>x</v> <m c=1>+</m> <v>y</v>) <m c=5>-</m> <v>z</v> = <v>x</v> <m c=1>+</m> <v>y</v> <m c=5>-</m> <v>z</v>`</t>]);;
+
+<k>let</k> <d s=98>NS_CONE_ADMISSIBLE_EQUIV_ALT</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v>. <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>
+    <a s=43>==&gt;</a> (<a s=36>ns_admissible_cone</a> <v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v> &lt;=&gt;
+         <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=8>&lt;</m> <v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <a s=32>/\</a>
+         (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> (<v>ps2</v> <m c=5>-</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps1</v>) <m c=2>pow</m> 2 <m c=8>&lt;</m>
+         <m c=4>&amp;</m>2 <m c=7>*</m> (<v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <m c=5>-</m> (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>)) <m c=2>pow</m> 2)`</t>,
+  <a s=99>SIMP_TAC</a>[<a s=35>ns_admissible_cone</a>; <a s=92>NS_CONE_ADMISSIBLE_EQUIV</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The admissible cone in gap form (the gap map Psi of N15): a &gt; 0, vs &gt; 2,  *)</c>
+<c>(* Pc &gt; vs and (vs - 2) Jc^2 &lt; 2 (Pc - vs)^2, with no side condition.        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=100>NS_CONE_ADMISSIBLE_GAP</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v>.
+     <a s=36>ns_admissible_cone</a> <v>a</v> <v>bs</v> <v>ps1</v> <v>ps2</v> &lt;=&gt;
+     <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <a s=32>/\</a>
+     <v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=8>&lt;</m> <v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <a s=32>/\</a>
+     (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> (<v>ps2</v> <m c=5>-</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps1</v>) <m c=2>pow</m> 2 <m c=8>&lt;</m>
+     <m c=4>&amp;</m>2 <m c=7>*</m> (<v>ps1</v> <m c=1>+</m> (<m c=9>--</m><v>bs</v> <m c=3>/</m> <v>a</v>) <m c=7>*</m> <v>ps2</v> <m c=5>-</m> (<v>a</v> <m c=1>+</m> <v>bs</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>)) <m c=2>pow</m> 2`</t>,
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a>
+  <a s=101>ASM_CASES_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> a <a s=32>/\</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> a <m c=1>+</m> bs <m c=2>pow</m> 2 <m c=3>/</m> a`</t> <a s=55>THENL</a>
+   [<a s=102>FIRST_ASSUM</a>(<k>fun</k> th -&gt;
+      <a s=53>REWRITE_TAC</a>[<a s=103>MATCH_MP</a> <a s=98>NS_CONE_ADMISSIBLE_EQUIV_ALT</a> <a href="#L185">th</a>]) <a s=46>THEN</a>
+    <a s=71>ASM_REWRITE_TAC</a>[];
+    <a s=53>REWRITE_TAC</a>[<a s=35>ns_admissible_cone</a>; <a s=27>ns_relaxed_cone</a>] <a s=46>THEN</a> <a s=104>ASM_MESON_TAC</a>[]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* For P &gt; 2 the lower root exceeds 2, so 2 &lt; ns_cone_U P J &lt;= P.            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=105>NS_CONE_U_GT_2</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>P</v> <v>J</v>. <m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>P</v> <a s=43>==&gt;</a> <m c=4>&amp;</m>2 <m c=8>&lt;</m> <a s=6>ns_cone_U</a> <v>P</v> <v>J</v>`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=3>ns_cone_U</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=6>abs</m> J <m c=7>*</m> <a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16) <m c=8>&lt;</m> (P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>4`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a> [<a s=59>ALL_TAC</a>; <m c=11>REAL_ARITH_TAC</m>] <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=106>REAL_POW_LT2_REV</a> <a s=46>THEN</a> <a s=107>EXISTS_TAC</a> <t>`2`</t> <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a>
+   [<a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`J:<a s=49>real</a>`</t> <a s=50>REAL_LE_POW_2</a>) <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=108>REAL_POW_MUL</a>; <a s=60>REAL_POW2_ABS</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<a s=26>sqrt</a>((P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16) <m c=2>pow</m> 2 = (P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=3>/</m> <m c=4>&amp;</m>2 <m c=1>+</m> J <m c=2>pow</m> 2 <m c=3>/</m> <m c=4>&amp;</m>16`</t>
+  <a s=94>SUBST1_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=57>SQRT_POW_2</a> <a s=46>THEN</a> <a s=56>MATCH_MP_TAC</a> <a s=37>NS_CONE_RADICAND_POS</a> <a s=46>THEN</a>
+    <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (P <m c=5>-</m> <m c=4>&amp;</m>2) <m c=2>pow</m> 2`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=109>REAL_POW_LT</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <m c=11>REAL_ARITH_TAC</m>);;
+
+<c>(* ========================================================================= *)</c>
+<c>(* Fragment f1: Lemma 4.5 (2), the uniform large-ps1 sufficient test on a    *)</c>
+<c>(* compact parameter set, target NS_CONE_UNIFORM_LARGE_P.                   *)</c>
+<c>(* With c = (a - b w)/a, v = a + b^2/a and                                   *)</c>
+<c>(* D = 2 - (2 b w + b^2/a + (a - 2) w^2) &gt; 0 the relaxed cone holds at       *)</c>
+<c>(* (a, b, p, w p) once p exceeds the threshold (2 + v)/c + 4 c v / D, which  *)</c>
+<c>(* is continuous, hence bounded above, on the compact set.                   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Pointwise algebra: Pc = p c, Jc = p (w + b/a), and                        *)</c>
+<c>(* 2 (Pc - v)^2 - (v - 2) Jc^2 = p (p D - 4 c v) + p^2 (b/a)^2 D + 2 v^2.     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=110>NS_CONE_LARGE_P_ALG</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>a</v> <v>b</v> <v>w</v> <v>p</v>.
+     <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <a s=32>/\</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v> <a s=32>/\</a>
+     <m c=4>&amp;</m>0 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>b</v> <m c=7>*</m> <v>w</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=1>+</m> (<v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>w</v> <m c=2>pow</m> 2) <a s=32>/\</a>
+     <m c=4>&amp;</m>2 <m c=1>+</m> <v>a</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=8>&lt;</m> <v>p</v> <m c=7>*</m> ((<v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v>) <m c=3>/</m> <v>a</v>) <a s=32>/\</a>
+     <m c=4>&amp;</m>4 <m c=7>*</m> ((<v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v>) <m c=3>/</m> <v>a</v>) <m c=7>*</m> (<v>a</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>) <m c=8>&lt;</m>
+     <v>p</v> <m c=7>*</m> (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>b</v> <m c=7>*</m> <v>w</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=1>+</m> (<v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>w</v> <m c=2>pow</m> 2))
+     <a s=43>==&gt;</a> <a s=28>ns_relaxed_cone</a> <v>a</v> <v>b</v> <v>p</v> (<v>w</v> <m c=7>*</m> <v>p</v>)`</t>,
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=111>~</a>(a = <m c=4>&amp;</m>0)`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=10>&lt;=</m> b <m c=2>pow</m> 2 <m c=3>/</m> a`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=112>REAL_LE_DIV</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=50>REAL_LE_POW_2</a>] <a s=46>THEN</a>
+    <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=113>REAL_LT_DIV</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> p`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> p <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a)`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+     [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+    <a s=53>REWRITE_TAC</a>[<a s=83>REAL_MUL_POS_LT</a>] <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=27>ns_relaxed_cone</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`p <m c=1>+</m> (<m c=9>--</m>b <m c=3>/</m> a) <m c=7>*</m> (w <m c=7>*</m> p) = p <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a)`</t>
+  <a s=94>SUBST1_TAC</a> <a s=55>THENL</a>
+   [<a s=86>UNDISCH_TAC</a> <t>`<a s=111>~</a>(a = <m c=4>&amp;</m>0)`</t> <a s=46>THEN</a> <a s=63>CONV_TAC</a> <a s=64>REAL_FIELD</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`w <m c=7>*</m> p <m c=5>-</m> (<m c=9>--</m>b <m c=3>/</m> a) <m c=7>*</m> p = p <m c=7>*</m> (w <m c=1>+</m> b <m c=3>/</m> a)`</t> <a s=94>SUBST1_TAC</a> <a s=55>THENL</a>
+   [<a s=86>UNDISCH_TAC</a> <t>`<a s=111>~</a>(a = <m c=4>&amp;</m>0)`</t> <a s=46>THEN</a> <a s=63>CONV_TAC</a> <a s=64>REAL_FIELD</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=71>ASM_REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=79>NS_CONE_SUFF</a> <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=4>&amp;</m>2 <m c=7>*</m> (p <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a) <m c=5>-</m> (a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a)) <m c=2>pow</m> 2 <m c=5>-</m>
+    ((a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a) <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> (p <m c=7>*</m> (w <m c=1>+</m> b <m c=3>/</m> a)) <m c=2>pow</m> 2 =
+    p <m c=7>*</m> (p <m c=7>*</m> (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2)) <m c=5>-</m>
+         <m c=4>&amp;</m>4 <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a) <m c=7>*</m> (a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a)) <m c=1>+</m>
+    p <m c=2>pow</m> 2 <m c=7>*</m> (b <m c=3>/</m> a) <m c=2>pow</m> 2 <m c=7>*</m>
+    (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2)) <m c=1>+</m>
+    <m c=4>&amp;</m>2 <m c=7>*</m> (a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a) <m c=2>pow</m> 2`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=86>UNDISCH_TAC</a> <t>`<a s=111>~</a>(a = <m c=4>&amp;</m>0)`</t> <a s=46>THEN</a> <a s=63>CONV_TAC</a> <a s=64>REAL_FIELD</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> p <m c=7>*</m> (p <m c=7>*</m> (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2)) <m c=5>-</m>
+              <m c=4>&amp;</m>4 <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a) <m c=7>*</m> (a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a))`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=87>REAL_LT_MUL</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=4>&amp;</m>0 <m c=10>&lt;=</m> p <m c=2>pow</m> 2 <m c=7>*</m> (b <m c=3>/</m> a) <m c=2>pow</m> 2 <m c=7>*</m>
+          (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2))`</t>
+  <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=77>REAL_LE_MUL</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=50>REAL_LE_POW_2</a>] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=77>REAL_LE_MUL</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=50>REAL_LE_POW_2</a>] <a s=46>THEN</a>
+    <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=48>SPEC</a> <t>`a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a`</t> <a s=50>REAL_LE_POW_2</a>) <a s=46>THEN</a>
+  <m c=11>REAL_ARITH_TAC</m>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Pointwise test with the explicit threshold (2 + v)/c + 4 c v / D.         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=114>NS_CONE_LARGE_P_POINT</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>a</v> <v>b</v> <v>w</v> <v>p</v>.
+     <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <a s=32>/\</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v> <a s=32>/\</a>
+     <m c=4>&amp;</m>2 <m c=7>*</m> <v>b</v> <m c=7>*</m> <v>w</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=1>+</m> (<v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>w</v> <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <a s=32>/\</a>
+     (<m c=4>&amp;</m>2 <m c=1>+</m> <v>a</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>) <m c=3>/</m> ((<v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v>) <m c=3>/</m> <v>a</v>) <m c=1>+</m>
+     (<m c=4>&amp;</m>4 <m c=7>*</m> ((<v>a</v> <m c=5>-</m> <v>b</v> <m c=7>*</m> <v>w</v>) <m c=3>/</m> <v>a</v>) <m c=7>*</m> (<v>a</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v>)) <m c=3>/</m>
+     (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>b</v> <m c=7>*</m> <v>w</v> <m c=1>+</m> <v>b</v> <m c=2>pow</m> 2 <m c=3>/</m> <v>a</v> <m c=1>+</m> (<v>a</v> <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>w</v> <m c=2>pow</m> 2)) <m c=8>&lt;</m> <v>p</v>
+     <a s=43>==&gt;</a> <a s=28>ns_relaxed_cone</a> <v>a</v> <v>b</v> <v>p</v> (<v>w</v> <m c=7>*</m> <v>p</v>)`</t>,
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a> <a s=56>MATCH_MP_TAC</a> <a s=110>NS_CONE_LARGE_P_ALG</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=10>&lt;=</m> b <m c=2>pow</m> 2 <m c=3>/</m> a`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=112>REAL_LE_DIV</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=50>REAL_LE_POW_2</a>] <a s=46>THEN</a>
+    <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=113>REAL_LT_DIV</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> <m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2)`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a> [<a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (<m c=4>&amp;</m>2 <m c=1>+</m> a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a) <m c=3>/</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a)`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=113>REAL_LT_DIV</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> (<m c=4>&amp;</m>4 <m c=7>*</m> ((a <m c=5>-</m> b <m c=7>*</m> w) <m c=3>/</m> a) <m c=7>*</m> (a <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a)) <m c=3>/</m>
+         (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> b <m c=7>*</m> w <m c=1>+</m> b <m c=2>pow</m> 2 <m c=3>/</m> a <m c=1>+</m> (a <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> w <m c=2>pow</m> 2))`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=113>REAL_LT_DIV</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=87>REAL_LT_MUL</a> <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<m c=11>REAL_ARITH_TAC</m>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=87>REAL_LT_MUL</a> <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=71>ASM_REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a>
+   [<a s=58>ASM_SIMP_TAC</a>[<a s=115>GSYM</a> <a s=116>REAL_LT_LDIV_EQ</a>] <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>;
+    <a s=58>ASM_SIMP_TAC</a>[<a s=115>GSYM</a> <a s=116>REAL_LT_LDIV_EQ</a>] <a s=46>THEN</a> <a s=51>ASM_REAL_ARITH_TAC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Continuity of coordinates, and an upper bound for a continuous            *)</c>
+<c>(* real-valued function on a compact set.                                    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=117>NS_CONE_CONTINUOUS_MAP_COMPONENT</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>s</v>:<a s=49>real</a>^N-&gt;bool i.
+     <a s=118>continuous_map</a> (<a s=119>subtopology</a> <a s=120>euclidean</a> <v>s</v>,<a s=121>euclideanreal</a>) (\<v>x</v>. <v>x</v><a s=122>$</a>i)`</t>,
+  <a s=44>REPEAT</a> <a s=62>GEN_TAC</a> <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=123>ISPECL</a> [<t>`<a s=119>subtopology</a> <a s=120>euclidean</a> (s:<a s=49>real</a>^N-&gt;bool)`</t>; <t>`\<v>x</v>:<a s=49>real</a>^N. <v>x</v>`</t>;
+                 <t>`i:num`</t>] <a s=124>CONTINUOUS_MAP_EUCLIDEAN_COMPONENT</a>) <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=93>DISCH_THEN</a> <a s=56>MATCH_MP_TAC</a> <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=125>CONTINUOUS_MAP_FROM_SUBTOPOLOGY</a> <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[<a s=126>CONTINUOUS_MAP_ID</a>]);;
+
+<k>let</k> <d s=127>NS_CONE_COMPACT_UPPER_BOUND</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>K</v>:<a s=49>real</a>^N-&gt;bool f.
+     <a s=128>compact</a> <v>K</v> <a s=32>/\</a> <a s=118>continuous_map</a> (<a s=119>subtopology</a> <a s=120>euclidean</a> <v>K</v>,<a s=121>euclideanreal</a>) f
+     <a s=43>==&gt;</a> <a s=129>?</a><v>B</v>. <a s=39>!</a><v>x</v>. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=43>==&gt;</a> f <v>x</v> <m c=10>&lt;=</m> <v>B</v>`</t>,
+  <a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=131>real_bounded</a> (<a s=132>IMAGE</a> (f:<a s=49>real</a>^N-&gt;<a s=49>real</a>) K)`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+   [<a s=56>MATCH_MP_TAC</a> <a s=133>REAL_COMPACT_IMP_BOUNDED</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=134>real_compact_def</a>] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=135>IMAGE_COMPACT_IN</a> <a s=46>THEN</a>
+    <a s=107>EXISTS_TAC</a> <t>`<a s=119>subtopology</a> <a s=120>euclidean</a> (K:<a s=49>real</a>^N-&gt;bool)`</t> <a s=46>THEN</a>
+    <a s=71>ASM_REWRITE_TAC</a>[<a s=136>COMPACT_IN_SUBTOPOLOGY</a>; <a s=137>COMPACT_IN_EUCLIDEAN</a>; <a s=138>SUBSET_REFL</a>];
+    <a s=53>REWRITE_TAC</a>[<a s=139>real_bounded</a>; <a s=140>FORALL_IN_IMAGE</a>] <a s=46>THEN</a>
+    <a s=91>MESON_TAC</a>[<a s=141>REAL_ABS_LE</a>; <a s=142>REAL_LE_TRANS</a>]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The threshold is continuous on a set where the hypotheses of Lemma 4.5    *)</c>
+<c>(* (2) hold.                                                                 *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=143>NS_CONE_THRESHOLD_CONTINUOUS</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>K</v>:<a s=49>real</a>^3-&gt;bool.
+     (<a s=39>!</a><v>x</v>. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=43>==&gt;</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <a s=32>/\</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <a s=32>/\</a>
+                     <m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2)
+     <a s=43>==&gt;</a> <a s=118>continuous_map</a> (<a s=119>subtopology</a> <a s=120>euclidean</a> <v>K</v>,<a s=121>euclideanreal</a>)
+          (\<v>x</v>. (<m c=4>&amp;</m>2 <m c=1>+</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=3>/</m> ((<v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3) <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=1>+</m>
+               (<m c=4>&amp;</m>4 <m c=7>*</m> ((<v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3) <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=7>*</m> (<v>x</v><a s=122>$</a>1 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1)) <m c=3>/</m>
+               (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m>
+                      (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2)))`</t>,
+  <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=82>DISCH_TAC</a> <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=39>!</a><v>x</v>:<a s=49>real</a>^3. <v>x</v> <a s=130>IN</a> K <a s=43>==&gt;</a> <a s=111>~</a>(<v>x</v><a s=122>$</a>1 = <m c=4>&amp;</m>0)`</t> <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=104>ASM_MESON_TAC</a>[<a s=144>REAL_LT_IMP_NZ</a>]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a> <t>`<a s=39>!</a><v>x</v>:<a s=49>real</a>^3. <v>x</v> <a s=130>IN</a> K <a s=43>==&gt;</a> <a s=111>~</a>((<v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3) <m c=3>/</m> <v>x</v><a s=122>$</a>1 = <m c=4>&amp;</m>0)`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+    <a s=54>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=8>&lt;</m> ((x:<a s=49>real</a>^3)<a s=122>$</a>1 <m c=5>-</m> x<a s=122>$</a>2 <m c=7>*</m> x<a s=122>$</a>3) <m c=3>/</m> x<a s=122>$</a>1`</t> <a s=47>MP_TAC</a> <a s=55>THENL</a>
+     [<a s=56>MATCH_MP_TAC</a> <a s=113>REAL_LT_DIV</a> <a s=46>THEN</a> <a s=104>ASM_MESON_TAC</a>[]; <a s=51>ASM_REAL_ARITH_TAC</a>];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=54>SUBGOAL_THEN</a>
+   <t>`<a s=39>!</a><v>x</v>:<a s=49>real</a>^3. <v>x</v> <a s=130>IN</a> K
+       <a s=43>==&gt;</a> <a s=111>~</a>(<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2)
+             = <m c=4>&amp;</m>0)`</t>
+  <a s=66>ASSUME_TAC</a> <a s=55>THENL</a>
+   [<a s=44>REPEAT</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+    <a s=54>SUBGOAL_THEN</a>
+     <t>`<m c=4>&amp;</m>2 <m c=7>*</m> (x:<a s=49>real</a>^3)<a s=122>$</a>2 <m c=7>*</m> x<a s=122>$</a>3 <m c=1>+</m> x<a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> x<a s=122>$</a>1 <m c=1>+</m> (x<a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> x<a s=122>$</a>3 <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2`</t>
+    <a s=47>MP_TAC</a> <a s=55>THENL</a> [<a s=104>ASM_MESON_TAC</a>[]; <a s=51>ASM_REAL_ARITH_TAC</a>];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=44>REPEAT</a>((<a s=145>MATCH_ACCEPT_TAC</a> <a s=117>NS_CONE_CONTINUOUS_MAP_COMPONENT</a> <a s=146>ORELSE</a>
+          <a s=145>MATCH_ACCEPT_TAC</a> <a s=147>CONTINUOUS_MAP_REAL_CONST</a> <a s=146>ORELSE</a>
+          <a s=56>MATCH_MP_TAC</a> <a s=148>CONTINUOUS_MAP_REAL_ADD</a> <a s=146>ORELSE</a>
+          <a s=56>MATCH_MP_TAC</a> <a s=149>CONTINUOUS_MAP_REAL_SUB</a> <a s=146>ORELSE</a>
+          <a s=56>MATCH_MP_TAC</a> <a s=150>CONTINUOUS_MAP_REAL_MUL</a> <a s=146>ORELSE</a>
+          <a s=56>MATCH_MP_TAC</a> <a s=151>CONTINUOUS_MAP_REAL_DIV</a> <a s=146>ORELSE</a>
+          <a s=56>MATCH_MP_TAC</a> <a s=152>CONTINUOUS_MAP_REAL_POW</a>) <a s=46>THEN</a>
+         <a s=44>REPEAT</a> <a s=85>CONJ_TAC</a>) <a s=46>THEN</a>
+  <a s=71>ASM_REWRITE_TAC</a>[<a s=153>TOPSPACE_EUCLIDEAN_SUBTOPOLOGY</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Target 2 (Lemma 4.5 (2)): one threshold PK for the whole compact set.     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=154>NS_CONE_UNIFORM_LARGE_P</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>K</v>. <a s=128>compact</a> <v>K</v> <a s=32>/\</a>
+      (<a s=39>!</a><v>x</v>:<a s=49>real</a>^3. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=43>==&gt;</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <a s=32>/\</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <a s=32>/\</a>
+                            <m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2)
+      <a s=43>==&gt;</a> <a s=129>?</a><v>PK</v>. <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>PK</v> <a s=32>/\</a>
+               <a s=39>!</a><v>x</v> <v>ps1</v>. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=32>/\</a> <v>PK</v> <m c=10>&lt;=</m> <v>ps1</v> <a s=43>==&gt;</a> <a s=28>ns_relaxed_cone</a> (<v>x</v><a s=122>$</a>1) (<v>x</v><a s=122>$</a>2) <v>ps1</v> (<v>x</v><a s=122>$</a>3 <m c=7>*</m> <v>ps1</v>)`</t>,
+  <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=47>MP_TAC</a>(<a s=123>ISPECL</a>
+   [<t>`K:<a s=49>real</a>^3-&gt;bool`</t>;
+    <t>`\<v>x</v>:<a s=49>real</a>^3. (<m c=4>&amp;</m>2 <m c=1>+</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=3>/</m> ((<v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3) <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=1>+</m>
+                (<m c=4>&amp;</m>4 <m c=7>*</m> ((<v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3) <m c=3>/</m> <v>x</v><a s=122>$</a>1) <m c=7>*</m> (<v>x</v><a s=122>$</a>1 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1)) <m c=3>/</m>
+                (<m c=4>&amp;</m>2 <m c=5>-</m> (<m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m>
+                       (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2))`</t>]
+   <a s=127>NS_CONE_COMPACT_UPPER_BOUND</a>) <a s=46>THEN</a>
+  <a s=81>ANTS_TAC</a> <a s=55>THENL</a>
+   [<a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=71>ASM_REWRITE_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+    <a s=56>MATCH_MP_TAC</a> <a s=143>NS_CONE_THRESHOLD_CONTINUOUS</a> <a s=46>THEN</a> <a s=71>ASM_REWRITE_TAC</a>[];
+    <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=53>REWRITE_TAC</a>[] <a s=46>THEN</a> <a s=93>DISCH_THEN</a>(<a s=155>X_CHOOSE_TAC</a> <t>`B:<a s=49>real</a>`</t>) <a s=46>THEN</a>
+  <a s=107>EXISTS_TAC</a> <t>`<m c=6>abs</m> B <m c=1>+</m> <m c=4>&amp;</m>1`</t> <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<m c=11>REAL_ARITH_TAC</m>; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=156>MAP_EVERY</a> <a s=157>X_GEN_TAC</a> [<t>`x:<a s=49>real</a>^3`</t>; <t>`ps1:<a s=49>real</a>`</t>] <a s=46>THEN</a> <a s=45>STRIP_TAC</a> <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=114>NS_CONE_LARGE_P_POINT</a> <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=104>ASM_MESON_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=104>ASM_MESON_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=85>CONJ_TAC</a> <a s=55>THENL</a> [<a s=104>ASM_MESON_TAC</a>[]; <a s=59>ALL_TAC</a>] <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=158>REAL_LET_TRANS</a> <a s=46>THEN</a> <a s=107>EXISTS_TAC</a> <t>`B:<a s=49>real</a>`</t> <a s=46>THEN</a> <a s=85>CONJ_TAC</a> <a s=55>THENL</a>
+   [<a s=104>ASM_MESON_TAC</a>[]; <a s=51>ASM_REAL_ARITH_TAC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The admissible form: where also vs &gt; 2 the data are admissible.           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=159>NS_CONE_UNIFORM_LARGE_P_ADMISSIBLE</d> = <a s=38>prove</a>
+ (<t>`<a s=39>!</a><v>K</v>. <a s=128>compact</a> <v>K</v> <a s=32>/\</a>
+      (<a s=39>!</a><v>x</v>:<a s=49>real</a>^3. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=43>==&gt;</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <a s=32>/\</a> <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <m c=5>-</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <a s=32>/\</a>
+                            <m c=4>&amp;</m>2 <m c=7>*</m> <v>x</v><a s=122>$</a>2 <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> (<v>x</v><a s=122>$</a>1 <m c=5>-</m> <m c=4>&amp;</m>2) <m c=7>*</m> <v>x</v><a s=122>$</a>3 <m c=2>pow</m> 2 <m c=8>&lt;</m> <m c=4>&amp;</m>2)
+      <a s=43>==&gt;</a> <a s=129>?</a><v>PK</v>. <m c=4>&amp;</m>0 <m c=8>&lt;</m> <v>PK</v> <a s=32>/\</a>
+               <a s=39>!</a><v>x</v> <v>ps1</v>. <v>x</v> <a s=130>IN</a> <v>K</v> <a s=32>/\</a> <v>PK</v> <m c=10>&lt;=</m> <v>ps1</v>
+                       <a s=43>==&gt;</a> <a s=28>ns_relaxed_cone</a> (<v>x</v><a s=122>$</a>1) (<v>x</v><a s=122>$</a>2) <v>ps1</v> (<v>x</v><a s=122>$</a>3 <m c=7>*</m> <v>ps1</v>) <a s=32>/\</a>
+                           (<m c=4>&amp;</m>2 <m c=8>&lt;</m> <v>x</v><a s=122>$</a>1 <m c=1>+</m> <v>x</v><a s=122>$</a>2 <m c=2>pow</m> 2 <m c=3>/</m> <v>x</v><a s=122>$</a>1
+                            <a s=43>==&gt;</a> <a s=36>ns_admissible_cone</a> (<v>x</v><a s=122>$</a>1) (<v>x</v><a s=122>$</a>2) <v>ps1</v> (<v>x</v><a s=122>$</a>3 <m c=7>*</m> <v>ps1</v>))`</t>,
+  <a s=62>GEN_TAC</a> <a s=46>THEN</a> <a s=93>DISCH_THEN</a>(<a s=47>MP_TAC</a> <a s=160>o</a> <a s=103>MATCH_MP</a> <a s=154>NS_CONE_UNIFORM_LARGE_P</a>) <a s=46>THEN</a>
+  <a s=56>MATCH_MP_TAC</a> <a s=161>MONO_EXISTS</a> <a s=46>THEN</a> <a s=53>REWRITE_TAC</a>[<a s=35>ns_admissible_cone</a>] <a s=46>THEN</a>
+  <a s=91>MESON_TAC</a>[]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[14,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[264,"../../hol-light/real.ml.html"],[221,"../../hol-light/bool.ml.html"],[273,"../../hol-light/tactics.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[270,"../../hol-light/simp.ml.html"],[265,"../../hol-light/realarith.ml.html"],[254,"../../hol-light/meson.ml.html"],[227,"../../hol-light/class.ml.html"],[231,"../../hol-light/equal.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[226,"../../hol-light/cart.ml.html"],[269,"../../hol-light/sets.ml.html"],[249,"../../hol-light/lib.ml.html"],[275,"../../hol-light/theorems.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,17,0],[4,575,19],[5,150,27],[3,18,21],[6,105,570],[7,49,270],[8,2659,1253],[6,173,577],[1,1779,260],[9,65,376],[1,1783,261],[9,62,375],[6,87,568],[1,397,242],[6,122,571],[1,1764,255],[7,842,281],[8,2662,1254],[6,142,573],[1,1776,259],[6,130,572],[7,146,271],[9,54,373],[10,1618,335],[3,20,1],[3,21,22],[6,78,565],[1,1767,256],[7,278,274],[11,98,68],[6,95,569],[8,2656,1252],[3,25,2],[3,26,23],[3,32,3],[12,907,115],[11,244,70],[6,75,564],[7,274,273],[13,44795,2797],[11,159,69],[12,183,16],[12,688,89],[12,134,8],[12,446,58],[11,249,31],[9,1556,379],[10,1209,233],[14,617,43],[3,43,4],[15,666,55],[12,705,92],[12,134,9],[12,582,73],[10,1787,307],[15,738,76],[12,177,14],[10,1190,229],[12,466,61],[12,518,65],[12,350,46],[14,645,47],[3,63,5],[12,249,32],[10,1868,324],[10,811,167],[14,425,26],[10,639,136],[15,675,59],[10,423,92],[16,120,23],[14,566,41],[10,101,13],[3,80,6],[1,1724,218],[10,1783,306],[3,95,7],[11,263,32],[12,762,100],[12,432,57],[10,894,182],[3,115,8],[12,538,67],[12,458,60],[10,93,12],[12,259,34],[3,135,9],[12,451,59],[17,981,71],[3,151,10],[12,639,79],[12,404,53],[14,557,40],[16,536,31],[16,690,33],[3,163,11],[15,732,73],[3,176,12],[18,165,18],[12,273,38],[4,501,17],[17,979,70],[3,194,13],[10,1248,239],[12,474,64],[10,797,164],[10,628,134],[3,227,14],[11,429,74],[10,1164,224],[10,1160,223],[3,288,15],[19,373,43],[10,929,187],[3,325,16],[13,2215,2678],[13,428,2671],[20,24,2516],[13,17830,2745],[21,116,107],[11,294,36],[20,414,64],[13,2543,311],[13,2452,303],[3,335,17],[20,5297,2539],[11,326,71],[22,39,680],[13,18273,2747],[22,145,698],[13,18475,1505],[13,18467,1503],[13,7165,661],[13,6771,633],[20,5303,636],[22,402,64],[13,18272,1493],[22,253,45],[10,439,96],[1,1723,215],[3,353,18],[10,371,80],[12,574,72],[12,167,11],[13,21920,1703],[13,21982,1712],[13,21989,1713],[13,21924,1704],[13,22037,1720],[13,21931,1705],[20,120,22],[3,395,19],[12,473,63],[12,192,19],[12,472,62],[16,32,4],[3,427,20],[23,28,7],[24,366,63]];window.HOLDOC_SETS=[[4,5],[7,8,9],[10,11,12],[13,14],[15,16],[17,18,19,20],[21,22],[23,24,25],[29,30,31],[33,34],[40,41,42],[74,75],[95,96,97]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

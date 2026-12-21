@@ -1,0 +1,968 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_scaling.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_scaling.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_scaling.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (50)</summary><ul class="outline"><li class="k-definition"><a href="#L15" title="ns_affine_map">ns_affine_map</a></li>
+<li class="k-constant"><a href="#L16" title="ns_affine_map">ns_affine_map</a></li>
+<li class="k-definition"><a href="#L19" title="ns_periodize">ns_periodize</a></li>
+<li class="k-constant"><a href="#L20" title="ns_periodize">ns_periodize</a></li>
+<li class="k-theorem"><a href="#L27" title="NS_SCALING_BASIS_SPACE">NS_SCALING_BASIS_SPACE</a></li>
+<li class="k-theorem"><a href="#L41" title="NS_SCALING_BASIS_TIME">NS_SCALING_BASIS_TIME</a></li>
+<li class="k-theorem"><a href="#L51" title="NS_SCALING_BASIS_PASTECART">NS_SCALING_BASIS_PASTECART</a></li>
+<li class="k-theorem"><a href="#L63" title="NS_AFFINE_MAP_ALT">NS_AFFINE_MAP_ALT</a></li>
+<li class="k-theorem"><a href="#L70" title="NS_AFFINE_LINEAR_PART">NS_AFFINE_LINEAR_PART</a></li>
+<li class="k-theorem"><a href="#L76" title="NS_AFFINE_MAP_HAS_DERIVATIVE">NS_AFFINE_MAP_HAS_DERIVATIVE</a></li>
+<li class="k-theorem"><a href="#L94" title="NS_AFFINE_MAP_DIFFERENTIABLE">NS_AFFINE_MAP_DIFFERENTIABLE</a></li>
+<li class="k-theorem"><a href="#L98" title="NS_AFFINE_MAP_CONTINUOUS">NS_AFFINE_MAP_CONTINUOUS</a></li>
+<li class="k-theorem"><a href="#L102" title="NS_AFFINE_BASIS_IMAGE">NS_AFFINE_BASIS_IMAGE</a></li>
+<li class="k-theorem"><a href="#L114" title="NS_AFFINE_COMPOSE_DIFFERENTIABLE">NS_AFFINE_COMPOSE_DIFFERENTIABLE</a></li>
+<li class="k-theorem"><a href="#L125" title="PARTIAL_DERIVATIVE_NS_AFFINE">PARTIAL_DERIVATIVE_NS_AFFINE</a></li>
+<li class="k-theorem"><a href="#L146" title="PARTIAL_DERIVATIVE_NS_AFFINE_CMUL">PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a></li>
+<li class="k-theorem"><a href="#L159" title="NS_AFFINE_PREIMAGE_OPEN">NS_AFFINE_PREIMAGE_OPEN</a></li>
+<li class="k-theorem"><a href="#L164" title="PARTIAL_DERIVATIVE2_NS_AFFINE_CMUL">PARTIAL_DERIVATIVE2_NS_AFFINE_CMUL</a></li>
+<li class="k-theorem"><a href="#L202" title="NS_LAPLACIAN_SCALE">NS_LAPLACIAN_SCALE</a></li>
+<li class="k-theorem"><a href="#L211" title="NS_GRAD_SCALE">NS_GRAD_SCALE</a></li>
+<li class="k-theorem"><a href="#L220" title="NS_DIV_SCALE">NS_DIV_SCALE</a></li>
+<li class="k-theorem"><a href="#L228" title="NS_RESIDUAL_SCALE">NS_RESIDUAL_SCALE</a></li>
+<li class="k-theorem"><a href="#L252" title="NS_RESIDUAL_AFFINE">NS_RESIDUAL_AFFINE</a></li>
+<li class="k-theorem"><a href="#L308" title="NS_AFFINE_SPACE">NS_AFFINE_SPACE</a></li>
+<li class="k-theorem"><a href="#L312" title="NS_AFFINE_TIME">NS_AFFINE_TIME</a></li>
+<li class="k-theorem"><a href="#L317" title="NS_AFFINE_TIME_FACTS">NS_AFFINE_TIME_FACTS</a></li>
+<li class="k-theorem"><a href="#L330" title="NS_TIME_LT_OPEN">NS_TIME_LT_OPEN</a></li>
+<li class="k-theorem"><a href="#L339" title="NS_IMAGE_SCALING_MEM">NS_IMAGE_SCALING_MEM</a></li>
+<li class="k-theorem"><a href="#L350" title="NS_AFFINE_MAP_SMOOTH">NS_AFFINE_MAP_SMOOTH</a></li>
+<li class="k-theorem"><a href="#L364" title="NS_AFFINE_SMOOTH_CMUL">NS_AFFINE_SMOOTH_CMUL</a></li>
+<li class="k-theorem"><a href="#L380" title="NS_AFFINE_MAP_ONTO">NS_AFFINE_MAP_ONTO</a></li>
+<li class="k-theorem"><a href="#L400" title="NS_CANDIDATE_AFFINE">NS_CANDIDATE_AFFINE</a></li>
+<li class="k-theorem"><a href="#L486" title="PARTIAL_DERIVATIVE_TRANSLATE">PARTIAL_DERIVATIVE_TRANSLATE</a></li>
+<li class="k-theorem"><a href="#L501" title="NS_RESIDUAL_TRANSLATE">NS_RESIDUAL_TRANSLATE</a></li>
+<li class="k-theorem"><a href="#L508" title="NS_RESIDUAL_LOCAL">NS_RESIDUAL_LOCAL</a></li>
+<li class="k-theorem"><a href="#L542" title="SMOOTH_MAP_ON_LOCAL_EQ">SMOOTH_MAP_ON_LOCAL_EQ</a></li>
+<li class="k-theorem"><a href="#L560" title="SMOOTH_MAP_ON_TRANSLATE">SMOOTH_MAP_ON_TRANSLATE</a></li>
+<li class="k-theorem"><a href="#L576" title="NS_FLOOR_SHIFT_ONE">NS_FLOOR_SHIFT_ONE</a></li>
+<li class="k-theorem"><a href="#L583" title="NS_FLOOR_NEAR">NS_FLOOR_NEAR</a></li>
+<li class="k-theorem"><a href="#L595" title="NS_COMPACT_COMPONENT_MARGIN">NS_COMPACT_COMPONENT_MARGIN</a></li>
+<li class="k-theorem"><a href="#L613" title="NS_COMPACT_CUBE_MARGIN">NS_COMPACT_CUBE_MARGIN</a></li>
+<li class="k-theorem"><a href="#L639" title="NS_PASTECART_TRANSLATE">NS_PASTECART_TRANSLATE</a></li>
+<li class="k-theorem"><a href="#L645" title="NS_SPACE_INVARIANT_TRANSLATE">NS_SPACE_INVARIANT_TRANSLATE</a></li>
+<li class="k-theorem"><a href="#L653" title="NS_PERIODIZE_SELF">NS_PERIODIZE_SELF</a></li>
+<li class="k-theorem"><a href="#L663" title="NS_PERIODIZE_PERIODIC">NS_PERIODIZE_PERIODIC</a></li>
+<li class="k-theorem"><a href="#L676" title="NS_PERIODIZE_CUBE">NS_PERIODIZE_CUBE</a></li>
+<li class="k-theorem"><a href="#L695" title="NS_PERIODIZE_LOCAL">NS_PERIODIZE_LOCAL</a></li>
+<li class="k-theorem"><a href="#L757" title="NS_PERIODIZE_SMOOTH">NS_PERIODIZE_SMOOTH</a></li>
+<li class="k-theorem"><a href="#L786" title="NS_PERIODIZE_EQUATIONS">NS_PERIODIZE_EQUATIONS</a></li>
+<li class="k-theorem"><a href="#L824" title="NS_CANDIDATE_PERIODIZE">NS_CANDIDATE_PERIODIZE</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_spacetime.ml.html">src/ns_spacetime.ml</a></li></ul></details>
+<details><summary>Loaded by (6)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_endgame_d.ml.html">src/ns_endgame_d.ml</a></li><li><a href="ns_force_limits.ml.html">src/ns_force_limits.ml</a></li><li><a href="ns_localize.ml.html">src/ns_localize.ml</a></li><li><a href="ns_p55_base.ml.html">src/ns_p55_base.ml</a></li><li><a href="ns_sec69_base.ml.html">src/ns_sec69_base.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="892"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Affine scaling and spatial periodization of Navier-Stokes blowup         *)</c>
+<c>(* candidates (unit ns_scaling).                                            *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Space-time points are z = pastecart x (lift t) : real^(3,1)finite_sum,    *)</c>
+<c>(* coordinates 1, 2, 3 are space and 4 is time.  The affine map             *)</c>
+<c>(* ns_affine_map b c d sends (x,t) to (b x, c t + d); ns_periodize u         *)</c>
+<c>(* evaluates u at the representative of x in the cube [-1/2,1/2)^3.         *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_spacetime.ml.html"><g>"src/ns_spacetime.ml"</g></a>;;
+
+<a s=1>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=2>ns_affine_map</d> = <m c=0>new_definition</m>
+ <t>`<d s=5>ns_affine_map</d> b c d (z:<a s=6>real</a>^(3,1)finite_sum) =
+    <a s=7>pastecart</a> (b <a s=8>%</a> <a s=9>fstcart</a> z) (<a s=10>lift</a>(c <m c=1>*</m> <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=2>+</m> d))`</t>;;
+
+<k>let</k> <d s=19>ns_periodize</d> = <m c=0>new_definition</m>
+ <t>`<d s=20>ns_periodize</d> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) (z:<a s=6>real</a>^(3,1)finite_sum) =
+    u(<a s=7>pastecart</a> ((<a s=21>lambda</a> <v>i</v>. <a s=9>fstcart</a> z<a s=22>$</a><v>i</v> <m c=3>-</m> floor(<a s=9>fstcart</a> z<a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3) (<a s=15>sndcart</a> z))`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Basis vectors of space-time as pastecarts.                                *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=31>NS_SCALING_BASIS_SPACE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>k</v>. 1 <m c=6>&lt;=</m> <v>k</v> <a s=37>/\</a> <v>k</v> <m c=6>&lt;=</m> 3
+       <a s=38>==&gt;</a> <a s=9>fstcart</a>(<a s=39>basis</a> <v>k</v>:<a s=6>real</a>^(3,1)finite_sum) = <a s=39>basis</a> <v>k</v> <a s=37>/\</a>
+           <a s=15>sndcart</a>(<a s=39>basis</a> <v>k</v>:<a s=6>real</a>^(3,1)finite_sum) = <a s=40>vec</a> 0`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=46>DIMINDEX_3</a>; <a s=47>DIMINDEX_1</a>; <a s=48>FSTCART_COMPONENT</a>; <a s=49>SNDCART_COMPONENT</a>;
+           <a s=50>VEC_COMPONENT</a>] <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=52>BASIS_COMPONENT</a>; <a s=53>DIMINDEX_FINITE_SUM</a>; <a s=46>DIMINDEX_3</a>; <a s=47>DIMINDEX_1</a>;
+               <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> i <m c=6>&lt;=</m> 3 <m c=2>+</m> 1`</t>;
+               <a s=54>ARITH_RULE</a> <t>`1 <m c=6>&lt;=</m> i <a s=38>==&gt;</a> 1 <m c=6>&lt;=</m> i <m c=2>+</m> 3`</t>;
+               <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 1 <a s=38>==&gt;</a> i <m c=2>+</m> 3 <m c=6>&lt;=</m> 3 <m c=2>+</m> 1`</t>] <a s=43>THEN</a>
+  <a s=55>ASM_ARITH_TAC</a>);;
+
+<k>let</k> <d s=56>NS_SCALING_BASIS_TIME</d> = <a s=32>prove</a>
+ (<t>`<a s=9>fstcart</a>(<a s=39>basis</a> 4:<a s=6>real</a>^(3,1)finite_sum) = <a s=40>vec</a> 0 <a s=37>/\</a>
+   <a s=15>sndcart</a>(<a s=39>basis</a> 4:<a s=6>real</a>^(3,1)finite_sum) = <a s=10>lift</a>(<m c=4>&amp;</m>1)`</t>,
+  <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=46>DIMINDEX_3</a>; <a s=47>DIMINDEX_1</a>; <a s=48>FSTCART_COMPONENT</a>; <a s=49>SNDCART_COMPONENT</a>;
+           <a s=50>VEC_COMPONENT</a>; <a s=57>FORALL_1</a>; <a s=58>GSYM</a> <a s=59>drop</a>; <a s=60>LIFT_DROP</a>] <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=52>BASIS_COMPONENT</a>; <a s=53>DIMINDEX_FINITE_SUM</a>; <a s=46>DIMINDEX_3</a>; <a s=47>DIMINDEX_1</a>;
+               <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> i <m c=6>&lt;=</m> 4`</t>; <a s=61>ARITH</a>] <a s=43>THEN</a>
+  <a s=55>ASM_ARITH_TAC</a>);;
+
+<k>let</k> <d s=62>NS_SCALING_BASIS_PASTECART</d> = <a s=32>prove</a>
+ (<t>`(<a s=33>!</a><v>k</v>. 1 <m c=6>&lt;=</m> <v>k</v> <a s=37>/\</a> <v>k</v> <m c=6>&lt;=</m> 3
+        <a s=38>==&gt;</a> <a s=39>basis</a> <v>k</v>:<a s=6>real</a>^(3,1)finite_sum = <a s=7>pastecart</a> (<a s=39>basis</a> <v>k</v>) (<a s=40>vec</a> 0)) <a s=37>/\</a>
+   <a s=39>basis</a> 4:<a s=6>real</a>^(3,1)finite_sum = <a s=7>pastecart</a> (<a s=40>vec</a> 0) (<a s=10>lift</a>(<m c=4>&amp;</m>1))`</t>,
+  <a s=44>SIMP_TAC</a>[<a s=63>PASTECART_EQ</a>; <a s=64>FSTCART_PASTECART</a>; <a s=65>SNDCART_PASTECART</a>;
+           <a s=31>NS_SCALING_BASIS_SPACE</a>; <a s=56>NS_SCALING_BASIS_TIME</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The affine map: its linear part, derivative and partial derivatives of   *)</c>
+<c>(* compositions with it.                                                     *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=66>NS_AFFINE_MAP_ALT</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum).
+      <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v> =
+      <a s=7>pastecart</a> (<v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>z</v>) (<v>c</v> <a s=8>%</a> <a s=15>sndcart</a> <v>z</v>) <m c=2>+</m> <a s=7>pastecart</a> (<a s=40>vec</a> 0) (<a s=10>lift</a> <v>d</v>)`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=2>ns_affine_map</a>; <a s=68>PASTECART_ADD</a>; <a s=69>VECTOR_ADD_RID</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=70>LIFT_ADD</a>; <a s=71>LIFT_CMUL</a>; <a s=60>LIFT_DROP</a>]);;
+
+<k>let</k> <d s=72>NS_AFFINE_LINEAR_PART</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v>. <a s=73>linear</a> (\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (<v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (<v>c</v> <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>))`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=76>LINEAR_PASTECART</a> <a s=43>THEN</a> <a s=77>CONJ_TAC</a> <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=78>LINEAR_COMPOSE_CMUL</a> <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=79>LINEAR_FSTCART</a>; <a s=80>LINEAR_SNDCART</a>]);;
+
+<k>let</k> <d s=81>NS_AFFINE_MAP_HAS_DERIVATIVE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum).
+      (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <a s=82>has_derivative</a>
+       (\<v>h</v>. <a s=7>pastecart</a> (<v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (<v>c</v> <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>))) (<a s=83>at</a> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a>
+   [<t>`\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (b <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (c <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>)`</t>;
+    <t>`\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (b <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (c <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>)`</t>;
+    <t>`\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (<a s=40>vec</a> 0:<a s=6>real</a>^3) (<a s=10>lift</a> d)`</t>;
+    <t>`\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=40>vec</a> 0:<a s=6>real</a>^(3,1)finite_sum`</t>;
+    <t>`<a s=83>at</a> (z:<a s=6>real</a>^(3,1)finite_sum)`</t>] <a s=86>HAS_DERIVATIVE_ADD</a>) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=87>HAS_DERIVATIVE_CONST</a>; <a s=69>VECTOR_ADD_RID</a>] <a s=43>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+   [<a s=75>MATCH_MP_TAC</a> <a s=90>HAS_DERIVATIVE_LINEAR</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=72>NS_AFFINE_LINEAR_PART</a>];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=92>EQ_IMP</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=66>NS_AFFINE_MAP_ALT</a>]);;
+
+<k>let</k> <d s=96>NS_AFFINE_MAP_DIFFERENTIABLE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum). <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <a s=97>differentiable</a> (<a s=83>at</a> <v>z</v>)`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=98>differentiable</a>] <a s=43>THEN</a> <a s=99>MESON_TAC</a>[<a s=81>NS_AFFINE_MAP_HAS_DERIVATIVE</a>]);;
+
+<k>let</k> <d s=100>NS_AFFINE_MAP_CONTINUOUS</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum). <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <a s=101>continuous</a> (<a s=83>at</a> <v>z</v>)`</t>,
+  <a s=44>SIMP_TAC</a>[<a s=102>DIFFERENTIABLE_IMP_CONTINUOUS_AT</a>; <a s=96>NS_AFFINE_MAP_DIFFERENTIABLE</a>]);;
+
+<k>let</k> <d s=103>NS_AFFINE_BASIS_IMAGE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 4
+           <a s=38>==&gt;</a> <a s=7>pastecart</a> (<v>b</v> <a s=8>%</a> <a s=9>fstcart</a>(<a s=39>basis</a> <v>i</v>:<a s=6>real</a>^(3,1)finite_sum))
+                         (<v>c</v> <a s=8>%</a> <a s=15>sndcart</a>(<a s=39>basis</a> <v>i</v>:<a s=6>real</a>^(3,1)finite_sum)) =
+               (if <v>i</v> = 4 then <v>c</v> else <v>b</v>) <a s=8>%</a> <a s=39>basis</a> <v>i</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=104>ASM_CASES_TAC</a> <t>`i = 4`</t> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=62>NS_SCALING_BASIS_PASTECART</a>; <a s=64>FSTCART_PASTECART</a>; <a s=65>SNDCART_PASTECART</a>;
+                <a s=58>GSYM</a> <a s=106>PASTECART_CMUL</a>; <a s=107>VECTOR_MUL_RZERO</a>];
+    <a s=108>SUBGOAL_THEN</a> <t>`i <m c=6>&lt;=</m> 3`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a> [<a s=55>ASM_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=62>NS_SCALING_BASIS_PASTECART</a>; <a s=64>FSTCART_PASTECART</a>; <a s=65>SNDCART_PASTECART</a>;
+                 <a s=58>GSYM</a> <a s=106>PASTECART_CMUL</a>; <a s=107>VECTOR_MUL_RZERO</a>]]);;
+
+<k>let</k> <d s=110>NS_AFFINE_COMPOSE_DIFFERENTIABLE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>b</v> <v>c</v> <v>d</v> <v>z</v>.
+      <v>u</v> <a s=97>differentiable</a> (<a s=83>at</a> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>))
+      <a s=38>==&gt;</a> (\<v>z</v>. <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <a s=97>differentiable</a> (<a s=83>at</a> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`(\<v>z</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)(<a s=5>ns_affine_map</a> b c d <v>z</v>)) =
+                u <a s=111>o</a> <a s=5>ns_affine_map</a> b c d`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=113>o_THM</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=114>DIFFERENTIABLE_CHAIN_AT</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=96>NS_AFFINE_MAP_DIFFERENTIABLE</a>]);;
+
+<k>let</k> <d s=115>PARTIAL_DERIVATIVE_NS_AFFINE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>b</v> <v>c</v> <v>d</v> <v>z</v> <v>i</v>.
+      <v>u</v> <a s=97>differentiable</a> (<a s=83>at</a> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <a s=37>/\</a> 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 4
+      <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v> (\<v>z</v>. <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <v>z</v> =
+          (if <v>i</v> = 4 then <v>c</v> else <v>b</v>) <a s=8>%</a> <a s=116>partial_derivative</a> <v>i</v> <v>u</v> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`(\<v>z</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)(<a s=5>ns_affine_map</a> b c d <v>z</v>)) =
+                u <a s=111>o</a> <a s=5>ns_affine_map</a> b c d`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=113>o_THM</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`i:num`</t>; <t>`<a s=5>ns_affine_map</a> b c d`</t>; <t>`u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N`</t>;
+                 <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=117>PARTIAL_DERIVATIVE_CHAIN</a>) <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=96>NS_AFFINE_MAP_DIFFERENTIABLE</a>] <a s=43>THEN</a> <a s=118>DISCH_THEN</a> <a s=112>SUBST1_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`i:num`</t>; <t>`<a s=5>ns_affine_map</a> b c d`</t>;
+                 <t>`\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (b <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (c <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>)`</t>;
+                 <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=119>PARTIAL_DERIVATIVE_HAS_DERIVATIVE_UNIQUE</a>) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=81>NS_AFFINE_MAP_HAS_DERIVATIVE</a>] <a s=43>THEN</a> <a s=118>DISCH_THEN</a> <a s=112>SUBST1_TAC</a> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=103>NS_AFFINE_BASIS_IMAGE</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=120>partial_derivative</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=121>LINEAR_CMUL</a> <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=122>LINEAR_FRECHET_DERIVATIVE</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[]);;
+
+<k>let</k> <d s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>k</v> <v>b</v> <v>c</v> <v>d</v> <v>z</v> <v>i</v>.
+      <v>u</v> <a s=97>differentiable</a> (<a s=83>at</a> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <a s=37>/\</a> 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 4
+      <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v> (\<v>z</v>. <v>k</v> <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <v>z</v> =
+          (<v>k</v> <m c=1>*</m> (if <v>i</v> = 4 then <v>c</v> else <v>b</v>)) <a s=8>%</a>
+          <a s=116>partial_derivative</a> <v>i</v> <v>u</v> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`i:num`</t>; <t>`k:<a s=6>real</a>`</t>;
+                 <t>`\<v>z</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)(<a s=5>ns_affine_map</a> b c d <v>z</v>)`</t>;
+                 <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=124>PARTIAL_DERIVATIVE_CMUL</a>) <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=110>NS_AFFINE_COMPOSE_DIFFERENTIABLE</a>] <a s=43>THEN</a> <a s=118>DISCH_THEN</a> <a s=112>SUBST1_TAC</a> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=115>PARTIAL_DERIVATIVE_NS_AFFINE</a>; <a s=125>VECTOR_MUL_ASSOC</a>]);;
+
+<k>let</k> <d s=126>NS_AFFINE_PREIMAGE_OPEN</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> <v>s</v>. <a s=127>open</a> <v>s</v> <a s=38>==&gt;</a> <a s=127>open</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> z <a s=128>IN</a> <v>s</v>}`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=129>CONTINUOUS_OPEN_PREIMAGE_UNIV</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=130>ETA_AX</a>; <a s=100>NS_AFFINE_MAP_CONTINUOUS</a>]);;
+
+<k>let</k> <d s=131>PARTIAL_DERIVATIVE2_NS_AFFINE_CMUL</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>s</v> <v>k</v> <v>b</v> <v>c</v> <v>d</v> <v>z</v> <v>i</v> <v>j</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <a s=132>smooth_map_on</a> <v>s</v> <v>u</v> <a s=37>/\</a> <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a>
+      1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 4 <a s=37>/\</a> 1 <m c=6>&lt;=</m> <v>j</v> <a s=37>/\</a> <v>j</v> <m c=6>&lt;=</m> 4
+      <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v>
+            (<a s=116>partial_derivative</a> <v>j</v> (\<v>z</v>. <v>k</v> <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>))) <v>z</v> =
+          ((<v>k</v> <m c=1>*</m> (if <v>j</v> = 4 then <v>c</v> else <v>b</v>)) <m c=1>*</m> (if <v>i</v> = 4 then <v>c</v> else <v>b</v>)) <a s=8>%</a>
+          <a s=116>partial_derivative</a> <v>i</v> (<a s=116>partial_derivative</a> <v>j</v> <v>u</v>) (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a>
+   [<t>`i:num`</t>;
+    <t>`<a s=116>partial_derivative</a> j (\<v>z</v>. (k:<a s=6>real</a>) <a s=8>%</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)
+                                           (<a s=5>ns_affine_map</a> b c d <v>z</v>))`</t>;
+    <t>`\<v>y</v>. ((k:<a s=6>real</a>) <m c=1>*</m> (if j = 4 then (c:<a s=6>real</a>) else b)) <a s=8>%</a>
+         <a s=116>partial_derivative</a> j (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) (<a s=5>ns_affine_map</a> b c d <v>y</v>)`</t>;
+    <t>`{y:<a s=6>real</a>^(3,1)finite_sum | <a s=5>ns_affine_map</a> b c d y <a s=128>IN</a> s}`</t>;
+    <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=133>PARTIAL_DERIVATIVE_LOCAL_OPEN</a>) <a s=43>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+   [<a s=51>ASM_SIMP_TAC</a>[<a s=126>NS_AFFINE_PREIMAGE_OPEN</a>; <a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a>
+    <a s=135>X_GEN_TAC</a> <t>`y:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+    <a s=137>ASM_MESON_TAC</a>[<a s=138>SMOOTH_MAP_ON_DIFFERENTIABLE</a>];
+    <a s=118>DISCH_THEN</a> <a s=112>SUBST1_TAC</a>] <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`<a s=116>partial_derivative</a> j (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)`</t>;
+                 <t>`(k:<a s=6>real</a>) <m c=1>*</m> (if j = 4 then (c:<a s=6>real</a>) else b)`</t>;
+                 <t>`b:<a s=6>real</a>`</t>; <t>`c:<a s=6>real</a>`</t>; <t>`d:<a s=6>real</a>`</t>; <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>; <t>`i:num`</t>]
+         <a s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a>) <a s=43>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+   [<a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=138>SMOOTH_MAP_ON_DIFFERENTIABLE</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=140>SMOOTH_MAP_ON_PARTIAL_DERIVATIVE</a>];
+    <a s=118>DISCH_THEN</a>(<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L195">th</a>])]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Scaling congruences for the operators of ns_spacetime: if the partial    *)</c>
+<c>(* derivatives of two fields are proportional, so are the operators.        *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=141>NS_LAPLACIAN_SCALE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>u'</v> <v>z</v> <v>z'</v> <v>k</v>.
+      (<a s=33>!</a><v>j</v>. 1 <m c=6>&lt;=</m> <v>j</v> <a s=37>/\</a> <v>j</v> <m c=6>&lt;=</m> 3
+           <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>j</v> (<a s=116>partial_derivative</a> <v>j</v> <v>u</v>) <v>z</v> =
+               <v>k</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>j</v> (<a s=116>partial_derivative</a> <v>j</v> <v>u'</v>) <v>z'</v>)
+      <a s=38>==&gt;</a> <a s=142>ns_laplacian</a> <v>u</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=142>ns_laplacian</a> <v>u'</v> <v>z'</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=143>ns_laplacian</a>; <a s=58>GSYM</a> <a s=144>VSUM_LMUL</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=145>VSUM_EQ_NUMSEG</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[]);;
+
+<k>let</k> <d s=146>NS_GRAD_SCALE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <v>p'</v> <v>z</v> <v>z'</v> <v>k</v>.
+      (<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3
+           <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v> <v>p</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>i</v> <v>p'</v> <v>z'</v>)
+      <a s=38>==&gt;</a> <a s=147>ns_grad</a> <v>p</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=147>ns_grad</a> <v>p'</v> <v>z'</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=44>SIMP_TAC</a>[<a s=148>ns_grad</a>; <a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=150>VECTOR_MUL_COMPONENT</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=151>DROP_CMUL</a>]);;
+
+<k>let</k> <d s=152>NS_DIV_SCALE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <v>u'</v> <v>z</v> <v>z'</v> <v>k</v>.
+      (<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3
+           <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v> <v>u</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>i</v> <v>u'</v> <v>z'</v>)
+      <a s=38>==&gt;</a> <a s=153>ns_div</a> <v>u</v> <v>z</v> = <v>k</v> <m c=1>*</m> <a s=153>ns_div</a> <v>u'</v> <v>z'</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=154>ns_div</a>; <a s=58>GSYM</a> <a s=155>SUM_LMUL</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=156>SUM_EQ_NUMSEG</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=150>VECTOR_MUL_COMPONENT</a>]);;
+
+<k>let</k> <d s=157>NS_RESIDUAL_SCALE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> <v>nu'</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <v>u'</v>
+    (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <v>p'</v> <v>z</v> <v>z'</v> <v>k</v>.
+      <a s=116>partial_derivative</a> 4 <v>u</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=116>partial_derivative</a> 4 <v>u'</v> <v>z'</v> <a s=37>/\</a>
+      (<a s=33>!</a><v>j</v>. 1 <m c=6>&lt;=</m> <v>j</v> <a s=37>/\</a> <v>j</v> <m c=6>&lt;=</m> 3
+           <a s=38>==&gt;</a> <v>u</v> <v>z</v><a s=22>$</a><v>j</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>j</v> <v>u</v> <v>z</v> =
+               <v>k</v> <a s=8>%</a> (<v>u'</v> <v>z'</v><a s=22>$</a><v>j</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>j</v> <v>u'</v> <v>z'</v>)) <a s=37>/\</a>
+      <v>nu</v> <a s=8>%</a> <a s=142>ns_laplacian</a> <v>u</v> <v>z</v> = <v>k</v> <a s=8>%</a> (<v>nu'</v> <a s=8>%</a> <a s=142>ns_laplacian</a> <v>u'</v> <v>z'</v>) <a s=37>/\</a>
+      <a s=147>ns_grad</a> <v>p</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=147>ns_grad</a> <v>p'</v> <v>z'</v>
+      <a s=38>==&gt;</a> <a s=158>ns_residual</a> <v>nu</v> <v>u</v> <v>p</v> <v>z</v> = <v>k</v> <a s=8>%</a> <a s=158>ns_residual</a> <v>nu'</v> <v>u'</v> <v>p'</v> <v>z'</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=159>ns_residual</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=160>vsum</a>(1<a s=161>..</a>3) (\<v>j</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z<a s=22>$</a><v>j</v> <a s=8>%</a> <a s=116>partial_derivative</a> <v>j</v> u z) =
+    k <a s=8>%</a> <a s=160>vsum</a>(1<a s=161>..</a>3) (\<v>j</v>. (u':<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z'<a s=22>$</a><v>j</v> <a s=8>%</a>
+                        <a s=116>partial_derivative</a> <v>j</v> u' z')`</t>
+  <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=144>VSUM_LMUL</a>] <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=145>VSUM_EQ_NUMSEG</a> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[];
+    <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=162>VECTOR_ARITH_TAC</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Target: the residual and the divergence of an affinely rescaled field.   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=163>NS_RESIDUAL_AFFINE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <v>s</v> <v>b</v> <v>c</v> <v>d</v> <v>z</v>.
+     <a s=127>open</a> <v>s</v> <a s=37>/\</a> <a s=132>smooth_map_on</a> <v>s</v> <v>u</v> <a s=37>/\</a> <a s=132>smooth_map_on</a> <v>s</v> <v>p</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>b</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>c</v> <a s=37>/\</a>
+     <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v> <a s=128>IN</a> <v>s</v>
+     <a s=38>==&gt;</a> <a s=158>ns_residual</a> (<v>nu</v> <m c=1>*</m> <v>c</v> <m c=5>/</m> <v>b</v> <m c=8>pow</m> 2) (\<v>z</v>. (<v>c</v> <m c=5>/</m> <v>b</v>) <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>))
+                     (\<v>z</v>. (<v>c</v> <m c=8>pow</m> 2 <m c=5>/</m> <v>b</v> <m c=8>pow</m> 2) <a s=8>%</a> <v>p</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <v>z</v> =
+         (<v>c</v> <m c=8>pow</m> 2 <m c=5>/</m> <v>b</v>) <a s=8>%</a> <a s=158>ns_residual</a> <v>nu</v> <v>u</v> <v>p</v> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>) <a s=37>/\</a>
+         <a s=153>ns_div</a> (\<v>z</v>. (<v>c</v> <m c=5>/</m> <v>b</v>) <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) <v>z</v> = <v>c</v> <m c=1>*</m> <a s=153>ns_div</a> <v>u</v> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`(u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <a s=97>differentiable</a> (<a s=83>at</a> (<a s=5>ns_affine_map</a> b c d z)) <a s=37>/\</a>
+    (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <a s=97>differentiable</a> (<a s=83>at</a> (<a s=5>ns_affine_map</a> b c d z))`</t>
+  <a s=170>STRIP_ASSUME_TAC</a> <a s=89>THENL</a> [<a s=137>ASM_MESON_TAC</a>[<a s=138>SMOOTH_MAP_ON_DIFFERENTIABLE</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3
+        <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v>
+              (\<v>z</v>. (c <m c=5>/</m> b) <a s=8>%</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)(<a s=5>ns_affine_map</a> b c d <v>z</v>)) z =
+            c <a s=8>%</a> <a s=116>partial_derivative</a> <v>i</v> u (<a s=5>ns_affine_map</a> b c d z)`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a>; <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> i <m c=6>&lt;=</m> 4`</t>;
+                 <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <a s=171>~</a>(i = 4)`</t>] <a s=43>THEN</a>
+    <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>;
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=75>MATCH_MP_TAC</a> <a s=157>NS_RESIDUAL_SCALE</a> <a s=43>THEN</a> <a s=41>REPEAT</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+     [<a s=51>ASM_SIMP_TAC</a>[<a s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a>; <a s=61>ARITH</a>] <a s=43>THEN</a>
+      <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>;
+      <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=150>VECTOR_MUL_COMPONENT</a>; <a s=125>VECTOR_MUL_ASSOC</a>] <a s=43>THEN</a>
+      <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>;
+      <a s=108>SUBGOAL_THEN</a>
+       <t>`<a s=142>ns_laplacian</a> (\<v>z</v>. (c <m c=5>/</m> b) <a s=8>%</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)
+                                     (<a s=5>ns_affine_map</a> b c d <v>z</v>)) z =
+        (c <m c=1>*</m> b) <a s=8>%</a> <a s=142>ns_laplacian</a> u (<a s=5>ns_affine_map</a> b c d z)`</t>
+      <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+       [<a s=75>MATCH_MP_TAC</a> <a s=141>NS_LAPLACIAN_SCALE</a> <a s=43>THEN</a> <a s=135>X_GEN_TAC</a> <t>`j:num`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+        <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3`</t>; <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t>;
+                       <t>`(c:<a s=6>real</a>) <m c=5>/</m> b`</t>; <t>`b:<a s=6>real</a>`</t>; <t>`c:<a s=6>real</a>`</t>; <t>`d:<a s=6>real</a>`</t>;
+                       <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>; <t>`j:num`</t>; <t>`j:num`</t>]
+               <a s=131>PARTIAL_DERIVATIVE2_NS_AFFINE_CMUL</a>) <a s=43>THEN</a>
+        <a s=88>ANTS_TAC</a> <a s=89>THENL</a> [<a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=55>ASM_ARITH_TAC</a>; <a s=118>DISCH_THEN</a> <a s=112>SUBST1_TAC</a>] <a s=43>THEN</a>
+        <a s=108>SUBGOAL_THEN</a> <t>`<a s=171>~</a>(j = 4)`</t> (<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L293">th</a>]) <a s=89>THENL</a>
+         [<a s=55>ASM_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+        <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>;
+        <a s=67>REWRITE_TAC</a>[<a s=125>VECTOR_MUL_ASSOC</a>] <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+        <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>];
+      <a s=75>MATCH_MP_TAC</a> <a s=146>NS_GRAD_SCALE</a> <a s=43>THEN</a> <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+      <a s=51>ASM_SIMP_TAC</a>[<a s=123>PARTIAL_DERIVATIVE_NS_AFFINE_CMUL</a>; <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> i <m c=6>&lt;=</m> 4`</t>;
+                   <a s=54>ARITH_RULE</a> <t>`i <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <a s=171>~</a>(i = 4)`</t>] <a s=43>THEN</a>
+      <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>];
+    <a s=75>MATCH_MP_TAC</a> <a s=152>NS_DIV_SCALE</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Elementary facts for the affine rescaling of a blowup candidate.          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=175>NS_AFFINE_SPACE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum). <a s=9>fstcart</a>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>) = <v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>z</v>`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=2>ns_affine_map</a>; <a s=64>FSTCART_PASTECART</a>]);;
+
+<k>let</k> <d s=176>NS_AFFINE_TIME</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum).
+      <a s=14>drop</a>(<a s=15>sndcart</a>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>)) = <v>c</v> <m c=1>*</m> <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <m c=2>+</m> <v>d</v>`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=2>ns_affine_map</a>; <a s=65>SNDCART_PASTECART</a>; <a s=60>LIFT_DROP</a>]);;
+
+<k>let</k> <d s=177>NS_AFFINE_TIME_FACTS</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>c</v> <v>t</v>. <m c=4>&amp;</m>1 <m c=6>&lt;=</m> <v>c</v>
+         <a s=38>==&gt;</a> (<v>c</v> <m c=1>*</m> <v>t</v> <m c=2>+</m> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 &lt;=&gt; <v>t</v> <m c=7>&lt;</m> <m c=4>&amp;</m>1) <a s=37>/\</a>
+             (<v>t</v> <m c=6>&lt;=</m> <m c=4>&amp;</m>0 <a s=38>==&gt;</a> <v>c</v> <m c=1>*</m> <v>t</v> <m c=2>+</m> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>) <m c=6>&lt;=</m> <m c=4>&amp;</m>0) <a s=37>/\</a>
+             (<m c=4>&amp;</m>2 <m c=6>&lt;=</m> <v>t</v> <a s=38>==&gt;</a> <m c=4>&amp;</m>2 <m c=6>&lt;=</m> <v>c</v> <m c=1>*</m> <v>t</v> <m c=2>+</m> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>))`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`c:<a s=6>real</a>`</t>; <t>`t <m c=3>-</m> <m c=4>&amp;</m>1`</t>] <a s=179>REAL_LE_MUL</a>) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`c:<a s=6>real</a>`</t>; <t>`<m c=4>&amp;</m>1 <m c=3>-</m> t`</t>] <a s=180>REAL_LT_MUL</a>) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`c:<a s=6>real</a>`</t>; <t>`<m c=9>--</m>t`</t>] <a s=179>REAL_LE_MUL</a>) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`c:<a s=6>real</a>`</t>; <t>`t <m c=3>-</m> <m c=4>&amp;</m>2`</t>] <a s=179>REAL_LE_MUL</a>) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=183>REAL_SUB_LDISTRIB</a>; <a s=184>REAL_MUL_RNEG</a>; <a s=185>REAL_MUL_RID</a>] <a s=43>THEN</a>
+  <a s=186>ASM_REAL_ARITH_TAC</a>);;
+
+<k>let</k> <d s=187>NS_TIME_LT_OPEN</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>a</v>. <a s=127>open</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <v>a</v>}`</t>,
+  <a s=74>GEN_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`<a s=15>sndcart</a>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1`</t>; <t>`{y:<a s=6>real</a>^1 | y<a s=22>$</a>1 <m c=7>&lt;</m> a}`</t>]
+         <a s=129>CONTINUOUS_OPEN_PREIMAGE_UNIV</a>) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=188>OPEN_HALFSPACE_COMPONENT_LT</a>; <a s=134>IN_ELIM_THM</a>; <a s=59>drop</a>] <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a>
+  <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=189>LINEAR_CONTINUOUS_AT</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=80>LINEAR_SNDCART</a>]);;
+
+<k>let</k> <d s=190>NS_IMAGE_SCALING_MEM</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> (<v>s</v>:<a s=6>real</a>^N-&gt;bool) <v>x</v>.
+      <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>b</v> <a s=38>==&gt;</a> (<v>x</v> <a s=128>IN</a> <a s=191>IMAGE</a> (\<v>x</v>. <a s=192>inv</a> <v>b</v> <a s=8>%</a> <v>x</v>) <v>s</v> &lt;=&gt; <v>b</v> <a s=8>%</a> <v>x</v> <a s=128>IN</a> <v>s</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=193>IN_IMAGE</a>] <a s=43>THEN</a> <a s=194>EQ_TAC</a> <a s=89>THENL</a>
+   [<a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`y:<a s=6>real</a>^N`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=125>VECTOR_MUL_ASSOC</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=196>REAL_MUL_RINV</a>; <a s=197>REAL_LT_IMP_NZ</a>; <a s=198>VECTOR_MUL_LID</a>];
+    <a s=136>DISCH_TAC</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`b <a s=8>%</a> x:<a s=6>real</a>^N`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=125>VECTOR_MUL_ASSOC</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=199>REAL_MUL_LINV</a>; <a s=197>REAL_LT_IMP_NZ</a>; <a s=198>VECTOR_MUL_LID</a>]]);;
+
+<k>let</k> <d s=200>NS_AFFINE_MAP_SMOOTH</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> <v>d</v> (<v>s</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;bool).
+      <a s=127>open</a> <v>s</v> <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> <v>s</v> (<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=5>ns_affine_map</a> b c d =
+    (\<v>z</v>. (\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (b <a s=8>%</a> <a s=9>fstcart</a> <v>h</v>) (c <a s=8>%</a> <a s=15>sndcart</a> <v>h</v>)) <v>z</v> <m c=2>+</m>
+         (\<v>h</v>:<a s=6>real</a>^(3,1)finite_sum. <a s=7>pastecart</a> (<a s=40>vec</a> 0:<a s=6>real</a>^3) (<a s=10>lift</a> d)) <v>z</v>)`</t>
+  <a s=112>SUBST1_TAC</a> <a s=89>THENL</a> [<a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=66>NS_AFFINE_MAP_ALT</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=201>SMOOTH_MAP_ON_ADD_OPEN</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[<a s=202>SMOOTH_MAP_ON_CONST</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=203>smooth_map_on</a>] <a s=43>THEN</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=204>CONTINUOUSLY_DIFFERENTIABLE_LINEAR_OPEN</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=72>NS_AFFINE_LINEAR_PART</a>]);;
+
+<k>let</k> <d s=205>NS_AFFINE_SMOOTH_CMUL</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>s</v> <v>t</v> <v>k</v> <v>b</v> <v>c</v> <v>d</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <a s=127>open</a> <v>t</v> <a s=37>/\</a> (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v> <a s=128>IN</a> <v>t</v>) <a s=37>/\</a>
+      <a s=132>smooth_map_on</a> <v>t</v> <v>u</v>
+      <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> <v>s</v> (\<v>z</v>. <v>k</v> <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> <v>d</v> <v>z</v>))`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=206>SMOOTH_MAP_ON_CMUL_OPEN</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`(\<v>z</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)(<a s=5>ns_affine_map</a> b c d <v>z</v>)) =
+                u <a s=111>o</a> <a s=5>ns_affine_map</a> b c d`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=113>o_THM</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=207>SMOOTH_MAP_ON_COMPOSE_OPEN</a> <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`t:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=200>NS_AFFINE_MAP_SMOOTH</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=208>SUBSET</a>; <a s=209>FORALL_IN_IMAGE</a>] <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[]);;
+
+<c>(* The inverse of the affine map with d = 1 - c on the half space t &lt; 1.    *)</c>
+<k>let</k> <d s=210>NS_AFFINE_MAP_ONTO</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>b</v> <v>c</v> (<v>w</v>:<a s=6>real</a>^(3,1)finite_sum).
+      <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>b</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>c</v>
+      <a s=38>==&gt;</a> <a s=5>ns_affine_map</a> <v>b</v> <v>c</v> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>)
+            (<a s=7>pastecart</a> (<a s=192>inv</a> <v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>w</v>) (<a s=10>lift</a>((<a s=14>drop</a>(<a s=15>sndcart</a> <v>w</v>) <m c=3>-</m> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>)) <m c=5>/</m> <v>c</v>))) = <v>w</v> <a s=37>/\</a>
+          (<a s=14>drop</a>(<a s=15>sndcart</a>(<a s=7>pastecart</a> (<a s=192>inv</a> <v>b</v> <a s=8>%</a> <a s=9>fstcart</a> <v>w</v>)
+                          (<a s=10>lift</a>((<a s=14>drop</a>(<a s=15>sndcart</a> <v>w</v>) <m c=3>-</m> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>)) <m c=5>/</m> <v>c</v>)):<a s=6>real</a>^(3,1)finite_sum)) <m c=7>&lt;</m> <m c=4>&amp;</m>1
+           &lt;=&gt; <a s=14>drop</a>(<a s=15>sndcart</a> <v>w</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1)`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=2>ns_affine_map</a>; <a s=64>FSTCART_PASTECART</a>; <a s=65>SNDCART_PASTECART</a>; <a s=60>LIFT_DROP</a>] <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=211>REAL_LT_LDIV_EQ</a>; <a s=125>VECTOR_MUL_ASSOC</a>; <a s=196>REAL_MUL_RINV</a>; <a s=197>REAL_LT_IMP_NZ</a>;
+               <a s=212>REAL_DIV_LMUL</a>; <a s=198>VECTOR_MUL_LID</a>] <a s=43>THEN</a>
+  <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<m c=10>REAL_ARITH</m> <t>`(x <m c=3>-</m> (<m c=4>&amp;</m>1 <m c=3>-</m> c)) <m c=2>+</m> (<m c=4>&amp;</m>1 <m c=3>-</m> c) = x`</t>; <a s=60>LIFT_DROP</a>; <a s=216>PASTECART_FST_SND</a>];
+    <m c=11>REAL_ARITH_TAC</m>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Target: affine rescaling of a blowup candidate.                           *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=219>NS_CANDIDATE_AFFINE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) (<v>f</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <v>K</v> <v>b</v> <v>c</v>.
+     <a s=220>ns_blowup_candidate</a> <v>nu</v> <v>u</v> <v>p</v> <v>f</v> <v>K</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>b</v> <a s=37>/\</a> <m c=4>&amp;</m>1 <m c=6>&lt;=</m> <v>c</v>
+     <a s=38>==&gt;</a> <a s=220>ns_blowup_candidate</a> (<v>nu</v> <m c=1>*</m> <v>c</v> <m c=5>/</m> <v>b</v> <m c=8>pow</m> 2)
+           (\<v>z</v>. (<v>c</v> <m c=5>/</m> <v>b</v>) <a s=8>%</a> <v>u</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>) <v>z</v>))
+           (\<v>z</v>. (<v>c</v> <m c=8>pow</m> 2 <m c=5>/</m> <v>b</v> <m c=8>pow</m> 2) <a s=8>%</a> <v>p</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>) <v>z</v>))
+           (\<v>z</v>. (<v>c</v> <m c=8>pow</m> 2 <m c=5>/</m> <v>b</v>) <a s=8>%</a> <v>f</v>(<a s=5>ns_affine_map</a> <v>b</v> <v>c</v> (<m c=4>&amp;</m>1 <m c=3>-</m> <v>c</v>) <v>z</v>))
+           (<a s=191>IMAGE</a> (\<v>x</v>. <a s=192>inv</a> <v>b</v> <a s=8>%</a> <v>x</v>) <v>K</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=221>ns_blowup_candidate</a>] <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> c`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a> [<a s=186>ASM_REAL_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`<a s=127>open</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=187>NS_TIME_LT_OPEN</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=75>MATCH_MP_TAC</a> <a s=222>COMPACT_SCALING</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[];
+    <a s=75>MATCH_MP_TAC</a> <a s=205>NS_AFFINE_SMOOTH_CMUL</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`{z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=176>NS_AFFINE_TIME</a>; <a s=177>NS_AFFINE_TIME_FACTS</a>];
+    <a s=75>MATCH_MP_TAC</a> <a s=205>NS_AFFINE_SMOOTH_CMUL</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`{z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=176>NS_AFFINE_TIME</a>; <a s=177>NS_AFFINE_TIME_FACTS</a>];
+    <a s=75>MATCH_MP_TAC</a> <a s=205>NS_AFFINE_SMOOTH_CMUL</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`(:<a s=6>real</a>^(3,1)finite_sum)`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=223>IN_UNIV</a>; <a s=224>OPEN_UNIV</a>];
+    <a s=139>EXISTS_TAC</a> <t>`(t0 <m c=2>+</m> c <m c=3>-</m> <m c=4>&amp;</m>1) <m c=5>/</m> c`</t> <a s=43>THEN</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+     [<a s=75>MATCH_MP_TAC</a> <a s=225>REAL_LT_DIV</a> <a s=43>THEN</a> <a s=186>ASM_REAL_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=190>NS_IMAGE_SCALING_MEM</a>; <a s=226>REAL_LE_RDIV_EQ</a>] <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=108>SUBGOAL_THEN</a>
+     <t>`(u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)(<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) = <a s=40>vec</a> 0 <a s=37>/\</a>
+      (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1)(<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) = <a s=40>vec</a> 0`</t>
+    (<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L432">th</a>; <a s=107>VECTOR_MUL_RZERO</a>]) <a s=43>THEN</a>
+    <a s=227>FIRST_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=176>NS_AFFINE_TIME</a>; <a s=175>NS_AFFINE_SPACE</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=177>NS_AFFINE_TIME_FACTS</a>] <a s=43>THEN</a>
+    <a s=137>ASM_MESON_TAC</a>[<m c=10>REAL_ARITH</m> <t>`t <m c=1>*</m> c <m c=6>&lt;=</m> t0 <m c=2>+</m> c <m c=3>-</m> <m c=4>&amp;</m>1 <a s=38>==&gt;</a> c <m c=1>*</m> t <m c=2>+</m> (<m c=4>&amp;</m>1 <m c=3>-</m> c) <m c=6>&lt;=</m> t0`</t>];
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=190>NS_IMAGE_SCALING_MEM</a>] <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=108>SUBGOAL_THEN</a>
+     <t>`(f:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)(<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) = <a s=40>vec</a> 0`</t>
+    (<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L440">th</a>; <a s=107>VECTOR_MUL_RZERO</a>]) <a s=43>THEN</a>
+    <a s=227>FIRST_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=176>NS_AFFINE_TIME</a>; <a s=175>NS_AFFINE_SPACE</a>] <a s=43>THEN</a>
+    <a s=137>ASM_MESON_TAC</a>[<a s=177>NS_AFFINE_TIME_FACTS</a>];
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`nu:<a s=6>real</a>`</t>; <t>`u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3`</t>;
+                   <t>`p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1`</t>;
+                   <t>`{z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t>;
+                   <t>`b:<a s=6>real</a>`</t>; <t>`c:<a s=6>real</a>`</t>; <t>`<m c=4>&amp;</m>1 <m c=3>-</m> c`</t>; <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t>]
+           <a s=163>NS_RESIDUAL_AFFINE</a>) <a s=43>THEN</a>
+    <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+     [<a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>; <a s=176>NS_AFFINE_TIME</a>] <a s=43>THEN</a>
+      <a s=51>ASM_SIMP_TAC</a>[<a s=177>NS_AFFINE_TIME_FACTS</a>];
+      <a s=118>DISCH_THEN</a>(<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L452">th</a>])] <a s=43>THEN</a>
+    <a s=108>SUBGOAL_THEN</a>
+     <t>`<a s=158>ns_residual</a> nu u p (<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) =
+      (f:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)(<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) <a s=37>/\</a>
+      <a s=153>ns_div</a> u (<a s=5>ns_affine_map</a> b c (<m c=4>&amp;</m>1 <m c=3>-</m> c) z) = <m c=4>&amp;</m>0`</t>
+    (<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L457">th</a>; <a s=228>REAL_MUL_RZERO</a>]) <a s=43>THEN</a>
+    <a s=227>FIRST_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=176>NS_AFFINE_TIME</a>] <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=177>NS_AFFINE_TIME_FACTS</a>];
+    <a s=172>UNDISCH_TAC</a>
+     <t>`<a s=171>~</a><a s=229>bounded</a> (<a s=191>IMAGE</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) {z | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1})`</t> <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=230>CONTRAPOS_THM</a>] <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=231>BOUNDED_POS</a>; <a s=209>FORALL_IN_IMAGE</a>; <a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a>
+    <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`B:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`b <m c=5>/</m> c <m c=1>*</m> B`</t> <a s=43>THEN</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+     [<a s=75>MATCH_MP_TAC</a> <a s=180>REAL_LT_MUL</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=225>REAL_LT_DIV</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+    <a s=135>X_GEN_TAC</a> <t>`w:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`b:<a s=6>real</a>`</t>; <t>`c:<a s=6>real</a>`</t>; <t>`w:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=210>NS_AFFINE_MAP_ONTO</a>) <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+    <a s=232>FIRST_X_ASSUM</a>(<a s=84>MP_TAC</a> <a s=233>o</a> <a s=234>SPEC</a>
+     <t>`<a s=7>pastecart</a> (<a s=192>inv</a> b <a s=8>%</a> <a s=9>fstcart</a> w) (<a s=10>lift</a>((<a s=14>drop</a>(<a s=15>sndcart</a> w) <m c=3>-</m> (<m c=4>&amp;</m>1 <m c=3>-</m> c)) <m c=5>/</m> c)):
+      <a s=6>real</a>^(3,1)finite_sum`</t>) <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=235>NORM_MUL</a>] <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=108>SUBGOAL_THEN</a>
+     <t>`<a s=236>norm</a>((u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) w) = b <m c=5>/</m> c <m c=1>*</m> (<m c=12>abs</m>(c <m c=5>/</m> b) <m c=1>*</m> <a s=236>norm</a>(u w))`</t>
+    <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+     [<a s=51>ASM_SIMP_TAC</a>[<m c=10>REAL_ARITH</m> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> x <a s=38>==&gt;</a> <m c=12>abs</m> x = x`</t>; <a s=225>REAL_LT_DIV</a>] <a s=43>THEN</a>
+      <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> b`</t> <a s=43>THEN</a> <a s=172>UNDISCH_TAC</a> <t>`<m c=4>&amp;</m>0 <m c=7>&lt;</m> c`</t> <a s=43>THEN</a> <a s=173>CONV_TAC</a> <a s=174>REAL_FIELD</a>;
+      <a s=75>MATCH_MP_TAC</a> <a s=239>REAL_LE_LMUL</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=240>REAL_LT_IMP_LE</a>; <a s=225>REAL_LT_DIV</a>]]]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Translations: partial derivatives and the Navier-Stokes operators commute *)</c>
+<c>(* with translations (no differentiability needed).                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=241>PARTIAL_DERIVATIVE_TRANSLATE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>i</v> (<v>u</v>:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N) (<v>w</v>:<a s=6>real</a>^M).
+      <a s=116>partial_derivative</a> <v>i</v> (\<v>z</v>. <v>u</v>(<v>z</v> <m c=2>+</m> <v>w</v>)) = \<v>x</v>. <a s=116>partial_derivative</a> <v>i</v> <v>u</v> (<v>x</v> <m c=2>+</m> <v>w</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=120>partial_derivative</a>] <a s=43>THEN</a>
+  <a s=135>X_GEN_TAC</a> <t>`x:<a s=6>real</a>^M`</t> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=242>frechet_derivative</a>] <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=243>ABS_TAC</a> <a s=43>THEN</a>
+  <a s=194>EQ_TAC</a> <a s=89>THENL</a>
+   [<a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`\<v>z</v>:<a s=6>real</a>^M. (u:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N)(<v>z</v> <m c=2>+</m> w)`</t>; <t>`f':<a s=6>real</a>^M-&gt;<a s=6>real</a>^N`</t>;
+                   <t>`<m c=9>--</m>w:<a s=6>real</a>^M`</t>; <t>`x <m c=2>+</m> w:<a s=6>real</a>^M`</t>] <a s=244>HAS_DERIVATIVE_TRANSLATION</a>) <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=245>VECTOR_ARITH</a> <t>`(x <m c=2>+</m> w) <m c=2>+</m> <m c=9>--</m>w:<a s=6>real</a>^M = x`</t>;
+                <a s=245>VECTOR_ARITH</a> <t>`(z <m c=2>+</m> <m c=9>--</m>w) <m c=2>+</m> w:<a s=6>real</a>^M = z`</t>; <a s=130>ETA_AX</a>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[];
+    <a s=136>DISCH_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=244>HAS_DERIVATIVE_TRANSLATION</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[]]);;
+
+<k>let</k> <d s=246>NS_RESIDUAL_TRANSLATE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <v>w</v> <v>z</v>.
+      <a s=158>ns_residual</a> <v>nu</v> (\<v>z</v>. <v>u</v>(<v>z</v> <m c=2>+</m> <v>w</v>)) (\<v>z</v>. <v>p</v>(<v>z</v> <m c=2>+</m> <v>w</v>)) <v>z</v> = <a s=158>ns_residual</a> <v>nu</v> <v>u</v> <v>p</v> (<v>z</v> <m c=2>+</m> <v>w</v>) <a s=37>/\</a>
+      <a s=153>ns_div</a> (\<v>z</v>. <v>u</v>(<v>z</v> <m c=2>+</m> <v>w</v>)) <v>z</v> = <a s=153>ns_div</a> <v>u</v> (<v>z</v> <m c=2>+</m> <v>w</v>)`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=159>ns_residual</a>; <a s=154>ns_div</a>; <a s=143>ns_laplacian</a>; <a s=148>ns_grad</a>; <a s=241>PARTIAL_DERIVATIVE_TRANSLATE</a>]);;
+
+<c>(* The residual and the divergence at z only depend on the fields near z.   *)</c>
+<k>let</k> <d s=247>NS_RESIDUAL_LOCAL</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) <v>u'</v> <v>p'</v> <v>s</v> <v>z</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> (<a s=33>!</a><v>y</v>. <v>y</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <v>u</v> <v>y</v> = <v>u'</v> <v>y</v> <a s=37>/\</a> <v>p</v> <v>y</v> = <v>p'</v> <v>y</v>)
+      <a s=38>==&gt;</a> <a s=158>ns_residual</a> <v>nu</v> <v>u</v> <v>p</v> <v>z</v> = <a s=158>ns_residual</a> <v>nu</v> <v>u'</v> <v>p'</v> <v>z</v> <a s=37>/\</a>
+          <a s=153>ns_div</a> <v>u</v> <v>z</v> = <a s=153>ns_div</a> <v>u'</v> <v>z</v>`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>i</v> <v>y</v>. <v>y</v> <a s=128>IN</a> s <a s=38>==&gt;</a> <a s=116>partial_derivative</a> <v>i</v> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <v>y</v> =
+                     <a s=116>partial_derivative</a> <v>i</v> u' <v>y</v>`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=133>PARTIAL_DERIVATIVE_LOCAL_OPEN</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>i</v>. <a s=116>partial_derivative</a> <v>i</v> (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) z = <a s=116>partial_derivative</a> <v>i</v> p' z`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=133>PARTIAL_DERIVATIVE_LOCAL_OPEN</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>i</v> <v>j</v>. <a s=116>partial_derivative</a> <v>i</v> (<a s=116>partial_derivative</a> <v>j</v> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)) z =
+          <a s=116>partial_derivative</a> <v>i</v> (<a s=116>partial_derivative</a> <v>j</v> u') z`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=133>PARTIAL_DERIVATIVE_LOCAL_OPEN</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`(u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z = u' z`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=51>ASM_SIMP_TAC</a>[]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=159>ns_residual</a>; <a s=154>ns_div</a>; <a s=143>ns_laplacian</a>; <a s=148>ns_grad</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Smoothness is local, and is preserved by translations.                    *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=248>SMOOTH_MAP_ON_LOCAL_EQ</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>s</v> (<v>f</v>:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N).
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=249>?</a><v>t</v> <v>g</v>. <a s=127>open</a> <v>t</v> <a s=37>/\</a> <v>x</v> <a s=128>IN</a> <v>t</v> <a s=37>/\</a> <v>t</v> <a s=250>SUBSET</a> <v>s</v> <a s=37>/\</a> <a s=132>smooth_map_on</a> <v>t</v> <v>g</v> <a s=37>/\</a>
+                            <a s=33>!</a><v>y</v>. <v>y</v> <a s=128>IN</a> <v>t</v> <a s=38>==&gt;</a> <v>f</v> <v>y</v> = <v>g</v> <v>y</v>)
+      <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> <v>s</v> <v>f</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=203>smooth_map_on</a>] <a s=43>THEN</a> <a s=135>X_GEN_TAC</a> <t>`n:num`</t> <a s=43>THEN</a>
+  <a s=251>GEN_REWRITE_TAC</a> <a s=252>I</a>
+   [<a s=253>MATCH_MP</a> <a s=254>CONTINUOUSLY_DIFFERENTIABLE_LOCAL_OPEN</a> (<a s=255>ASSUME</a> <t>`<a s=127>open</a> (s:<a s=6>real</a>^M-&gt;bool)`</t>)] <a s=43>THEN</a>
+  <a s=135>X_GEN_TAC</a> <t>`x:<a s=6>real</a>^M`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+  <a s=232>FIRST_X_ASSUM</a>(<a s=84>MP_TAC</a> <a s=233>o</a> <a s=234>SPEC</a> <t>`x:<a s=6>real</a>^M`</t>) <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`t:<a s=6>real</a>^M-&gt;bool`</t>
+   (<a s=195>X_CHOOSE_THEN</a> <t>`g:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N`</t> <a s=170>STRIP_ASSUME_TAC</a>)) <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`t:<a s=6>real</a>^M-&gt;bool`</t> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=256>CONTINUOUSLY_DIFFERENTIABLE_EQ_OPEN</a> <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`g:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N`</t> <a s=43>THEN</a>
+  <a s=257>RULE_ASSUM_TAC</a>(<a s=258>REWRITE_RULE</a>[<a s=203>smooth_map_on</a>]) <a s=43>THEN</a> <a s=137>ASM_MESON_TAC</a>[]);;
+
+<k>let</k> <d s=259>SMOOTH_MAP_ON_TRANSLATE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>s</v> <v>t</v> (<v>g</v>:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N) <v>w</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <a s=127>open</a> <v>t</v> <a s=37>/\</a> (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <v>z</v> <m c=2>+</m> <v>w</v> <a s=128>IN</a> <v>t</v>) <a s=37>/\</a> <a s=132>smooth_map_on</a> <v>t</v> <v>g</v>
+      <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> <v>s</v> (\<v>z</v>. <v>g</v>(<v>z</v> <m c=2>+</m> <v>w</v>))`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`(\<v>z</v>. (g:<a s=6>real</a>^M-&gt;<a s=6>real</a>^N)(<v>z</v> <m c=2>+</m> w)) = g <a s=111>o</a> (\<v>z</v>. <v>z</v> <m c=2>+</m> w)`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=95>FUN_EQ_THM</a>; <a s=113>o_THM</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=207>SMOOTH_MAP_ON_COMPOSE_OPEN</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`t:<a s=6>real</a>^M-&gt;bool`</t> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=208>SUBSET</a>; <a s=209>FORALL_IN_IMAGE</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=201>SMOOTH_MAP_ON_ADD_OPEN</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=260>SMOOTH_MAP_ON_ID</a>; <a s=202>SMOOTH_MAP_ON_CONST</a>]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Floors and compact subsets of the open unit cube.                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=261>NS_FLOOR_SHIFT_ONE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>x</v>. floor(<v>x</v> <m c=2>+</m> <m c=4>&amp;</m>1) = floor <v>x</v> <m c=2>+</m> <m c=4>&amp;</m>1`</t>,
+  <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=58>GSYM</a> <a s=262>FLOOR_UNIQUE</a>] <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=234>SPEC</a> <t>`x:<a s=6>real</a>`</t> <a s=263>FLOOR</a>) <a s=43>THEN</a> <a s=44>SIMP_TAC</a>[<a s=264>INTEGER_CLOSED</a>] <a s=43>THEN</a> <m c=11>REAL_ARITH_TAC</m>);;
+
+<c>(* Near a point where the rounding floor(x + 1/2) jumps, both candidate     *)</c>
+<c>(* representatives are farther than a from 0.                               *)</c>
+<k>let</k> <d s=265>NS_FLOOR_NEAR</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>a</v> <v>x</v> <v>x0</v>. <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a> <m c=12>abs</m>(<v>x</v> <m c=3>-</m> <v>x0</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <m c=3>-</m> <v>a</v> <a s=37>/\</a>
+            <a s=171>~</a>(floor(<v>x</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2) = floor(<v>x0</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2))
+            <a s=38>==&gt;</a> <v>a</v> <m c=7>&lt;</m> <m c=12>abs</m>(<v>x</v> <m c=3>-</m> floor(<v>x</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)) <a s=37>/\</a>
+                <v>a</v> <m c=7>&lt;</m> <m c=12>abs</m>(<v>x</v> <m c=3>-</m> floor(<v>x0</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2))`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`floor(x <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)`</t>; <t>`floor(x0 <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)`</t>] <a s=266>REAL_EQ_INTEGERS</a>) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=263>FLOOR</a>] <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=267>CONJUNCT2</a>(<a s=234>SPEC</a> <t>`x <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2`</t> <a s=263>FLOOR</a>)) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=267>CONJUNCT2</a>(<a s=234>SPEC</a> <t>`x0 <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2`</t> <a s=263>FLOOR</a>)) <a s=43>THEN</a>
+  <a s=186>ASM_REAL_ARITH_TAC</a>);;
+
+<k>let</k> <d s=268>NS_COMPACT_COMPONENT_MARGIN</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>s</v>:<a s=6>real</a>^N-&gt;bool) <v>i</v>.
+      <a s=269>compact</a> <v>s</v> <a s=37>/\</a> (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)
+      <a s=38>==&gt;</a> <a s=249>?</a><v>a</v>. <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a> <v>a</v> <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <a s=37>/\</a> <a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=6>&lt;=</m> <v>a</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=104>ASM_CASES_TAC</a> <t>`s:<a s=6>real</a>^N-&gt;bool = {}`</t> <a s=89>THENL</a>
+   [<a s=139>EXISTS_TAC</a> <t>`<m c=4>&amp;</m>0`</t> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[<a s=270>NOT_IN_EMPTY</a>] <a s=43>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=271>ISPEC</a> <t>`<a s=191>IMAGE</a> (\<v>x</v>:<a s=6>real</a>^N. <m c=12>abs</m>(<v>x</v><a s=22>$</a>i)) s`</t> <a s=272>COMPACT_ATTAINS_SUP</a>) <a s=43>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+   [<a s=105>ASM_REWRITE_TAC</a>[<a s=273>IMAGE_EQ_EMPTY</a>; <a s=58>GSYM</a> <a s=274>IMAGE_o</a>; <a s=275>o_DEF</a>] <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=276>COMPACT_CONTINUOUS_IMAGE</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=277>CONTINUOUS_ON_LIFT_ABS_COMPONENT</a> <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=278>CONTINUOUS_ON_ID</a>];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=279>EXISTS_IN_IMAGE</a>; <a s=209>FORALL_IN_IMAGE</a>] <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`y:<a s=6>real</a>^N`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`<m c=12>abs</m>((y:<a s=6>real</a>^N)<a s=22>$</a>i)`</t> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=280>REAL_ABS_POS</a>]);;
+
+<k>let</k> <d s=281>NS_COMPACT_CUBE_MARGIN</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>k</v>:<a s=6>real</a>^3-&gt;bool.
+      <a s=269>compact</a> <v>k</v> <a s=37>/\</a> (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>k</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)
+      <a s=38>==&gt;</a> <a s=249>?</a><v>a</v>. <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a> <v>a</v> <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <a s=37>/\</a>
+              <a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>k</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=6>&lt;=</m> <v>a</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`k:<a s=6>real</a>^3-&gt;bool`</t>; <t>`1`</t>] <a s=268>NS_COMPACT_COMPONENT_MARGIN</a>) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`k:<a s=6>real</a>^3-&gt;bool`</t>; <t>`2`</t>] <a s=268>NS_COMPACT_COMPONENT_MARGIN</a>) <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a> [<t>`k:<a s=6>real</a>^3-&gt;bool`</t>; <t>`3`</t>] <a s=268>NS_COMPACT_COMPONENT_MARGIN</a>) <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=61>ARITH</a>] <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`a3:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`a2:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`a1:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`max a1 (max a2 a3)`</t> <a s=43>THEN</a>
+  <a s=77>CONJ_TAC</a> <a s=89>THENL</a> [<a s=186>ASM_REAL_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=77>CONJ_TAC</a> <a s=89>THENL</a> [<a s=186>ASM_REAL_ARITH_TAC</a>; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=135>X_GEN_TAC</a> <t>`x:<a s=6>real</a>^3`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`<m c=12>abs</m>((x:<a s=6>real</a>^3)<a s=22>$</a>1) <m c=6>&lt;=</m> a1 <a s=37>/\</a> <m c=12>abs</m>(x<a s=22>$</a>2) <m c=6>&lt;=</m> a2 <a s=37>/\</a> <m c=12>abs</m>(x<a s=22>$</a>3) <m c=6>&lt;=</m> a3`</t>
+  <a s=170>STRIP_ASSUME_TAC</a> <a s=89>THENL</a> [<a s=51>ASM_SIMP_TAC</a>[]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=54>ARITH_RULE</a> <t>`1 <m c=6>&lt;=</m> i <a s=37>/\</a> i <m c=6>&lt;=</m> 3 &lt;=&gt; i = 1 <a s=282>\/</a> i = 2 <a s=282>\/</a> i = 3`</t>] <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=186>ASM_REAL_ARITH_TAC</a>);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The periodization: translation form, periodicity, local representation.  *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=283>NS_PASTECART_TRANSLATE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>z</v>:<a s=6>real</a>^(3,1)finite_sum) (<v>v</v>:<a s=6>real</a>^3).
+      <v>z</v> <m c=2>+</m> <a s=7>pastecart</a> <v>v</v> (<a s=40>vec</a> 0) = <a s=7>pastecart</a> (<a s=9>fstcart</a> <v>z</v> <m c=2>+</m> <v>v</v>) (<a s=15>sndcart</a> <v>z</v>)`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=63>PASTECART_EQ</a>; <a s=284>FSTCART_ADD</a>; <a s=285>SNDCART_ADD</a>; <a s=64>FSTCART_PASTECART</a>;
+              <a s=65>SNDCART_PASTECART</a>; <a s=69>VECTOR_ADD_RID</a>]);;
+
+<k>let</k> <d s=286>NS_SPACE_INVARIANT_TRANSLATE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>s</v> (<v>z</v>:<a s=6>real</a>^(3,1)finite_sum) (<v>v</v>:<a s=6>real</a>^3).
+      (<a s=33>!</a><v>x</v> <v>y</v> <v>t</v>. <a s=7>pastecart</a> <v>x</v> <v>t</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=7>pastecart</a> <v>y</v> <v>t</v> <a s=128>IN</a> <v>s</v>) <a s=37>/\</a> <v>z</v> <a s=128>IN</a> <v>s</v>
+      <a s=38>==&gt;</a> <v>z</v> <m c=2>+</m> <a s=7>pastecart</a> <v>v</v> (<a s=40>vec</a> 0) <a s=128>IN</a> <v>s</v>`</t>,
+  <a s=67>REWRITE_TAC</a>[<a s=283>NS_PASTECART_TRANSLATE</a>] <a s=43>THEN</a> <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`<a s=9>fstcart</a>(z:<a s=6>real</a>^(3,1)finite_sum)`</t> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[<a s=216>PASTECART_FST_SND</a>]);;
+
+<k>let</k> <d s=287>NS_PERIODIZE_SELF</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>g</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>z</v>.
+      <a s=20>ns_periodize</a> <v>g</v> <v>z</v> =
+      <v>g</v>(<v>z</v> <m c=2>+</m> <a s=7>pastecart</a> (<m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> <v>z</v><a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3)) (<a s=40>vec</a> 0))`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=19>ns_periodize</a>; <a s=283>NS_PASTECART_TRANSLATE</a>] <a s=43>THEN</a>
+  <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+  <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=288>VECTOR_ADD_COMPONENT</a>; <a s=289>VECTOR_NEG_COMPONENT</a>;
+           <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a>
+  <m c=11>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=290>NS_PERIODIZE_PERIODIC</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>g</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>z</v> <v>j</v>.
+      1 <m c=6>&lt;=</m> <v>j</v> <a s=37>/\</a> <v>j</v> <m c=6>&lt;=</m> 3
+      <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>g</v> (<a s=7>pastecart</a> (<a s=9>fstcart</a> <v>z</v> <m c=2>+</m> <a s=39>basis</a> <v>j</v>) (<a s=15>sndcart</a> <v>z</v>)) =
+          <a s=20>ns_periodize</a> <v>g</v> <v>z</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=19>ns_periodize</a>; <a s=64>FSTCART_PASTECART</a>; <a s=65>SNDCART_PASTECART</a>] <a s=43>THEN</a>
+  <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+  <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a> <a s=135>X_GEN_TAC</a> <t>`i:num`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=51>ASM_SIMP_TAC</a>[<a s=288>VECTOR_ADD_COMPONENT</a>; <a s=52>BASIS_COMPONENT</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a>
+  <a s=291>COND_CASES_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=292>REAL_ADD_RID</a>] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<m c=10>REAL_ARITH</m> <t>`(x <m c=2>+</m> <m c=4>&amp;</m>1) <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 = (x <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2) <m c=2>+</m> <m c=4>&amp;</m>1`</t>; <a s=261>NS_FLOOR_SHIFT_ONE</a>] <a s=43>THEN</a>
+  <m c=11>REAL_ARITH_TAC</m>);;
+
+<k>let</k> <d s=293>NS_PERIODIZE_CUBE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>g</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) <v>z</v>.
+      (<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<a s=9>fstcart</a> <v>z</v><a s=22>$</a><v>i</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)
+      <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>g</v> <v>z</v> = <v>g</v> <v>z</v>`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=19>ns_periodize</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=294>EQ_TRANS</a> <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`(g:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) (<a s=7>pastecart</a> (<a s=9>fstcart</a> z) (<a s=15>sndcart</a> z))`</t> <a s=43>THEN</a>
+  <a s=77>CONJ_TAC</a> <a s=89>THENL</a> [<a s=91>ALL_TAC</a>; <a s=67>REWRITE_TAC</a>[<a s=216>PASTECART_FST_SND</a>]] <a s=43>THEN</a>
+  <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+  <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a>
+  <a s=135>X_GEN_TAC</a> <t>`i:num`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`floor(<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a>i <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2) = <m c=4>&amp;</m>0`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=295>FLOOR_EQ_0</a>] <a s=43>THEN</a>
+    <a s=232>FIRST_X_ASSUM</a>(<a s=84>MP_TAC</a> <a s=233>o</a> <a s=234>SPEC</a> <t>`i:num`</t>) <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+    <m c=11>REAL_ARITH_TAC</m>]);;
+
+<c>(* Near z0 the periodization is the translate of g by the integer vector    *)</c>
+<c>(* rounding fstcart z0, provided g vanishes off k (k inside a cube of       *)</c>
+<c>(* half-width a &lt; 1/2) on a set s invariant under spatial changes.          *)</c>
+<k>let</k> <d s=296>NS_PERIODIZE_LOCAL</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>g</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) (<v>k</v>:<a s=6>real</a>^3-&gt;bool) <v>s</v> <v>a</v> <v>z0</v> <v>z</v>.
+      <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>k</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=6>&lt;=</m> <v>a</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v> <v>y</v> <v>t</v>. <a s=7>pastecart</a> <v>x</v> <v>t</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=7>pastecart</a> <v>y</v> <v>t</v> <a s=128>IN</a> <v>s</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> <a s=171>~</a>(<a s=9>fstcart</a> <v>z</v> <a s=128>IN</a> <v>k</v>) <a s=38>==&gt;</a> <v>g</v> <v>z</v> = <a s=40>vec</a> 0) <a s=37>/\</a>
+      <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> <m c=13>dist</m>(<v>z0</v>,<v>z</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <m c=3>-</m> <v>a</v>
+      <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>g</v> <v>z</v> =
+          <v>g</v>(<v>z</v> <m c=2>+</m> <a s=7>pastecart</a> (<m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> <v>z0</v><a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3)) (<a s=40>vec</a> 0))`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=299>CONJUNCTS_THEN2</a> <a s=109>ASSUME_TAC</a> (<a s=299>CONJUNCTS_THEN2</a> (<a s=300>LABEL_TAC</a> <g>"K"</g>)
+    (<a s=299>CONJUNCTS_THEN2</a> (<a s=300>LABEL_TAC</a> <g>"inv"</g>)
+      (<a s=299>CONJUNCTS_THEN2</a> (<a s=300>LABEL_TAC</a> <g>"zero"</g>) <a s=170>STRIP_ASSUME_TAC</a>)))) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=283>NS_PASTECART_TRANSLATE</a>; <a s=19>ns_periodize</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum) <m c=2>+</m>
+    <m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3) =
+    (<a s=21>lambda</a> <v>i</v>. <a s=9>fstcart</a> z<a s=22>$</a><v>i</v> <m c=3>-</m> floor(<a s=9>fstcart</a> z0<a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2))`</t>
+  <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+   [<a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=288>VECTOR_ADD_COMPONENT</a>; <a s=289>VECTOR_NEG_COMPONENT</a>;
+             <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=104>ASM_CASES_TAC</a>
+   <t>`<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3
+        <a s=38>==&gt;</a> floor(<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2) =
+            floor(<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)`</t> <a s=89>THENL</a>
+   [<a s=94>AP_TERM_TAC</a> <a s=43>THEN</a> <a s=93>AP_THM_TAC</a> <a s=43>THEN</a> <a s=94>AP_TERM_TAC</a> <a s=43>THEN</a>
+    <a s=44>SIMP_TAC</a>[<a s=45>CART_EQ</a>; <a s=149>LAMBDA_BETA</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=232>FIRST_X_ASSUM</a>(<a s=84>MP_TAC</a> <a s=233>o</a> <a s=301>GEN_REWRITE_RULE</a> <a s=252>I</a> [<a s=302>NOT_FORALL_THM</a>]) <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=303>NOT_IMP</a>] <a s=43>THEN</a> <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`j:num`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<m c=12>abs</m>(<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a>j <m c=3>-</m> <a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a>j)
+    <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <m c=3>-</m> a`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=75>MATCH_MP_TAC</a> <a s=304>REAL_LET_TRANS</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`<m c=13>dist</m>(z0:<a s=6>real</a>^(3,1)finite_sum,z)`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=305>ONCE_REWRITE_TAC</a>[<m c=14>DIST_SYM</m>] <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=308>REAL_LE_TRANS</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`<m c=13>dist</m>(<a s=9>fstcart</a>(z:<a s=6>real</a>^(3,1)finite_sum),<a s=9>fstcart</a>(z0:<a s=6>real</a>^(3,1)finite_sum))`</t> <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=309>DIST_FSTCART</a>] <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<m c=15>dist</m>; <a s=58>GSYM</a> <a s=312>VECTOR_SUB_COMPONENT</a>; <a s=313>COMPONENT_LE_NORM</a>];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=178>SPECL</a> [<t>`a:<a s=6>real</a>`</t>; <t>`<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a>j`</t>;
+                <t>`<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a>j`</t>] <a s=265>NS_FLOOR_NEAR</a>) <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`<a s=33>!</a><v>y</v>:<a s=6>real</a>^3. a <m c=7>&lt;</m> <m c=12>abs</m>(<v>y</v><a s=22>$</a>j) <a s=38>==&gt;</a> <a s=171>~</a>(<v>y</v> <a s=128>IN</a> k)`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=137>ASM_MESON_TAC</a>[<a s=314>REAL_NOT_LT</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>y</v>:<a s=6>real</a>^3. a <m c=7>&lt;</m> <m c=12>abs</m>(<v>y</v><a s=22>$</a>j)
+               <a s=38>==&gt;</a> (g:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)
+                     (<a s=7>pastecart</a> <v>y</v> (<a s=15>sndcart</a> (z:<a s=6>real</a>^(3,1)finite_sum))) = <a s=40>vec</a> 0`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=135>X_GEN_TAC</a> <t>`y:<a s=6>real</a>^3`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a> <a s=315>USE_THEN</a> <g>"zero"</g> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=64>FSTCART_PASTECART</a>] <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[] <a s=43>THEN</a>
+    <a s=315>USE_THEN</a> <g>"inv"</g> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)`</t> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=216>PASTECART_FST_SND</a>];
+    <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=294>EQ_TRANS</a> <a s=43>THEN</a> <a s=139>EXISTS_TAC</a> <t>`<a s=40>vec</a> 0:<a s=6>real</a>^N`</t> <a s=43>THEN</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=149>LAMBDA_BETA</a>; <a s=46>DIMINDEX_3</a>];
+    <a s=173>CONV_TAC</a> <a s=316>SYM_CONV</a> <a s=43>THEN</a> <a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=149>LAMBDA_BETA</a>; <a s=46>DIMINDEX_3</a>]]);;
+
+<k>let</k> <d s=317>NS_PERIODIZE_SMOOTH</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a>(<v>g</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N) (<v>k</v>:<a s=6>real</a>^3-&gt;bool) <v>s</v> <v>a</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a> <v>a</v> <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>k</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=6>&lt;=</m> <v>a</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v> <v>y</v> <v>t</v>. <a s=7>pastecart</a> <v>x</v> <v>t</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=7>pastecart</a> <v>y</v> <v>t</v> <a s=128>IN</a> <v>s</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> <a s=171>~</a>(<a s=9>fstcart</a> <v>z</v> <a s=128>IN</a> <v>k</v>) <a s=38>==&gt;</a> <v>g</v> <v>z</v> = <a s=40>vec</a> 0) <a s=37>/\</a>
+      <a s=132>smooth_map_on</a> <v>s</v> <v>g</v>
+      <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> <v>s</v> (<a s=20>ns_periodize</a> <v>g</v>)`</t>,
+  <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=248>SMOOTH_MAP_ON_LOCAL_EQ</a> <a s=43>THEN</a>
+  <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <a s=135>X_GEN_TAC</a> <t>`z0:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a> <t>`s <a s=318>INTER</a> <a s=319>ball</a>(z0:<a s=6>real</a>^(3,1)finite_sum, <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <m c=3>-</m> a)`</t> <a s=43>THEN</a>
+  <a s=139>EXISTS_TAC</a>
+   <t>`\<v>z</v>. (g:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^N)
+          (<v>z</v> <m c=2>+</m> <a s=7>pastecart</a> (<m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m>
+                                               <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3)) (<a s=40>vec</a> 0))`</t> <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=51>ASM_SIMP_TAC</a>[<a s=320>OPEN_INTER</a>; <a s=321>OPEN_BALL</a>];
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=322>IN_INTER</a>; <a s=323>CENTRE_IN_BALL</a>] <a s=43>THEN</a> <a s=186>ASM_REAL_ARITH_TAC</a>;
+    <a s=324>SET_TAC</a>[];
+    <a s=75>MATCH_MP_TAC</a> <a s=259>SMOOTH_MAP_ON_TRANSLATE</a> <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=320>OPEN_INTER</a>; <a s=321>OPEN_BALL</a>; <a s=322>IN_INTER</a>] <a s=43>THEN</a>
+    <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=286>NS_SPACE_INVARIANT_TRANSLATE</a> <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[];
+    <a s=67>REWRITE_TAC</a>[<a s=322>IN_INTER</a>; <a s=325>IN_BALL</a>] <a s=43>THEN</a> <a s=41>REPEAT</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a> <a s=326>BETA_TAC</a> <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=296>NS_PERIODIZE_LOCAL</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`k:<a s=6>real</a>^3-&gt;bool`</t>; <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t>; <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[]]);;
+
+<k>let</k> <d s=328>NS_PERIODIZE_EQUATIONS</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1)
+    (<v>f</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>k</v>:<a s=6>real</a>^3-&gt;bool) <v>s</v> <v>a</v> <v>z0</v>.
+      <a s=127>open</a> <v>s</v> <a s=37>/\</a> <v>z0</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> <m c=4>&amp;</m>0 <m c=6>&lt;=</m> <v>a</v> <a s=37>/\</a> <v>a</v> <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>k</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=6>&lt;=</m> <v>a</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>x</v> <v>y</v> <v>t</v>. <a s=7>pastecart</a> <v>x</v> <v>t</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=7>pastecart</a> <v>y</v> <v>t</v> <a s=128>IN</a> <v>s</v>) <a s=37>/\</a>
+      (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=37>/\</a> <a s=171>~</a>(<a s=9>fstcart</a> <v>z</v> <a s=128>IN</a> <v>k</v>) <a s=38>==&gt;</a> <v>u</v> <v>z</v> = <a s=40>vec</a> 0 <a s=37>/\</a> <v>p</v> <v>z</v> = <a s=40>vec</a> 0) <a s=37>/\</a>
+      (<a s=33>!</a><v>z</v>. <v>z</v> <a s=128>IN</a> <v>s</v> <a s=38>==&gt;</a> <a s=158>ns_residual</a> <v>nu</v> <v>u</v> <v>p</v> <v>z</v> = <v>f</v> <v>z</v> <a s=37>/\</a> <a s=153>ns_div</a> <v>u</v> <v>z</v> = <m c=4>&amp;</m>0)
+      <a s=38>==&gt;</a> <a s=158>ns_residual</a> <v>nu</v> (<a s=20>ns_periodize</a> <v>u</v>) (<a s=20>ns_periodize</a> <v>p</v>) <v>z0</v> = <a s=20>ns_periodize</a> <v>f</v> <v>z0</v> <a s=37>/\</a>
+          <a s=153>ns_div</a> (<a s=20>ns_periodize</a> <v>u</v>) <v>z0</v> = <m c=4>&amp;</m>0`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=85>ISPECL</a>
+   [<t>`nu:<a s=6>real</a>`</t>; <t>`<a s=20>ns_periodize</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)`</t>;
+    <t>`<a s=20>ns_periodize</a> (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1)`</t>;
+    <t>`\<v>z</v>. (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)
+           (<v>z</v> <m c=2>+</m> <a s=7>pastecart</a> (<m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m>
+                                                <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3)) (<a s=40>vec</a> 0))`</t>;
+    <t>`\<v>z</v>. (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1)
+           (<v>z</v> <m c=2>+</m> <a s=7>pastecart</a> (<m c=9>--</m>((<a s=21>lambda</a> <v>i</v>. floor(<a s=9>fstcart</a> (z0:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v> <m c=2>+</m>
+                                                <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)):<a s=6>real</a>^3)) (<a s=40>vec</a> 0))`</t>;
+    <t>`s <a s=318>INTER</a> <a s=319>ball</a>(z0:<a s=6>real</a>^(3,1)finite_sum, <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2 <m c=3>-</m> a)`</t>;
+    <t>`z0:<a s=6>real</a>^(3,1)finite_sum`</t>] <a s=247>NS_RESIDUAL_LOCAL</a>) <a s=43>THEN</a>
+  <a s=88>ANTS_TAC</a> <a s=89>THENL</a>
+   [<a s=51>ASM_SIMP_TAC</a>[<a s=320>OPEN_INTER</a>; <a s=321>OPEN_BALL</a>; <a s=322>IN_INTER</a>; <a s=323>CENTRE_IN_BALL</a>; <a s=329>REAL_SUB_LT</a>] <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=325>IN_BALL</a>] <a s=43>THEN</a> <a s=135>X_GEN_TAC</a> <t>`y:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+    <a s=77>CONJ_TAC</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=296>NS_PERIODIZE_LOCAL</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`k:<a s=6>real</a>^3-&gt;bool`</t>; <t>`s:<a s=6>real</a>^(3,1)finite_sum-&gt;bool`</t>; <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=137>ASM_MESON_TAC</a>[];
+    <a s=118>DISCH_THEN</a>(<k>fun</k> th -&gt; <a s=67>REWRITE_TAC</a>[<a href="#L814">th</a>])] <a s=43>THEN</a>
+  <a s=67>REWRITE_TAC</a>[<a s=246>NS_RESIDUAL_TRANSLATE</a>; <a s=287>NS_PERIODIZE_SELF</a>] <a s=43>THEN</a>
+  <a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a>
+  <a s=75>MATCH_MP_TAC</a> <a s=286>NS_SPACE_INVARIANT_TRANSLATE</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[]);;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Target: the spatial periodization of a blowup candidate supported in the *)</c>
+<c>(* open cube (-1/2,1/2)^3 is a periodic blowup candidate.                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=330>NS_CANDIDATE_PERIODIZE</d> = <a s=32>prove</a>
+ (<t>`<a s=33>!</a><v>nu</v> (<v>u</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (<v>p</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) (<v>f</v>:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) <v>K</v>.
+     <a s=220>ns_blowup_candidate</a> <v>nu</v> <v>u</v> <v>p</v> <v>f</v> <v>K</v> <a s=37>/\</a>
+     (<a s=33>!</a><v>x</v>. <v>x</v> <a s=128>IN</a> <v>K</v> <a s=38>==&gt;</a> <a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<v>x</v><a s=22>$</a><v>i</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2)
+     <a s=38>==&gt;</a> <a s=132>smooth_map_on</a> {z | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1} (<a s=20>ns_periodize</a> <v>u</v>) <a s=37>/\</a>
+         <a s=132>smooth_map_on</a> {z | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1} (<a s=20>ns_periodize</a> <v>p</v>) <a s=37>/\</a>
+         <a s=132>smooth_map_on</a> (:<a s=6>real</a>^(3,1)finite_sum) (<a s=20>ns_periodize</a> <v>f</v>) <a s=37>/\</a>
+         (<a s=33>!</a><v>z</v>. <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1
+              <a s=38>==&gt;</a> <a s=158>ns_residual</a> <v>nu</v> (<a s=20>ns_periodize</a> <v>u</v>) (<a s=20>ns_periodize</a> <v>p</v>) <v>z</v> = <a s=20>ns_periodize</a> <v>f</v> <v>z</v> <a s=37>/\</a>
+                  <a s=153>ns_div</a> (<a s=20>ns_periodize</a> <v>u</v>) <v>z</v> = <m c=4>&amp;</m>0) <a s=37>/\</a>
+         (<a s=33>!</a><v>z</v> <v>j</v>. 1 <m c=6>&lt;=</m> <v>j</v> <a s=37>/\</a> <v>j</v> <m c=6>&lt;=</m> 3
+                <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>u</v> (<a s=7>pastecart</a> (<a s=9>fstcart</a> <v>z</v> <m c=2>+</m> <a s=39>basis</a> <v>j</v>) (<a s=15>sndcart</a> <v>z</v>)) = <a s=20>ns_periodize</a> <v>u</v> <v>z</v> <a s=37>/\</a>
+                    <a s=20>ns_periodize</a> <v>p</v> (<a s=7>pastecart</a> (<a s=9>fstcart</a> <v>z</v> <m c=2>+</m> <a s=39>basis</a> <v>j</v>) (<a s=15>sndcart</a> <v>z</v>)) = <a s=20>ns_periodize</a> <v>p</v> <v>z</v> <a s=37>/\</a>
+                    <a s=20>ns_periodize</a> <v>f</v> (<a s=7>pastecart</a> (<a s=9>fstcart</a> <v>z</v> <m c=2>+</m> <a s=39>basis</a> <v>j</v>) (<a s=15>sndcart</a> <v>z</v>)) = <a s=20>ns_periodize</a> <v>f</v> <v>z</v>) <a s=37>/\</a>
+         (<a s=33>!</a><v>z</v>. <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <m c=6>&lt;=</m> <m c=4>&amp;</m>0 <a s=282>\/</a> <m c=4>&amp;</m>2 <m c=6>&lt;=</m> <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>f</v> <v>z</v> = <a s=40>vec</a> 0) <a s=37>/\</a>
+         (<a s=249>?</a><v>t0</v>. <m c=4>&amp;</m>0 <m c=7>&lt;</m> <v>t0</v> <a s=37>/\</a> <a s=33>!</a><v>z</v>. <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <a s=37>/\</a> <a s=14>drop</a>(<a s=15>sndcart</a> <v>z</v>) <m c=6>&lt;=</m> <v>t0</v> <a s=38>==&gt;</a> <a s=20>ns_periodize</a> <v>u</v> <v>z</v> = <a s=40>vec</a> 0) <a s=37>/\</a>
+         <a s=171>~</a><a s=229>bounded</a> (<a s=191>IMAGE</a> (<a s=20>ns_periodize</a> <v>u</v>)
+                     {z | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <a s=37>/\</a> <a s=9>fstcart</a> z <a s=128>IN</a> interval[<m c=9>--</m><a s=40>vec</a> 1:<a s=6>real</a>^3, <a s=40>vec</a> 1]})`</t>,
+  <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=221>ns_blowup_candidate</a>] <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+  <a s=84>MP_TAC</a>(<a s=271>ISPEC</a> <t>`K:<a s=6>real</a>^3-&gt;bool`</t> <a s=281>NS_COMPACT_CUBE_MARGIN</a>) <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+  <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`a:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a> <t>`<a s=127>open</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t> <a s=109>ASSUME_TAC</a> <a s=89>THENL</a>
+   [<a s=67>REWRITE_TAC</a>[<a s=187>NS_TIME_LT_OPEN</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=108>SUBGOAL_THEN</a>
+   <t>`<a s=33>!</a><v>x</v> <v>y</v> <v>t</v>. <a s=7>pastecart</a> <v>x</v> <v>t</v> <a s=128>IN</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}
+            <a s=38>==&gt;</a> <a s=7>pastecart</a> <v>y</v> <v>t</v> <a s=128>IN</a> {z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t>
+  <a s=109>ASSUME_TAC</a> <a s=89>THENL</a> [<a s=67>REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>; <a s=65>SNDCART_PASTECART</a>]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+  <a s=41>REPEAT</a> <a s=77>CONJ_TAC</a> <a s=89>THENL</a>
+   [<a s=75>MATCH_MP_TAC</a> <a s=317>NS_PERIODIZE_SMOOTH</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`K:<a s=6>real</a>^3-&gt;bool`</t>; <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a> <a s=137>ASM_MESON_TAC</a>[];
+    <a s=75>MATCH_MP_TAC</a> <a s=317>NS_PERIODIZE_SMOOTH</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`K:<a s=6>real</a>^3-&gt;bool`</t>; <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a> <a s=137>ASM_MESON_TAC</a>[];
+    <a s=75>MATCH_MP_TAC</a> <a s=317>NS_PERIODIZE_SMOOTH</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`K:<a s=6>real</a>^3-&gt;bool`</t>; <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=223>IN_UNIV</a>; <a s=224>OPEN_UNIV</a>] <a s=43>THEN</a> <a s=137>ASM_MESON_TAC</a>[];
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=75>MATCH_MP_TAC</a> <a s=328>NS_PERIODIZE_EQUATIONS</a> <a s=43>THEN</a>
+    <a s=327>MAP_EVERY</a> <a s=139>EXISTS_TAC</a> [<t>`K:<a s=6>real</a>^3-&gt;bool`</t>; <t>`{z:<a s=6>real</a>^(3,1)finite_sum | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1}`</t>;
+                          <t>`a:<a s=6>real</a>`</t>] <a s=43>THEN</a>
+    <a s=105>ASM_REWRITE_TAC</a>[<a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a> <a s=137>ASM_MESON_TAC</a>[];
+    <a s=41>REPEAT</a> <a s=74>GEN_TAC</a> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a> <a s=51>ASM_SIMP_TAC</a>[<a s=290>NS_PERIODIZE_PERIODIC</a>];
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=19>ns_periodize</a>] <a s=43>THEN</a>
+    <a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=67>REWRITE_TAC</a>[<a s=65>SNDCART_PASTECART</a>] <a s=43>THEN</a>
+    <a s=137>ASM_MESON_TAC</a>[];
+    <a s=139>EXISTS_TAC</a> <t>`t0:<a s=6>real</a>`</t> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+    <a s=51>ASM_SIMP_TAC</a>[<a s=19>ns_periodize</a>; <a s=65>SNDCART_PASTECART</a>];
+    <a s=172>UNDISCH_TAC</a>
+     <t>`<a s=171>~</a><a s=229>bounded</a> (<a s=191>IMAGE</a> (u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) {z | <a s=14>drop</a>(<a s=15>sndcart</a> z) <m c=7>&lt;</m> <m c=4>&amp;</m>1})`</t> <a s=43>THEN</a>
+    <a s=67>REWRITE_TAC</a>[<a s=230>CONTRAPOS_THM</a>; <a s=231>BOUNDED_POS</a>; <a s=209>FORALL_IN_IMAGE</a>; <a s=134>IN_ELIM_THM</a>] <a s=43>THEN</a>
+    <a s=118>DISCH_THEN</a>(<a s=195>X_CHOOSE_THEN</a> <t>`B:<a s=6>real</a>`</t> <a s=170>STRIP_ASSUME_TAC</a>) <a s=43>THEN</a>
+    <a s=139>EXISTS_TAC</a> <t>`B:<a s=6>real</a>`</t> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a>
+    <a s=135>X_GEN_TAC</a> <t>`z:<a s=6>real</a>^(3,1)finite_sum`</t> <a s=43>THEN</a> <a s=136>DISCH_TAC</a> <a s=43>THEN</a>
+    <a s=104>ASM_CASES_TAC</a> <t>`<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum) <a s=128>IN</a> K`</t> <a s=89>THENL</a>
+     [<a s=108>SUBGOAL_THEN</a>
+       <t>`<a s=33>!</a><v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=37>/\</a> <v>i</v> <m c=6>&lt;=</m> 3 <a s=38>==&gt;</a> <m c=12>abs</m>(<a s=9>fstcart</a> (z:<a s=6>real</a>^(3,1)finite_sum)<a s=22>$</a><v>i</v>) <m c=7>&lt;</m> <m c=4>&amp;</m>1 <m c=5>/</m> <m c=4>&amp;</m>2`</t>
+      <a s=109>ASSUME_TAC</a> <a s=89>THENL</a> [<a s=51>ASM_SIMP_TAC</a>[]; <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+      <a s=108>SUBGOAL_THEN</a> <t>`(u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z = <a s=20>ns_periodize</a> u z`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+       [<a s=173>CONV_TAC</a> <a s=316>SYM_CONV</a> <a s=43>THEN</a> <a s=75>MATCH_MP_TAC</a> <a s=293>NS_PERIODIZE_CUBE</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[];
+        <a s=91>ALL_TAC</a>] <a s=43>THEN</a>
+      <a s=232>FIRST_X_ASSUM</a> <a s=75>MATCH_MP_TAC</a> <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[<a s=331>IN_INTERVAL</a>; <a s=46>DIMINDEX_3</a>] <a s=43>THEN</a>
+      <a s=44>SIMP_TAC</a>[<a s=50>VEC_COMPONENT</a>; <a s=289>VECTOR_NEG_COMPONENT</a>] <a s=43>THEN</a>
+      <a s=135>X_GEN_TAC</a> <t>`i:num`</t> <a s=43>THEN</a> <a s=42>STRIP_TAC</a> <a s=43>THEN</a>
+      <a s=232>FIRST_X_ASSUM</a>(<a s=84>MP_TAC</a> <a s=233>o</a> <a s=234>SPEC</a> <t>`i:num`</t>) <a s=43>THEN</a> <a s=105>ASM_REWRITE_TAC</a>[] <a s=43>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+      <a s=108>SUBGOAL_THEN</a> <t>`(u:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z = <a s=40>vec</a> 0`</t> <a s=112>SUBST1_TAC</a> <a s=89>THENL</a>
+       [<a s=137>ASM_MESON_TAC</a>[]; <a s=51>ASM_SIMP_TAC</a>[<a s=332>NORM_0</a>; <a s=240>REAL_LT_IMP_LE</a>]]]]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[261,"../../hol-light/preterm.ml.html"],[116,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[226,"../../hol-light/cart.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[266,"../../hol-light/realax.ml.html"],[273,"../../hol-light/tactics.ml.html"],[221,"../../hol-light/bool.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[270,"../../hol-light/simp.ml.html"],[231,"../../hol-light/equal.ml.html"],[223,"../../hol-light/calc_num.ml.html"],[203,"../../hol-light/Multivariate/derivatives.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[275,"../../hol-light/theorems.ml.html"],[227,"../../hol-light/class.ml.html"],[254,"../../hol-light/meson.ml.html"],[276,"../../hol-light/trivia.ml.html"],[120,"ns_smooth.ml.html"],[269,"../../hol-light/sets.ml.html"],[122,"ns_spacetime.ml.html"],[248,"../../hol-light/iterate.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[264,"../../hol-light/real.ml.html"],[222,"../../hol-light/calc_int.ml.html"],[265,"../../hol-light/realarith.ml.html"],[249,"../../hol-light/lib.ml.html"],[233,"../../hol-light/fusion.ml.html"],[187,"../../hol-light/Library/floor.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,27,2],[2,15,0],[3,575,19],[4,150,27],[2,16,48],[5,1556,379],[6,180,109],[7,80,1240],[6,185,110],[7,3807,1269],[8,130,572],[9,146,271],[5,54,373],[7,3810,1270],[6,188,111],[8,105,570],[9,49,270],[7,2659,1253],[2,19,1],[2,20,49],[6,127,108],[6,116,107],[8,122,571],[10,1764,255],[9,842,281],[7,2662,1254],[8,87,568],[10,397,242],[10,1783,261],[5,62,375],[2,27,2],[11,907,115],[12,244,70],[8,75,564],[9,274,273],[13,44795,2797],[12,98,68],[12,159,69],[7,1837,1246],[7,87,1241],[11,183,16],[11,688,89],[11,134,8],[14,732,73],[6,118,20],[6,446,70],[6,48,8],[6,240,42],[6,245,43],[7,144,21],[14,738,76],[7,1889,258],[6,204,34],[8,2159,492],[8,2192,494],[2,41,3],[7,16,0],[15,373,43],[7,3809,548],[7,3816,550],[16,196,17],[2,51,4],[6,223,38],[6,209,35],[6,214,36],[2,63,5],[14,666,55],[7,4288,646],[7,196,29],[7,3938,576],[7,3946,578],[2,70,6],[7,2151,1248],[11,518,65],[11,582,73],[7,4419,667],[11,538,67],[7,2155,299],[7,4215,631],[7,4221,632],[2,76,7],[17,20,211],[18,2888,2530],[11,446,58],[12,294,36],[17,158,16],[17,113,10],[11,762,100],[11,134,9],[17,102,8],[11,177,14],[19,129,21],[11,396,51],[11,392,50],[20,35,3],[2,94,8],[17,317,212],[17,316,30],[21,981,71],[2,98,9],[18,6363,2542],[17,437,47],[2,102,10],[20,165,18],[14,675,59],[7,4294,647],[7,236,49],[11,705,92],[11,249,32],[2,114,11],[22,19,17],[11,404,53],[22,24,2],[17,699,70],[2,125,12],[23,2055,115],[23,2195,107],[11,639,79],[23,2110,97],[23,2054,88],[7,2217,312],[17,383,42],[2,146,13],[23,2160,104],[7,210,36],[2,159,14],[18,21,2515],[24,39,680],[18,7703,881],[20,16,0],[2,164,15],[23,897,113],[23,2101,96],[24,63,4],[11,472,62],[11,432,57],[21,979,70],[23,1447,71],[11,474,64],[23,2068,91],[2,202,16],[25,24,15],[25,23,2],[7,1254,173],[7,1417,203],[2,211,17],[25,20,14],[25,19,1],[6,130,22],[7,176,25],[7,3991,589],[2,220,18],[25,16,13],[25,15,0],[26,2137,221],[26,2681,289],[2,228,19],[25,29,16],[25,28,3],[7,1229,1245],[26,19,341],[7,118,19],[2,252,20],[8,78,565],[10,1767,256],[9,278,274],[8,173,577],[10,1779,260],[5,65,376],[11,671,85],[12,429,74],[11,458,60],[11,350,46],[27,645,47],[2,308,21],[2,312,22],[2,317,23],[12,263,32],[10,1724,218],[28,93,12],[8,95,569],[7,2656,1252],[28,387,84],[29,99,13],[30,116,22],[27,617,43],[2,330,24],[18,9444,1008],[18,7766,887],[2,339,25],[24,145,698],[5,58,374],[24,225,39],[11,451,59],[11,642,80],[28,729,152],[28,371,80],[7,212,37],[10,1725,220],[2,350,26],[23,1236,47],[23,916,31],[23,896,29],[23,1511,77],[2,364,27],[23,1260,50],[23,1268,51],[24,116,15],[24,253,45],[2,380,28],[28,929,187],[28,755,158],[27,557,40],[30,536,31],[30,690,33],[6,218,37],[27,566,41],[28,101,13],[2,400,29],[25,41,17],[25,40,4],[18,12646,1287],[24,178,30],[18,84,15],[28,1160,223],[28,909,184],[11,273,38],[29,86,10],[18,4821,2538],[20,193,23],[18,4897,592],[11,698,91],[31,28,7],[12,249,31],[7,443,97],[7,411,1243],[8,142,573],[10,1776,259],[28,639,136],[30,24,2],[2,486,30],[17,374,40],[11,371,48],[23,26,1],[7,138,20],[2,501,31],[2,508,32],[2,542,33],[12,326,71],[24,117,692],[14,662,53],[31,20,3],[3,501,17],[23,2002,87],[32,541,57],[23,535,18],[11,276,39],[14,644,46],[2,560,34],[23,900,30],[2,576,35],[33,317,45],[33,336,47],[33,23,2],[2,583,36],[33,92,11],[12,136,14],[2,595,37],[18,5297,2539],[24,174,29],[12,286,35],[18,12168,1240],[24,1025,191],[24,987,184],[22,18,0],[18,7858,900],[18,7212,836],[18,7461,860],[24,257,46],[28,423,92],[2,613,38],[12,373,72],[2,639,39],[7,4233,634],[7,4260,640],[2,645,40],[2,653,41],[7,152,22],[7,168,24],[2,663,42],[20,405,56],[29,116,16],[2,676,43],[19,33,4],[33,331,46],[2,695,44],[10,55,239],[7,416,1244],[11,620,75],[11,244,31],[14,640,44],[20,245,29],[20,191,22],[30,32,4],[14,670,57],[10,73,5],[7,1101,146],[10,1723,215],[7,4342,655],[10,54,1],[7,415,90],[7,160,23],[7,545,117],[30,66,12],[11,285,40],[15,333,39],[2,757,45],[24,97,688],[18,427,2519],[18,88,16],[18,595,100],[24,190,33],[18,601,101],[24,334,54],[18,429,66],[11,410,55],[11,192,19],[2,786,46],[30,61,11],[2,824,47],[7,9948,1171],[7,427,93]];window.HOLDOC_SETS=[[3,4],[11,12,13],[16,17,18],[23,24,25,26],[27,28],[29,30],[34,35,36],[164,165,166],[167,168,169],[181,182],[213,214,215],[217,218],[237,238],[297,298],[306,307],[310,311]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

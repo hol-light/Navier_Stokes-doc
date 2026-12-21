@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_pf_cycle_run.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_pf_cycle_run.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_pf_cycle_run.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (2)</summary><ul class="outline"><li class="k-value"><a href="#L17" title="NS_PF_CYCLE_CORE">NS_PF_CYCLE_CORE</a></li>
+<li class="k-value"><a href="#L21" title="NS_PROP_9_5_RUN">NS_PROP_9_5_RUN</a></li></ul></details>
+<details open><summary>Loads (9)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_pf_step_init.ml.html">src/ns_pf_step_init.ml</a></li><li><a href="ns_pf_step1.ml.html">src/ns_pf_step1.ml</a></li><li><a href="ns_pf_step2.ml.html">src/ns_pf_step2.ml</a></li><li><a href="ns_pf_step3.ml.html">src/ns_pf_step3.ml</a></li><li><a href="ns_pf_step4.ml.html">src/ns_pf_step4.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_sec69_asm.ml.html">src/ns_sec69_asm.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="21"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_pf_cycle_run: the core of the correction cycle (Props 9.5-9.6),   *)</c>
+<c>(* NS_PF_CYCLE_CORE, assembled from the five step theorems                   *)</c>
+<c>(* NS_PF_STEP_INIT and NS_PF_STEP_1 ... NS_PF_STEP_4, and NS_PROP_9_5_RUN.   *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_pf_step_init.ml.html"><g>"src/ns_pf_step_init.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_pf_step1.ml.html"><g>"src/ns_pf_step1.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_pf_step2.ml.html"><g>"src/ns_pf_step2.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_pf_step3.ml.html"><g>"src/ns_pf_step3.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_pf_step4.ml.html"><g>"src/ns_pf_step4.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_PF_CYCLE_CORE</d> =
+  <a s=4>MP</a> <a s=5>NS_PF_CORE_FROM_FIVE</a>
+     (<a s=6>CONJ</a> <a s=7>NS_PF_STEP_INIT</a> (<a s=6>CONJ</a> <a s=8>NS_PF_STEP_1</a> (<a s=6>CONJ</a> <a s=9>NS_PF_STEP_2</a> (<a s=6>CONJ</a> <a s=10>NS_PF_STEP_3</a> <a s=11>NS_PF_STEP_4</a>))));;
+
+<k>let</k> <d s=12>NS_PROP_9_5_RUN</d> = <a s=4>MP</a> <a s=13>NS_PF_CYCLE_RUN_FROM_CORE</a> <a s=3>NS_PF_CYCLE_CORE</a>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[62,""],[221,"../../hol-light/bool.ml.html"],[61,"ns_pf_cycle_core.ml.html"],[97,"ns_pf_step_init.ml.html"],[93,"ns_pf_step1.ml.html"],[94,"ns_pf_step2.ml.html"],[95,"ns_pf_step3.ml.html"],[96,"ns_pf_step4.ml.html"],[60,"ns_pf_cycle.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,17,0],[4,163,19],[5,2002,109],[4,103,12],[6,2105,82],[7,2201,52],[8,3508,77],[9,1898,59],[10,595,9],[3,21,1],[11,1286,94]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

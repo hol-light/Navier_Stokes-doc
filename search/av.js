@@ -1,0 +1,1 @@
+HOLDOC.shard("av",[["AVG_TAC","AVG_TAC","value","src/src/ns_t46_p410a.ml.html#L8638","src/ns_t46_p410a.ml"],["avoid","Metis_prover.Term.avoid","value","hol-light/metis.ml.html#L2347","HOL Light: metis.ml"]]);

@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>holtrace/replay.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">holtrace/replay.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/holtrace/replay.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (5)</summary><ul class="outline"><li class="k-value"><a href="#L24" title="ns_trace_file">ns_trace_file</a></li>
+<li class="k-value"><a href="#L28" title="ns_chk">ns_chk</a></li>
+<li class="k-value"><a href="#L39" title="ns_absent">ns_absent</a></li>
+<li class="k-value"><a href="#L39" title="ns_diff">ns_diff</a></li>
+<li class="k-value"><a href="#L39" title="ns_same">ns_same</a></li></ul></details>
+<details open><summary>Loads (3)</summary><ul><li><a href="../../hol-light/100/green.ml.html">100/green.ml</a></li><li><a href="../src/ns_thm11_full_statement.ml.html">src/ns_thm11_full_statement.ml</a></li><li><a href="../src/ns_thm31_heat_statement.ml.html">src/ns_thm31_heat_statement.ml</a></li></ul></details>
+<details><summary>Loaded by (0)</summary><ul></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="47"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Replay a trace of the development through HOL Light's kernel, checking   *)</c>
+<c>(* the headline theorems against the human-readable statement files.  Run   *)</c>
+<c>(* in the repository root in a session of the HOLTrace-patched HOL Light,   *)</c>
+<c>(* WITHOUT HOLTRACE_SAVE; the trace file is $NS_TRACE.                       *)</c>
+<c>(*                                                                           *)</c>
+<c>(* The statement files are loaded normally first.  The replay then MATCHES  *)</c>
+<c>(* every constant of the trace that already exists in the session: the      *)</c>
+<c>(* kernel checks that the definition in the trace is alpha-equivalent to the *)</c>
+<c>(* session's.  So the restored headline theorems are about exactly the      *)</c>
+<c>(* constants defined in src/ns_statement.ml, src/ns_spacetime.ml,           *)</c>
+<c>(* src/ns_thm11_full_statement.ml, src/ns_local_iface.ml and                *)</c>
+<c>(* src/ns_thm31_heat_statement.ml.                                          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="../../hol-light/100/green.ml.html"><g>"100/green.ml"</g></a>;;
+<a s=1>loadt</a> <a href="../src/ns_thm11_full_statement.ml.html"><g>"src/ns_thm11_full_statement.ml"</g></a>;;
+<a s=1>loadt</a> <a href="../src/ns_thm31_heat_statement.ml.html"><g>"src/ns_thm31_heat_statement.ml"</g></a>;;
+Printf.printf <g>"PRE_RESTORE cpu=%.0f axioms=%d\n%!"</g> (Sys.time()) (List.length (<a s=2>axioms</a>()));;
+
+<c>(* previousthms = []: HOL Light binds a few names twice (dist and the DIST_  *)</c>
+<c>(* lemmas in realax.ml and Multivariate/vectors.ml, REAL_ABS_SIGN in real.ml *)</c>
+<c>(* and Library/permutations.ml), so the names are compared separately below. *)</c>
+<k>let</k> <d s=3>ns_trace_file</d> = <k>try</k> Sys.getenv <g>"NS_TRACE"</g> <k>with</k> Not_found -&gt; <g>"navier_stokes.50"</g>;;
+holtrace_restore_allownew [] <a s=3>ns_trace_file</a>;;
+Printf.printf <g>"RESTORED cpu=%.0f axioms=%d\n%!"</g> (Sys.time()) (List.length (<a s=2>axioms</a>()));;
+
+<k>let</k> <d s=4>ns_chk</d> (name,stmt) =
+  <k>let</k> th = holtrace_restore_name2thm <a href="#L28">name</a> <k>in</k>
+  Printf.printf <g>"RESTORED_CHECK %s hyps=%d concl_is_%s=%b\n%!"</g> <a href="#L28">name</a> (List.length (<a s=5>hyp</a> <a href="#L29">th</a>)) <a href="#L28">stmt</a>
+    (<a s=6>concl</a> <a href="#L29">th</a> = <a s=7>mk_const</a>(<a href="#L28">stmt</a>,[]));;
+List.iter <a s=4>ns_chk</a> [<g>"NS_BREAKDOWN_PERIODIC"</g>,<g>"NS_BREAKDOWN_PERIODIC_STATEMENT"</g>;
+                  <g>"NS_BREAKDOWN_R3"</g>,<g>"NS_BREAKDOWN_R3_STATEMENT"</g>;
+                  <g>"NS_THEOREM_1_1"</g>,<g>"NS_THEOREM_1_1_STATEMENT"</g>;
+                  <g>"NS_THEOREM_1_1_FULL"</g>,<g>"NS_THEOREM_1_1_FULL_STATEMENT"</g>;
+                  <g>"NS_THEOREM_3_1"</g>,<g>"NS_THEOREM_3_1_STATEMENT"</g>;
+                  <g>"NS_THEOREM_3_1_HEAT"</g>,<g>"NS_THEOREM_3_1_HEAT_STATEMENT"</g>];;
+
+<k>let</k> <d s=8>ns_same</d> = ref 0 <k>and</k> <d s=9>ns_diff</d> = ref [] <k>and</k> <d s=10>ns_absent</d> = ref 0;;
+List.iter (<k>fun</k> (n,<m c=0>th</m>) -&gt;
+    <k>match</k> (<k>try</k> Some (holtrace_restore_name2thm n) <k>with</k> _ -&gt; None) <k>with</k>
+    | None -&gt; incr <a s=10>ns_absent</a>
+    | Some th' -&gt; <k>if</k> <a s=24>equals_thm</a> <m c=0>th</m> th' <k>then</k> incr <a s=8>ns_same</a> <k>else</k> <a s=9>ns_diff</a> := n :: !<a s=9>ns_diff</a>) !<a s=25>theorems</a>;;
+Printf.printf <g>"NAME_COMPARE same=%d different=%d absent=%d\n%!"</g> !<a s=8>ns_same</a> (List.length !<a s=9>ns_diff</a>) !<a s=10>ns_absent</a>;;
+List.iter (<k>fun</k> n -&gt; Printf.printf <g>"NAME_DIFFERENT %s\n"</g> n) !<a s=9>ns_diff</a>;;
+List.iter (<k>fun</k> <m c=0>th</m> -&gt; print_string (<g>"AXIOM "</g> ^ <a s=26>string_of_term</a> (<a s=6>concl</a> <m c=0>th</m>) ^ <g>"\n"</g>)) (<a s=2>axioms</a>());;
+print_string <g>"REPLAY_DONE\n"</g>;;
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[233,"../../hol-light/fusion.ml.html"],[8,""],[248,"../../hol-light/iterate.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[194,"../../hol-light/Library/products.ml.html"],[189,"../../hol-light/Library/grouptheory.ml.html"],[235,"../../hol-light/help.ml.html"],[262,"../../hol-light/printer.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[0,113,11],[1,573,63],[2,24,0],[2,28,1],[1,490,51],[1,492,52],[1,259,25],[2,39,2],[2,39,3],[2,39,4],[3,1992,204],[3,2849,315],[4,2525,311],[4,2533,312],[5,2065,329],[6,1786,248],[6,10490,1214],[7,24230,1971],[7,25162,2035],[8,352,46],[8,667,97],[8,1071,155],[9,1177,141],[1,680,74],[10,92,2],[11,749,71]];window.HOLDOC_SETS=[[11,12,13,14,15,16,17,18,19,20,21,22,23]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

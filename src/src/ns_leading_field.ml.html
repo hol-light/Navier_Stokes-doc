@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_leading_field.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_leading_field.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_leading_field.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (20)</summary><ul class="outline"><li class="k-definition"><a href="#L18" title="ns_w_q">ns_w_q</a></li>
+<li class="k-constant"><a href="#L19" title="ns_w_q">ns_w_q</a></li>
+<li class="k-definition"><a href="#L21" title="ns_w_X">ns_w_X</a></li>
+<li class="k-constant"><a href="#L22" title="ns_w_X">ns_w_X</a></li>
+<li class="k-definition"><a href="#L24" title="ns_w_eta">ns_w_eta</a></li>
+<li class="k-constant"><a href="#L25" title="ns_w_eta">ns_w_eta</a></li>
+<li class="k-definition"><a href="#L27" title="ns_w_prof">ns_w_prof</a></li>
+<li class="k-constant"><a href="#L28" title="ns_w_prof">ns_w_prof</a></li>
+<li class="k-definition"><a href="#L30" title="ns_lead_al">ns_lead_al</a></li>
+<li class="k-constant"><a href="#L31" title="ns_lead_al">ns_lead_al</a></li>
+<li class="k-definition"><a href="#L34" title="ns_lead_be">ns_lead_be</a></li>
+<li class="k-constant"><a href="#L35" title="ns_lead_be">ns_lead_be</a></li>
+<li class="k-definition"><a href="#L38" title="ns_lead_ga">ns_lead_ga</a></li>
+<li class="k-constant"><a href="#L39" title="ns_lead_ga">ns_lead_ga</a></li>
+<li class="k-definition"><a href="#L42" title="ns_lead_pr">ns_lead_pr</a></li>
+<li class="k-constant"><a href="#L43" title="ns_lead_pr">ns_lead_pr</a></li>
+<li class="k-definition"><a href="#L46" title="ns_lead_velocity">ns_lead_velocity</a></li>
+<li class="k-constant"><a href="#L47" title="ns_lead_velocity">ns_lead_velocity</a></li>
+<li class="k-definition"><a href="#L50" title="ns_lead_pressure">ns_lead_pressure</a></li>
+<li class="k-constant"><a href="#L51" title="ns_lead_pressure">ns_lead_pressure</a></li></ul></details>
+<details open><summary>Loads (7)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_profiles.ml.html">src/ns_profiles.ml</a></li><li><a href="ns_axisym.ml.html">src/ns_axisym.ml</a></li><li><a href="ns_similarity.ml.html">src/ns_similarity.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_base_iface.ml.html">src/ns_base_iface.ml</a></li><li><a href="ns_prop42.ml.html">src/ns_prop42.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="53"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* The physical leading field (4.3) of a profile triple (F, U, Pi), in the  *)</c>
+<c>(* Cartesian axisymmetric form of ns_axisym: u = (x1 al - x2 be,             *)</c>
+<c>(* x2 al + x1 be, ga), u_r = r al, u_theta = r be, u_z = ga, p = pr, with    *)</c>
+<c>(* al = v0 / (2q), be = q^(-A-1/2) F, ga = q^(-A) U, pr = q^(-2A) Pi, all   *)</c>
+<c>(* profiles at (X, eta) and v0 = V0 / X.  Coordinates w = (rho, z, t),       *)</c>
+<c>(* rho = r^2, tau = 1 - t; A = 1/2 + h.                                      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_profiles.ml.html"><g>"src/ns_profiles.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_axisym.ml.html"><g>"src/ns_axisym.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_similarity.ml.html"><g>"src/ns_similarity.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>ns_w_q</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>ns_w_q</d> h (w:<a s=7>real</a>^3) = <a s=8>ns_q</a> h (w<a s=9>$</a>2) (<m c=1>&amp;</m>1 <m c=2>-</m> w<a s=9>$</a>3)`</t>;;
+
+<k>let</k> <d s=16>ns_w_X</d> = <m c=0>new_definition</m>
+ <t>`<d s=17>ns_w_X</d> h (w:<a s=7>real</a>^3) = w<a s=9>$</a>1 <m c=3>/</m> (<m c=1>&amp;</m>2 <m c=4>*</m> <a s=6>ns_w_q</a> h w)`</t>;;
+
+<k>let</k> <d s=23>ns_w_eta</d> = <m c=0>new_definition</m>
+ <t>`<d s=24>ns_w_eta</d> h (w:<a s=7>real</a>^3) = w<a s=9>$</a>2 <m c=4>*</m> <a s=6>ns_w_q</a> h w <a s=25>rpow</a> (<m c=5>--</m>(<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 <m c=2>-</m> h))`</t>;;
+
+<k>let</k> <d s=28>ns_w_prof</d> = <m c=0>new_definition</m>
+ <t>`<d s=29>ns_w_prof</d> h (f:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (w:<a s=7>real</a>^3) = f(<a s=30>vector</a>[<a s=17>ns_w_X</a> h w; <a s=24>ns_w_eta</a> h w])`</t>;;
+
+<k>let</k> <d s=31>ns_lead_al</d> = <m c=0>new_definition</m>
+ <t>`<d s=32>ns_lead_al</d> h (U:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (w:<a s=7>real</a>^3) =
+    <a s=33>lift</a>(<a s=34>ns_profV0X</a> h U (<a s=17>ns_w_X</a> h w) (<a s=24>ns_w_eta</a> h w) <m c=3>/</m> (<m c=1>&amp;</m>2 <m c=4>*</m> <a s=6>ns_w_q</a> h w))`</t>;;
+
+<k>let</k> <d s=35>ns_lead_be</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>ns_lead_be</d> h (Fp:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (w:<a s=7>real</a>^3) =
+    <a s=33>lift</a>(<a s=6>ns_w_q</a> h w <a s=25>rpow</a> (<m c=5>--</m>(<m c=1>&amp;</m>1 <m c=6>+</m> h)) <m c=4>*</m> <a s=40>drop</a>(<a s=29>ns_w_prof</a> h Fp w))`</t>;;
+
+<k>let</k> <d s=41>ns_lead_ga</d> = <m c=0>new_definition</m>
+ <t>`<d s=42>ns_lead_ga</d> h (U:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (w:<a s=7>real</a>^3) =
+    <a s=33>lift</a>(<a s=6>ns_w_q</a> h w <a s=25>rpow</a> (<m c=5>--</m>(<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 <m c=6>+</m> h)) <m c=4>*</m> <a s=40>drop</a>(<a s=29>ns_w_prof</a> h U w))`</t>;;
+
+<k>let</k> <d s=43>ns_lead_pr</d> = <m c=0>new_definition</m>
+ <t>`<d s=44>ns_lead_pr</d> h (Pi:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (w:<a s=7>real</a>^3) =
+    <a s=33>lift</a>(<a s=6>ns_w_q</a> h w <a s=25>rpow</a> (<m c=5>--</m>(<m c=1>&amp;</m>1 <m c=6>+</m> <m c=1>&amp;</m>2 <m c=4>*</m> h)) <m c=4>*</m> <a s=40>drop</a>(<a s=29>ns_w_prof</a> h Pi w))`</t>;;
+
+<k>let</k> <d s=45>ns_lead_velocity</d> = <m c=0>new_definition</m>
+ <t>`<d s=46>ns_lead_velocity</d> h (Fp:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (U:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) =
+    <a s=47>ns_axisym_field</a> (<a s=32>ns_lead_al</a> h U) (<a s=36>ns_lead_be</a> h Fp) (<a s=42>ns_lead_ga</a> h U)`</t>;;
+
+<k>let</k> <d s=48>ns_lead_pressure</d> = <m c=0>new_definition</m>
+ <t>`<d s=49>ns_lead_pressure</d> h (Pi:<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (z:<a s=7>real</a>^(3,1)finite_sum) =
+    <a s=44>ns_lead_pr</a> h Pi (<a s=50>ns_cyl_map</a> z)`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[27,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[29,"ns_local_iface.ml.html"],[226,"../../hol-light/cart.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[112,"ns_profiles.ml.html"],[11,"ns_axisym.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,18,0],[4,575,19],[5,150,27],[3,19,10],[6,1556,379],[7,17,10],[8,116,107],[9,87,568],[1,397,242],[9,122,571],[1,1764,255],[10,842,281],[11,2662,1254],[3,21,1],[3,22,11],[1,1783,261],[6,62,375],[9,130,572],[10,146,271],[6,54,373],[3,24,2],[3,25,12],[12,6440,796],[9,95,569],[11,2656,1252],[3,27,3],[3,28,13],[8,534,112],[3,30,4],[3,31,14],[11,3807,1269],[13,152,60],[3,34,5],[3,35,15],[9,105,570],[10,49,270],[11,2659,1253],[11,3810,1270],[3,38,6],[3,39,16],[3,42,7],[3,43,17],[3,46,8],[3,47,18],[14,21,43],[3,50,9],[3,51,19],[14,17,42]];window.HOLDOC_SETS=[[4,5],[10,11],[12,13,14,15],[18,19],[20,21,22],[26,27],[37,38,39]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

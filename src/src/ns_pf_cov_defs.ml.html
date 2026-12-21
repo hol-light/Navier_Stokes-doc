@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_pf_cov_defs.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_pf_cov_defs.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_pf_cov_defs.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (12)</summary><ul class="outline"><li class="k-definition"><a href="#L15" title="ns_pf_cov_bhat">ns_pf_cov_bhat</a></li>
+<li class="k-constant"><a href="#L16" title="ns_pf_cov_bhat">ns_pf_cov_bhat</a></li>
+<li class="k-definition"><a href="#L24" title="ns_pf_cov_col">ns_pf_cov_col</a></li>
+<li class="k-constant"><a href="#L25" title="ns_pf_cov_col">ns_pf_cov_col</a></li>
+<li class="k-definition"><a href="#L31" title="ns_pf_cov_H">ns_pf_cov_H</a></li>
+<li class="k-constant"><a href="#L32" title="ns_pf_cov_H">ns_pf_cov_H</a></li>
+<li class="k-definition"><a href="#L41" title="ns_pf_cov_w0">ns_pf_cov_w0</a></li>
+<li class="k-constant"><a href="#L42" title="ns_pf_cov_w0">ns_pf_cov_w0</a></li>
+<li class="k-definition"><a href="#L54" title="ns_pf_cov_ucone">ns_pf_cov_ucone</a></li>
+<li class="k-constant"><a href="#L55" title="ns_pf_cov_ucone">ns_pf_cov_ucone</a></li>
+<li class="k-definition"><a href="#L68" title="ns_pf_cov_hpulse">ns_pf_cov_hpulse</a></li>
+<li class="k-constant"><a href="#L69" title="ns_pf_cov_hpulse">ns_pf_cov_hpulse</a></li></ul></details>
+<details open><summary>Loads (5)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_sec69_base.ml.html">src/ns_sec69_base.ml</a></li></ul></details>
+<details><summary>Loaded by (6)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_pf_cov_l77.ml.html">src/ns_pf_cov_l77.ml</a></li><li><a href="ns_pf_cycle.ml.html">src/ns_pf_cycle.ml</a></li><li><a href="ns_pf_pulse_l74.ml.html">src/ns_pf_pulse_l74.ml</a></li><li><a href="ns_pf_s2_covexact.ml.html">src/ns_pf_s2_covexact.ml</a></li><li><a href="ns_pf_ucone.ml.html">src/ns_pf_ucone.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="99"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_pf_cov_defs: shared definitions for the explicit Proposition 7.5: *)</c>
+<c>(* bhat, covariance columns, H, the primary amplitudes w0, the u_star cone   *)</c>
+<c>(* condition (7.1) and the strengthened homogeneous-pulse predicate (7.21).  *)</c>
+<c>(* Loaded by ns_pf_cov, ns_pf_pulse and ns_pf_cycle so that all three use    *)</c>
+<c>(* the SAME constants.                                                       *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_sec69_base.ml.html"><g>"src/ns_sec69_base.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>ns_pf_cov_bhat</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>ns_pf_cov_bhat</d> (c:ns69ctx) (g:ns69geo) (th:num#(int#int#int)#bool-&gt;<a s=7>real</a>^(3,2)finite_sum-&gt;<a s=7>real</a>^3)
+                 (lab:num#(int#int#int)#bool) (p:<a s=7>real</a>^(3,2)finite_sum) =
+    if <a s=8>sndcart</a> p <a s=9>IN</a> <a s=10>ns_rect</a> c g (ns69g_r0 g) lab
+    then (ns69g_chig g (<a s=11>FST</a>(<a s=12>ns_rpair</a> c g lab (<a s=8>sndcart</a> p))) <m c=1>*</m>
+          ns69g_psi g (<a s=16>ns_vcoord</a> c g lab (<a s=8>sndcart</a> p) <m c=2>/</m> <a s=19>ns_Ls</a> c g lab)) <a s=20>%</a> th lab p
+    else <a s=21>vec</a> 0`</t>;;
+
+<c>(* Covariance column (7.23), (7.27): C(b) = &lt;&lt;b_r b_tan&gt;_theta&gt;_Y = (1/2) &lt;bhat_r bhat_tan&gt;_Y. *)</c>
+<k>let</k> <d s=22>ns_pf_cov_col</d> = <m c=0>new_definition</m>
+ <t>`<d s=23>ns_pf_cov_col</d> (c:ns69ctx) (g:ns69geo) (th:num#(int#int#int)#bool-&gt;<a s=7>real</a>^(3,2)finite_sum-&gt;<a s=7>real</a>^3)
+                (lab:num#(int#int#int)#bool) (x:<a s=7>real</a>^3) =
+    <a s=24>ns_ymean</a> (\<v>p</v>. <a s=25>ns_rtcov</a> (<a s=6>ns_pf_cov_bhat</a> c g th lab <v>p</v>) (<a s=21>vec</a> 0)) x`</t>;;
+
+<c>(* H = [C(b+) | C(b-)] of the slow box (n, a), columns indexed by the sign T, F; *)</c>
+<c>(* zero for boxes that are not labels.                                         *)</c>
+<k>let</k> <d s=26>ns_pf_cov_H</d> = <m c=0>new_definition</m>
+ <t>`<d s=27>ns_pf_cov_H</d> (c:ns69ctx) (g:ns69geo) (th:num#(int#int#int)#bool-&gt;<a s=7>real</a>^(3,2)finite_sum-&gt;<a s=7>real</a>^3)
+              n (a:int#int#int) (p:<a s=7>real</a>^(3,2)finite_sum) =
+    if (n,a,<a s=28>T</a>) <a s=9>IN</a> <a s=29>ns_labels</a> c g
+    then (<a s=30>lambda</a> <v>i</v> <v>j</v>. if <v>j</v> = 1 then <a s=23>ns_pf_cov_col</a> c g th (n,a,<a s=28>T</a>) (<a s=31>fstcart</a> p)<a s=32>$</a><v>i</v>
+                      else <a s=23>ns_pf_cov_col</a> c g th (n,a,<a s=33>F</a>) (<a s=31>fstcart</a> p)<a s=32>$</a><v>i</v>):<a s=7>real</a>^2^2
+    else <a s=34>mat</a> 0`</t>;;
+
+<c>(* Harmonic +-1 coefficients of eta_beta W0, W0 = sqrt(eps) sum_s a_s b_s (7.24),        *)</c>
+<c>(* a_s = sqrt(y_s), y = H^-1 T0star (Cramer), on the open shell, zero elsewhere.          *)</c>
+<k>let</k> <d s=35>ns_pf_cov_w0</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>ns_pf_cov_w0</d> (c:ns69ctx) (g:ns69geo) (th:num#(int#int#int)#bool-&gt;<a s=7>real</a>^(3,2)finite_sum-&gt;<a s=7>real</a>^3)
+               (lab:num#(int#int#int)#bool) (m:int) i (p:<a s=7>real</a>^(3,2)finite_sum) =
+    if (m = <m c=3>&amp;</m>1 <a s=39>\/</a> m = <m c=4>--</m>(<m c=3>&amp;</m>1)) <a s=42>/\</a> p <a s=9>IN</a> <a s=43>ns_cshell</a> c
+    then <a s=44>Cx</a>(<a s=45>sqrt</a>(<a s=46>ns_beps</a> (ns69_h c) (<a s=47>ns_lband</a> lab)) <m c=2>/</m> <m c=3>&amp;</m>2 <m c=1>*</m>
+            <a s=48>ns_lcut</a> c g (<a s=47>ns_lband</a> lab,<a s=49>ns_lbox</a> lab,<a s=28>T</a>) (<a s=31>fstcart</a> p) <m c=1>*</m>
+            <a s=45>sqrt</a>(<a s=50>ns_cramer</a> (<a s=27>ns_pf_cov_H</a> c g th (<a s=47>ns_lband</a> lab) (<a s=49>ns_lbox</a> lab) p)
+                           (<a s=51>ns_T0star</a> c (<a s=31>fstcart</a> p))<a s=32>$</a>(if <a s=52>SND</a>(<a s=52>SND</a> lab) then 1 else 2)) <m c=1>*</m>
+            <a s=6>ns_pf_cov_bhat</a> c g th lab p<a s=32>$</a>i)
+    else <a s=44>Cx</a>(<m c=3>&amp;</m>0)`</t>;;
+
+<c>(* The paper's choice (7.1) of u_star: strict cone of T0star with margin e0 in the frame  *)</c>
+<c>(* N, K, c0 fixed at the label representatives, on every doubled slow box of a label.    *)</c>
+<k>let</k> <d s=53>ns_pf_cov_ucone</d> = <m c=0>new_definition</m>
+ <t>`<d s=54>ns_pf_cov_ucone</d> (c:ns69ctx) (g:ns69geo) us &lt;=&gt;
+    <a s=55>?</a><v>e0</v>. <m c=3>&amp;</m>0 <m c=5>&lt;</m> <v>e0</v> <a s=42>/\</a>
+         <a s=59>!</a><v>lab</v> <v>x</v>. <v>lab</v> <a s=9>IN</a> <a s=29>ns_labels</a> c g <a s=42>/\</a> <v>x</v> <a s=9>IN</a> <a s=60>ns_sbox</a> (<m c=3>&amp;</m>2) (<a s=47>ns_lband</a> <v>lab</v>) (<a s=49>ns_lbox</a> <v>lab</v>) <a s=42>/\</a>
+                 <v>x</v> <a s=9>IN</a> <a s=61>ns_cdom</a> (ns69_h c) <a s=42>/\</a> ns69_Xa c <m c=5>&lt;</m> <a s=62>ns_Xc</a> (ns69_h c) <v>x</v> <a s=42>/\</a>
+                 <a s=62>ns_Xc</a> (ns69_h c) <v>x</v> <m c=5>&lt;</m> ns69_Xb c
+                 <a s=63>==&gt;</a> <a s=51>ns_T0star</a> c <v>x</v> <a s=64>dot</a> <a s=65>ns_lN</a> c g <v>lab</v> <m c=5>&lt;</m> <m c=3>&amp;</m>0 <a s=42>/\</a>
+                     <m c=6>abs</m>(<a s=68>ns_lc0</a> c g <v>lab</v> <m c=1>*</m> (<a s=51>ns_T0star</a> c <v>x</v> <a s=64>dot</a> <a s=69>ns_lK</a> c g <v>lab</v>)) <m c=1>*</m> <a s=45>sqrt</a>(<m c=3>&amp;</m>1 <m c=7>+</m> us <m c=8>pow</m> 2) <m c=9>&lt;=</m>
+                     (<m c=3>&amp;</m>1 <m c=10>-</m> <v>e0</v>) <m c=1>*</m> us <m c=1>*</m> <m c=6>abs</m>(<a s=51>ns_T0star</a> c <v>x</v> <a s=64>dot</a> <a s=65>ns_lN</a> c g <v>lab</v>)`</t>;;
+
+<c>(* Strengthened Lemma 7.4 (7.21) with fixed constants C, c1: real homogeneous m = 1 pulses, *)</c>
+<c>(* smooth on E+, independent of xi, radial component x = th$1 with c1 P &lt;= x &lt;= C P, the   *)</c>
+<c>(* frame ratio y / x = c0 sqrt(1 + s^2) + O(1/S) with y = th_tan . N_a, N_a = (K_z, -K_th), *)</c>
+<c>(* K_a = n_tan / |n_tan|, and polynomial jets C S^b P, on the doubled-box label domain.     *)</c>
+<k>let</k> <d s=83>ns_pf_cov_hpulse</d> = <m c=0>new_definition</m>
+ <t>`<d s=84>ns_pf_cov_hpulse</d> (c:ns69ctx) (g:ns69geo) us C c1
+                   (th:num#(int#int#int)#bool-&gt;<a s=7>real</a>^(3,2)finite_sum-&gt;<a s=7>real</a>^3) &lt;=&gt;
+    (<a s=59>!</a><v>lab</v>. <v>lab</v> <a s=9>IN</a> <a s=29>ns_labels</a> c g
+       <a s=63>==&gt;</a> <a s=85>smooth_map_on</a> (<a s=86>ns_Edom</a> c g <v>lab</v>) (th <v>lab</v>) <a s=42>/\</a>
+           (<a s=59>!</a><v>p</v> <v>q</v>. <v>p</v> <a s=9>IN</a> <a s=86>ns_Edom</a> c g <v>lab</v> <a s=42>/\</a> <v>q</v> <a s=9>IN</a> <a s=86>ns_Edom</a> c g <v>lab</v> <a s=42>/\</a> <a s=31>fstcart</a> <v>p</v> = <a s=31>fstcart</a> <v>q</v> <a s=42>/\</a>
+                  <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>) = <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>q</v>)
+                  <a s=63>==&gt;</a> th <v>lab</v> <v>p</v> = th <v>lab</v> <v>q</v>) <a s=42>/\</a>
+           (<a s=59>!</a><v>p</v>. <v>p</v> <a s=9>IN</a> <a s=87>ns_Ecl</a> c g <v>lab</v> <a s=42>/\</a> <a s=31>fstcart</a> <v>p</v> <a s=9>IN</a> <a s=60>ns_sbox</a> (<m c=3>&amp;</m>2) (<a s=47>ns_lband</a> <v>lab</v>) (<a s=49>ns_lbox</a> <v>lab</v>) <a s=42>/\</a>
+                <m c=3>&amp;</m>0 <m c=9>&lt;=</m> <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>) <a s=42>/\</a> <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>) <m c=9>&lt;=</m> <a s=19>ns_Ls</a> c g <v>lab</v>
+                <a s=63>==&gt;</a> <a s=88>ns_cfac</a> (ns69_h c) (<a s=47>ns_lband</a> <v>lab</v>) <a s=20>%</a> <a s=89>ns_tdir</a> <a s=90>ns_vt</a> (th <v>lab</v>) <v>p</v> =
+                    <a s=91>ns_Amat</a> (<a s=92>ns_Kmat</a> (<a s=93>ns_bF</a> c (<a s=47>ns_lband</a> <v>lab</v>)) (<a s=94>ns_bG</a> c (<a s=47>ns_lband</a> <v>lab</v>)) (<a s=31>fstcart</a> <v>p</v>))
+                            (<a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v>) (<a s=96>ns_lnormd</a> c g us <v>lab</v> <v>p</v>) <m c=11>**</m> th <v>lab</v> <v>p</v> <m c=10>-</m>
+                    <a s=101>ns_ldamp</a> c g us <v>lab</v> <v>p</v> <a s=20>%</a> th <v>lab</v> <v>p</v> <a s=42>/\</a>
+                    <a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v> <a s=64>dot</a> th <v>lab</v> <v>p</v> = <m c=3>&amp;</m>0 <a s=42>/\</a>
+                    c1 <m c=1>*</m> <a s=102>ns_lenv</a> c g us <v>lab</v> (<a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>)) <m c=9>&lt;=</m> th <v>lab</v> <v>p</v><a s=32>$</a>1 <a s=42>/\</a>
+                    th <v>lab</v> <v>p</v><a s=32>$</a>1 <m c=9>&lt;=</m> C <m c=1>*</m> <a s=102>ns_lenv</a> c g us <v>lab</v> (<a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>)) <a s=42>/\</a>
+                    <m c=6>abs</m>((th <v>lab</v> <v>p</v><a s=32>$</a>2 <m c=1>*</m> <a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v><a s=32>$</a>3 <m c=10>-</m> th <v>lab</v> <v>p</v><a s=32>$</a>3 <m c=1>*</m> <a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v><a s=32>$</a>2) <m c=2>/</m>
+                        <a s=45>sqrt</a>(<a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v><a s=32>$</a>2 <m c=8>pow</m> 2 <m c=7>+</m> <a s=95>ns_lnorm</a> c g us <v>lab</v> <v>p</v><a s=32>$</a>3 <m c=8>pow</m> 2) <m c=10>-</m>
+                        <a s=68>ns_lc0</a> c g <v>lab</v> <m c=1>*</m>
+                        <a s=45>sqrt</a>(<m c=3>&amp;</m>1 <m c=7>+</m> <a s=103>ns_lslope</a> c g us <v>lab</v> (<a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>)) <m c=8>pow</m> 2) <m c=1>*</m>
+                        th <v>lab</v> <v>p</v><a s=32>$</a>1)
+                    <m c=9>&lt;=</m> C <m c=2>/</m> <a s=104>ns_bS</a> (<a s=47>ns_lband</a> <v>lab</v>) <m c=1>*</m> th <v>lab</v> <v>p</v><a s=32>$</a>1)) <a s=42>/\</a>
+    (<a s=59>!</a><v>l</v>. <a s=105>ALL</a> (\<v>i</v>. 1 <m c=9>&lt;=</m> <v>i</v> <a s=42>/\</a> <v>i</v> <m c=9>&lt;=</m> 5) <v>l</v>
+         <a s=63>==&gt;</a> <a s=55>?</a><v>C'</v> <v>b</v>. <a s=59>!</a><v>lab</v> <v>p</v>. <v>lab</v> <a s=9>IN</a> <a s=29>ns_labels</a> c g <a s=42>/\</a> <v>p</v> <a s=9>IN</a> <a s=87>ns_Ecl</a> c g <v>lab</v> <a s=42>/\</a>
+                            <a s=31>fstcart</a> <v>p</v> <a s=9>IN</a> <a s=60>ns_sbox</a> (<m c=3>&amp;</m>2) (<a s=47>ns_lband</a> <v>lab</v>) (<a s=49>ns_lbox</a> <v>lab</v>) <a s=42>/\</a>
+                            <m c=3>&amp;</m>0 <m c=9>&lt;=</m> <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>) <a s=42>/\</a>
+                            <a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>) <m c=9>&lt;=</m> <a s=19>ns_Ls</a> c g <v>lab</v>
+                            <a s=63>==&gt;</a> <a s=106>norm</a>(<a s=107>iterated_partial</a> <v>l</v> (th <v>lab</v>) <v>p</v>) <m c=9>&lt;=</m>
+                                <v>C'</v> <m c=1>*</m> <a s=104>ns_bS</a> (<a s=47>ns_lband</a> <v>lab</v>) <m c=8>pow</m> <v>b</v> <m c=1>*</m>
+                                <a s=102>ns_lenv</a> c g us <v>lab</v> (<a s=16>ns_vcoord</a> c g <v>lab</v> (<a s=8>sndcart</a> <v>p</v>)))`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[50,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[226,"../../hol-light/cart.ml.html"],[269,"../../hol-light/sets.ml.html"],[118,"ns_sec69_base.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[170,"ns_torus_inv.ml.html"],[221,"../../hol-light/bool.ml.html"],[264,"../../hol-light/real.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[120,"ns_smooth.ml.html"],[250,"../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,15,0],[4,575,19],[5,150,27],[3,16,6],[6,1556,379],[7,188,111],[8,39,680],[9,490,293],[5,68,70],[9,508,296],[10,130,572],[11,146,271],[6,54,373],[9,514,297],[1,1783,261],[6,62,375],[9,518,298],[12,80,1240],[12,87,1241],[3,24,1],[3,25,7],[13,43,168],[9,795,337],[3,31,2],[3,32,8],[14,77,67],[9,464,289],[7,127,108],[7,185,110],[7,116,107],[14,426,73],[12,2678,1258],[3,41,3],[3,42,9],[10,87,568],[1,397,242],[14,373,72],[10,95,569],[12,2656,1252],[14,98,68],[9,367,273],[6,44,371],[15,1618,335],[9,96,234],[9,418,280],[9,471,290],[9,419,281],[9,801,339],[9,667,316],[5,71,71],[3,54,4],[3,55,10],[14,326,71],[10,78,565],[1,1767,256],[11,278,274],[14,244,70],[9,430,285],[9,145,247],[9,142,246],[14,159,69],[12,96,1242],[9,712,322],[10,142,573],[1,1776,259],[9,728,326],[9,716,323],[10,105,570],[11,49,270],[12,2659,1253],[10,173,577],[1,1779,260],[6,65,376],[10,75,564],[11,274,273],[16,44795,2797],[10,122,571],[1,1764,255],[11,842,281],[12,2662,1254],[3,68,5],[3,69,11],[17,897,113],[9,524,299],[9,528,300],[9,114,239],[13,47,169],[13,28,164],[9,1323,405],[9,689,319],[9,655,312],[9,656,313],[9,1305,402],[9,1311,403],[1,604,245],[12,2666,1255],[12,2671,1256],[12,2675,1257],[9,1318,404],[9,780,336],[9,770,334],[9,97,235],[18,66,159],[12,411,1243],[17,2059,116]];window.HOLDOC_SETS=[[4,5],[13,14,15],[17,18],[37,38],[40,41],[56,57,58],[66,67],[70,71,72],[73,74,75],[76,77,78],[79,80,81,82],[97,98,99,100]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

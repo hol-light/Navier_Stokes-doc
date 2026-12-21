@@ -1,0 +1,1 @@
+HOLDOC.defs(23,[["theorem","NS_BREAKDOWN_PERIODIC","|- NS_BREAKDOWN_PERIODIC_STATEMENT","src/ns_grand_final.ml:20"],["theorem","NS_BREAKDOWN_R3","|- NS_BREAKDOWN_R3_STATEMENT","src/ns_grand_final.ml:24"],["theorem","NS_THEOREM_1_1","|- NS_THEOREM_1_1_STATEMENT","src/ns_grand_final.ml:28"],["theorem","NS_THEOREM_3_1","|- NS_THEOREM_3_1_STATEMENT","src/ns_grand_final.ml:32"]]);

@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_loc_iface.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_loc_iface.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_loc_iface.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (23)</summary><ul class="outline"><li class="k-definition"><a href="#L13" title="ns_local_field">ns_local_field</a></li>
+<li class="k-constant"><a href="#L14" title="ns_local_field">ns_local_field</a></li>
+<li class="k-theorem"><a href="#L61" title="NS_THEOREM_3_1_LOCAL_FIELD">NS_THEOREM_3_1_LOCAL_FIELD</a></li>
+<li class="k-definition"><a href="#L67" title="ns_down_step">ns_down_step</a></li>
+<li class="k-constant"><a href="#L68" title="ns_down_step">ns_down_step</a></li>
+<li class="k-theorem"><a href="#L70" title="NS_DOWN_STEP_1">NS_DOWN_STEP_1</a></li>
+<li class="k-theorem"><a href="#L76" title="NS_DOWN_STEP_0">NS_DOWN_STEP_0</a></li>
+<li class="k-theorem"><a href="#L82" title="NS_DOWN_STEP_BOUNDS">NS_DOWN_STEP_BOUNDS</a></li>
+<li class="k-theorem"><a href="#L86" title="NS_DOWN_STEP_SMOOTH">NS_DOWN_STEP_SMOOTH</a></li>
+<li class="k-definition"><a href="#L105" title="ns_loc_tau0">ns_loc_tau0</a></li>
+<li class="k-constant"><a href="#L106" title="ns_loc_tau0">ns_loc_tau0</a></li>
+<li class="k-definition"><a href="#L108" title="ns_loc_z0">ns_loc_z0</a></li>
+<li class="k-constant"><a href="#L109" title="ns_loc_z0">ns_loc_z0</a></li>
+<li class="k-definition"><a href="#L114" title="ns_loc_cutoff">ns_loc_cutoff</a></li>
+<li class="k-constant"><a href="#L115" title="ns_loc_cutoff">ns_loc_cutoff</a></li>
+<li class="k-definition"><a href="#L122" title="ns_loc_support">ns_loc_support</a></li>
+<li class="k-constant"><a href="#L123" title="ns_loc_support">ns_loc_support</a></li>
+<li class="k-definition"><a href="#L129" title="ns_loc_velocity">ns_loc_velocity</a></li>
+<li class="k-constant"><a href="#L130" title="ns_loc_velocity">ns_loc_velocity</a></li>
+<li class="k-definition"><a href="#L135" title="ns_loc_pressure">ns_loc_pressure</a></li>
+<li class="k-constant"><a href="#L136" title="ns_loc_pressure">ns_loc_pressure</a></li>
+<li class="k-definition"><a href="#L139" title="ns_loc_force">ns_loc_force</a></li>
+<li class="k-constant"><a href="#L140" title="ns_loc_force">ns_loc_force</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_local_iface.ml.html">src/ns_local_iface.ml</a></li><li><a href="ns_cutoff.ml.html">src/ns_cutoff.ml</a></li></ul></details>
+<details><summary>Loaded by (3)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_force_limits.ml.html">src/ns_force_limits.ml</a></li><li><a href="ns_localize.ml.html">src/ns_localize.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="142"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Objects of the localization (paper, Section 10.1-10.2): the Theorem 3.1  *)</c>
+<c>(* data as a predicate, the cutoff parameters and cutoff, and the localized *)</c>
+<c>(* velocity, pressure and force.  Their properties are proved in            *)</c>
+<c>(* ns_localize.ml (Prop 10.1) and ns_force_limits.ml (Lemma 10.2).          *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_local_iface.ml.html"><g>"src/ns_local_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_cutoff.ml.html"><g>"src/ns_cutoff.ml"</g></a>;;
+
+<a s=1>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=2>ns_local_field</d> = <m c=0>new_definition</m>
+ <t>`<d s=5>ns_local_field</d> h qstar Xa Xext Xin e0 (Hd:num-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>)
+                 (A:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (Bth:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3)
+                 (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) &lt;=&gt;
+    <m c=1>&amp;</m>0 <m c=2>&lt;</m> h <a s=12>/\</a> h <m c=2>&lt;</m> <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>100 <a s=12>/\</a> <m c=1>&amp;</m>0 <m c=2>&lt;</m> qstar <a s=12>/\</a>
+    <m c=1>&amp;</m>0 <m c=2>&lt;</m> Xin <a s=12>/\</a> Xin <m c=2>&lt;</m> Xa <a s=12>/\</a> Xa <m c=2>&lt;</m> Xext <a s=12>/\</a> <m c=1>&amp;</m>0 <m c=2>&lt;</m> e0 <a s=12>/\</a>
+    <a s=15>smooth_map_on</a> (<a s=16>ns_local_domain</a> h qstar) A <a s=12>/\</a>
+    <a s=15>smooth_map_on</a> (<a s=16>ns_local_domain</a> h qstar) Bth <a s=12>/\</a>
+    <a s=15>smooth_map_on</a> (<a s=16>ns_local_domain</a> h qstar) p <a s=12>/\</a>
+    (<a s=17>!</a><v>z</v>. <v>z</v> <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar
+         <a s=19>==&gt;</a> Bth <v>z</v><a s=20>$</a>3 = <m c=1>&amp;</m>0 <a s=12>/\</a>
+             <a s=21>fstcart</a> <v>z</v><a s=20>$</a>1 <m c=4>*</m> Bth <v>z</v><a s=20>$</a>1 <m c=5>+</m> <a s=21>fstcart</a> <v>z</v><a s=20>$</a>2 <m c=4>*</m> Bth <v>z</v><a s=20>$</a>2 = <m c=1>&amp;</m>0 <a s=12>/\</a>
+             <a s=28>ns_div</a> Bth <v>z</v> = <m c=1>&amp;</m>0) <a s=12>/\</a>
+    (<a s=17>!</a><v>K0</v> <v>c</v> <v>c'</v> <v>l</v>.
+       <a s=29>compact</a> <v>K0</v> <a s=12>/\</a> <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>c</v> <a s=12>/\</a> <v>c</v> <m c=6>&lt;=</m> <v>c'</v> <a s=12>/\</a> <v>c'</v> <m c=2>&lt;</m> qstar <a s=12>/\</a> <a s=33>ALL</a> (\<v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=12>/\</a> <v>i</v> <m c=6>&lt;=</m> 4) <v>l</v>
+       <a s=19>==&gt;</a> <a s=34>?</a><v>M</v>. <a s=17>!</a><v>z</v>. <v>z</v> <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar <a s=12>/\</a> <a s=21>fstcart</a> <v>z</v> <a s=18>IN</a> <v>K0</v> <a s=12>/\</a>
+                   <v>c</v> <m c=6>&lt;=</m> <a s=35>ns_qq</a> h <v>z</v> <a s=12>/\</a> <a s=35>ns_qq</a> h <v>z</v> <m c=6>&lt;=</m> <v>c'</v>
+                   <a s=19>==&gt;</a> <a s=36>norm</a>(<a s=37>iterated_partial</a> <v>l</v> A <v>z</v>) <m c=6>&lt;=</m> <v>M</v> <a s=12>/\</a>
+                       <a s=36>norm</a>(<a s=37>iterated_partial</a> <v>l</v> Bth <v>z</v>) <m c=6>&lt;=</m> <v>M</v> <a s=12>/\</a>
+                       <a s=36>norm</a>(<a s=37>iterated_partial</a> <v>l</v> p <v>z</v>) <m c=6>&lt;=</m> <v>M</v>) <a s=12>/\</a>
+    (<a s=17>!</a><v>l</v> <v>N</v> <v>X1</v>.
+       <a s=33>ALL</a> (\<v>i</v>. 1 <m c=6>&lt;=</m> <v>i</v> <a s=12>/\</a> <v>i</v> <m c=6>&lt;=</m> 4) <v>l</v>
+       <a s=19>==&gt;</a> <a s=34>?</a><v>C</v> <v>q1</v>. <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>q1</v> <a s=12>/\</a>
+                  <a s=17>!</a><v>z</v>. <v>z</v> <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar <a s=12>/\</a> <a s=38>ns_XX</a> h <v>z</v> <m c=6>&lt;=</m> <v>X1</v> <a s=12>/\</a> <a s=35>ns_qq</a> h <v>z</v> <m c=6>&lt;=</m> <v>q1</v>
+                      <a s=19>==&gt;</a> <a s=36>norm</a>(<a s=37>iterated_partial</a> <v>l</v>
+                                 (\<v>z</v>. <a s=39>ns_residual</a> (<m c=1>&amp;</m>1) (\<v>z</v>. <a s=40>ns_curl</a> A <v>z</v> <m c=5>+</m> Bth <v>z</v>) p <v>z</v>) <v>z</v>)
+                          <m c=6>&lt;=</m> <v>C</v> <m c=4>*</m> <a s=35>ns_qq</a> h <v>z</v> <m c=7>pow</m> <v>N</v>) <a s=12>/\</a>
+    (<a s=17>!</a><v>n</v> <v>x</v>. <m c=1>&amp;</m>0 <m c=6>&lt;=</m> <v>x</v>
+           <a s=19>==&gt;</a> (Hd <v>n</v> <a s=44>has_real_derivative</a> Hd (<a s=45>SUC</a> <v>n</v>) <v>x</v>) (<a s=46>atreal</a> <v>x</v> <a s=47>within</a> {s | <m c=1>&amp;</m>0 <m c=6>&lt;=</m> s})) <a s=12>/\</a>
+    (<a s=17>!</a><v>n</v>. <a s=34>?</a><v>M</v>. <a s=17>!</a><v>x</v>. <m c=1>&amp;</m>0 <m c=6>&lt;=</m> <v>x</v> <a s=19>==&gt;</a> <m c=8>abs</m>(Hd <v>n</v> <v>x</v>) <m c=6>&lt;=</m> <v>M</v>) <a s=12>/\</a>
+    (<a s=17>!</a><v>z</v>. <v>z</v> <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar <a s=12>/\</a> Xext <m c=6>&lt;=</m> <a s=38>ns_XX</a> h <v>z</v>
+         <a s=19>==&gt;</a> <a s=39>ns_residual</a> (<m c=1>&amp;</m>1) (\<v>z</v>. <a s=40>ns_curl</a> A <v>z</v> <m c=5>+</m> Bth <v>z</v>) p <v>z</v> = <a s=50>vec</a> 0 <a s=12>/\</a>
+             A <v>z</v> = <a s=50>vec</a> 0 <a s=12>/\</a>
+             Bth <v>z</v> = <a s=51>ns_swirl</a> (<a s=52>ns_heat_swirl</a> h (Hd 0) (<a s=53>sqrt</a>(<a s=54>ns_rr2</a> <v>z</v>)) (<m c=1>&amp;</m>1 <m c=9>-</m> <a s=59>drop</a>(<a s=60>sndcart</a> <v>z</v>)))
+                              (<a s=21>fstcart</a> <v>z</v>) <a s=12>/\</a>
+             (\<v>rho</v>. <a s=52>ns_heat_swirl</a> h (Hd 0) <v>rho</v> (<m c=1>&amp;</m>1 <m c=9>-</m> <a s=59>drop</a>(<a s=60>sndcart</a> <v>z</v>)) <m c=7>pow</m> 2 <m c=3>/</m> <v>rho</v>)
+               <a s=61>real_integrable_on</a> {rho | <a s=53>sqrt</a>(<a s=54>ns_rr2</a> <v>z</v>) <m c=6>&lt;=</m> rho} <a s=12>/\</a>
+             p <v>z</v> = <a s=62>lift</a>(<m c=10>--</m>(<a s=65>real_integral</a> {rho | <a s=53>sqrt</a>(<a s=54>ns_rr2</a> <v>z</v>) <m c=6>&lt;=</m> rho}
+                             (\<v>rho</v>. <a s=52>ns_heat_swirl</a> h (Hd 0) <v>rho</v> (<m c=1>&amp;</m>1 <m c=9>-</m> <a s=59>drop</a>(<a s=60>sndcart</a> <v>z</v>)) <m c=7>pow</m> 2 <m c=3>/</m> <v>rho</v>)))) <a s=12>/\</a>
+    (<a s=34>?</a><v>C</v> <v>tau1</v>.
+       <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>tau1</v> <a s=12>/\</a>
+       <a s=17>!</a><v>tau</v>. <m c=1>&amp;</m>0 <m c=2>&lt;</m> <v>tau</v> <a s=12>/\</a> <v>tau</v> <m c=2>&lt;</m> <v>tau1</v>
+             <a s=19>==&gt;</a> <m c=8>abs</m>(<v>tau</v> <a s=66>rpow</a> (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=4>*</m>
+                     (<a s=40>ns_curl</a> A (<a s=67>pastecart</a> (<a s=68>vector</a>[<a s=53>sqrt</a>(<m c=1>&amp;</m>2 <m c=4>*</m> Xin <m c=4>*</m> <v>tau</v>); <m c=1>&amp;</m>0; <m c=1>&amp;</m>0]) (<a s=62>lift</a>(<m c=1>&amp;</m>1 <m c=9>-</m> <v>tau</v>))) <m c=5>+</m>
+                      Bth (<a s=67>pastecart</a> (<a s=68>vector</a>[<a s=53>sqrt</a>(<m c=1>&amp;</m>2 <m c=4>*</m> Xin <m c=4>*</m> <v>tau</v>); <m c=1>&amp;</m>0; <m c=1>&amp;</m>0]) (<a s=62>lift</a>(<m c=1>&amp;</m>1 <m c=9>-</m> <v>tau</v>))))<a s=20>$</a>2 <m c=9>-</m>
+                     e0)
+                 <m c=6>&lt;=</m> <v>C</v> <m c=4>*</m> <v>tau</v> <a s=66>rpow</a> (<m c=1>&amp;</m>2 <m c=4>*</m> h))`</t>;;
+
+<k>let</k> <d s=69>NS_THEOREM_3_1_LOCAL_FIELD</d> = <a s=70>prove</a>
+ (<t>`<a s=71>NS_THEOREM_3_1_STATEMENT</a> &lt;=&gt;
+   <a s=34>?</a><v>h</v> <v>qstar</v> <v>Xa</v> <v>Xext</v> <v>Xin</v> <v>e0</v> <v>Hd</v> <v>A</v> <v>Bth</v> <v>p</v>. <a s=5>ns_local_field</a> <v>h</v> <v>qstar</v> <v>Xa</v> <v>Xext</v> <v>Xin</v> <v>e0</v> <v>Hd</v> <v>A</v> <v>Bth</v> <v>p</v>`</t>,
+  <a s=72>REWRITE_TAC</a>[<a s=73>NS_THEOREM_3_1_STATEMENT</a>; <a s=2>ns_local_field</a>]);;
+
+<c>(* A smooth down-step: 1 for s &lt;= a, 0 for s &gt;= b (a &lt; b).                  *)</c>
+<k>let</k> <d s=74>ns_down_step</d> = <m c=0>new_definition</m>
+ <t>`<d s=75>ns_down_step</d> a b s = <a s=76>smooth_step</a>((b <m c=9>-</m> s) <m c=3>/</m> (b <m c=9>-</m> a))`</t>;;
+
+<k>let</k> <d s=77>NS_DOWN_STEP_1</d> = <a s=70>prove</a>
+ (<t>`<a s=17>!</a><v>a</v> <v>b</v> <v>s</v>. <v>a</v> <m c=2>&lt;</m> <v>b</v> <a s=12>/\</a> <v>s</v> <m c=6>&lt;=</m> <v>a</v> <a s=19>==&gt;</a> <a s=75>ns_down_step</a> <v>a</v> <v>b</v> <v>s</v> = <m c=1>&amp;</m>1`</t>,
+  <a s=78>REPEAT</a> <a s=79>STRIP_TAC</a> <a s=80>THEN</a> <a s=72>REWRITE_TAC</a>[<a s=74>ns_down_step</a>] <a s=80>THEN</a>
+  <a s=81>MATCH_MP_TAC</a> <a s=82>SMOOTH_STEP_1</a> <a s=80>THEN</a>
+  <a s=83>ASM_SIMP_TAC</a>[<a s=84>REAL_LE_RDIV_EQ</a>; <a s=85>REAL_SUB_LT</a>] <a s=80>THEN</a> <a s=86>ASM_REAL_ARITH_TAC</a>);;
+
+<k>let</k> <d s=87>NS_DOWN_STEP_0</d> = <a s=70>prove</a>
+ (<t>`<a s=17>!</a><v>a</v> <v>b</v> <v>s</v>. <v>a</v> <m c=2>&lt;</m> <v>b</v> <a s=12>/\</a> <v>b</v> <m c=6>&lt;=</m> <v>s</v> <a s=19>==&gt;</a> <a s=75>ns_down_step</a> <v>a</v> <v>b</v> <v>s</v> = <m c=1>&amp;</m>0`</t>,
+  <a s=78>REPEAT</a> <a s=79>STRIP_TAC</a> <a s=80>THEN</a> <a s=72>REWRITE_TAC</a>[<a s=74>ns_down_step</a>] <a s=80>THEN</a>
+  <a s=81>MATCH_MP_TAC</a> <a s=88>SMOOTH_STEP_0</a> <a s=80>THEN</a>
+  <a s=83>ASM_SIMP_TAC</a>[<a s=89>REAL_LE_LDIV_EQ</a>; <a s=85>REAL_SUB_LT</a>] <a s=80>THEN</a> <a s=86>ASM_REAL_ARITH_TAC</a>);;
+
+<k>let</k> <d s=90>NS_DOWN_STEP_BOUNDS</d> = <a s=70>prove</a>
+ (<t>`<a s=17>!</a><v>a</v> <v>b</v> <v>s</v>. <m c=1>&amp;</m>0 <m c=6>&lt;=</m> <a s=75>ns_down_step</a> <v>a</v> <v>b</v> <v>s</v> <a s=12>/\</a> <a s=75>ns_down_step</a> <v>a</v> <v>b</v> <v>s</v> <m c=6>&lt;=</m> <m c=1>&amp;</m>1`</t>,
+  <a s=72>REWRITE_TAC</a>[<a s=74>ns_down_step</a>; <a s=91>SMOOTH_STEP_BOUNDS</a>]);;
+
+<k>let</k> <d s=92>NS_DOWN_STEP_SMOOTH</d> = <a s=70>prove</a>
+ (<t>`<a s=17>!</a><v>a</v> <v>b</v>. <v>a</v> <m c=2>&lt;</m> <v>b</v> <a s=19>==&gt;</a> <a s=15>smooth_map_on</a> (:<a s=6>real</a>^1) (<a s=62>lift</a> <a s=93>o</a> <a s=75>ns_down_step</a> <v>a</v> <v>b</v> <a s=93>o</a> <a s=59>drop</a>)`</t>,
+  <a s=78>REPEAT</a> <a s=79>STRIP_TAC</a> <a s=80>THEN</a>
+  <a s=94>SUBGOAL_THEN</a> <t>`<a s=62>lift</a> <a s=93>o</a> <a s=75>ns_down_step</a> a b <a s=93>o</a> <a s=59>drop</a> =
+                (\<v>x</v>:<a s=6>real</a>^1. <a s=62>lift</a>(<a s=76>smooth_step</a>(<a s=59>drop</a>(<a s=62>lift</a>((b <m c=9>-</m> <a s=59>drop</a> <v>x</v>) <m c=3>/</m> (b <m c=9>-</m> a))))))`</t>
+  <a s=95>SUBST1_TAC</a> <a s=96>THENL</a> [<a s=72>REWRITE_TAC</a>[<a s=97>FUN_EQ_THM</a>; <a s=98>o_THM</a>; <a s=74>ns_down_step</a>; <a s=99>LIFT_DROP</a>]; <a s=100>ALL_TAC</a>] <a s=80>THEN</a>
+  <a s=81>MATCH_MP_TAC</a> <a s=101>SMOOTH_MAP_ON_SMOOTH_STEP_COMPOSE</a> <a s=80>THEN</a> <a s=72>REWRITE_TAC</a>[<a s=102>OPEN_UNIV</a>] <a s=80>THEN</a>
+  <a s=94>SUBGOAL_THEN</a> <t>`(\<v>x</v>:<a s=6>real</a>^1. <a s=62>lift</a>((b <m c=9>-</m> <a s=59>drop</a> <v>x</v>) <m c=3>/</m> (b <m c=9>-</m> a))) =
+                (\<v>x</v>. <a s=62>lift</a>(<a s=103>inv</a>(b <m c=9>-</m> a) <m c=4>*</m> b) <m c=9>-</m> <a s=103>inv</a>(b <m c=9>-</m> a) <a s=104>%</a> <v>x</v>)`</t>
+  <a s=95>SUBST1_TAC</a> <a s=96>THENL</a>
+   [<a s=72>REWRITE_TAC</a>[<a s=97>FUN_EQ_THM</a>; <a s=105>GSYM</a> <a s=106>DROP_EQ</a>; <a s=107>DROP_SUB</a>; <a s=108>DROP_CMUL</a>; <a s=99>LIFT_DROP</a>] <a s=80>THEN</a>
+    <a s=109>GEN_TAC</a> <a s=80>THEN</a> <a s=72>REWRITE_TAC</a>[<a s=110>real_div</a>] <a s=80>THEN</a> <m c=11>REAL_ARITH_TAC</m>;
+    <a s=100>ALL_TAC</a>] <a s=80>THEN</a>
+  <a s=81>MATCH_MP_TAC</a> <a s=113>SMOOTH_MAP_ON_SUB_OPEN</a> <a s=80>THEN</a>
+  <a s=72>REWRITE_TAC</a>[<a s=102>OPEN_UNIV</a>; <a s=114>SMOOTH_MAP_ON_CONST</a>] <a s=80>THEN</a>
+  <a s=81>MATCH_MP_TAC</a> <a s=115>SMOOTH_MAP_ON_CMUL_OPEN</a> <a s=80>THEN</a> <a s=72>REWRITE_TAC</a>[<a s=102>OPEN_UNIV</a>; <a s=116>SMOOTH_MAP_ON_ID</a>]);;
+
+<c>(* Cutoff parameters (paper, proof of Proposition 10.1): with these, q is   *)</c>
+<c>(* below qstar / 2 wherever the cutoff is nonzero before time one.          *)</c>
+<k>let</k> <d s=117>ns_loc_tau0</d> = <m c=0>new_definition</m>
+ <t>`<d s=118>ns_loc_tau0</d> (qstar:<a s=6>real</a>) = min (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>4) (qstar <m c=3>/</m> <m c=1>&amp;</m>8)`</t>;;
+
+<k>let</k> <d s=119>ns_loc_z0</d> = <m c=0>new_definition</m>
+ <t>`<d s=120>ns_loc_z0</d> h qstar = (qstar <m c=3>/</m> <m c=1>&amp;</m>8) <a s=66>rpow</a> (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 <m c=9>-</m> h) <m c=3>/</m> <a s=53>sqrt</a>(<m c=1>&amp;</m>2)`</t>;;
+
+<c>(* The cutoff c = chi_x(x) chi_t(t), with chi_x = 1 for r &lt;= 1/2, |z| &lt;= z0/2 *)</c>
+<c>(* and chi_x = 0 for r^2 &gt;= 1/2 or z^2 &gt;= z0^2/2; chi_t = 0 for t &lt;= 1 - tau0 *)</c>
+<c>(* and chi_t = 1 for t &gt;= 1 - tau0/2.                                        *)</c>
+<k>let</k> <d s=121>ns_loc_cutoff</d> = <m c=0>new_definition</m>
+ <t>`<d s=122>ns_loc_cutoff</d> h qstar (z:<a s=6>real</a>^(3,1)finite_sum) =
+    <a s=75>ns_down_step</a> (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>4) (<m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2) (<a s=21>fstcart</a> z<a s=20>$</a>1 <m c=7>pow</m> 2 <m c=5>+</m> <a s=21>fstcart</a> z<a s=20>$</a>2 <m c=7>pow</m> 2) <m c=4>*</m>
+    <a s=75>ns_down_step</a> (<a s=120>ns_loc_z0</a> h qstar <m c=7>pow</m> 2 <m c=3>/</m> <m c=1>&amp;</m>4) (<a s=120>ns_loc_z0</a> h qstar <m c=7>pow</m> 2 <m c=3>/</m> <m c=1>&amp;</m>2)
+                 (<a s=21>fstcart</a> z<a s=20>$</a>3 <m c=7>pow</m> 2) <m c=4>*</m>
+    <a s=76>smooth_step</a>((<a s=59>drop</a>(<a s=60>sndcart</a> z) <m c=9>-</m> (<m c=1>&amp;</m>1 <m c=9>-</m> <a s=118>ns_loc_tau0</a> qstar)) <m c=3>/</m> (<a s=118>ns_loc_tau0</a> qstar <m c=3>/</m> <m c=1>&amp;</m>2))`</t>;;
+
+<c>(* The fixed compact set K of Theorem 1.1.                                   *)</c>
+<k>let</k> <d s=123>ns_loc_support</d> = <m c=0>new_definition</m>
+ <t>`<d s=124>ns_loc_support</d> h qstar =
+    {x:<a s=6>real</a>^3 | x<a s=20>$</a>1 <m c=7>pow</m> 2 <m c=5>+</m> x<a s=20>$</a>2 <m c=7>pow</m> 2 <m c=6>&lt;=</m> <m c=1>&amp;</m>1 <m c=3>/</m> <m c=1>&amp;</m>2 <a s=12>/\</a>
+                x<a s=20>$</a>3 <m c=7>pow</m> 2 <m c=6>&lt;=</m> <a s=120>ns_loc_z0</a> h qstar <m c=7>pow</m> 2 <m c=3>/</m> <m c=1>&amp;</m>2}`</t>;;
+
+<c>(* The localized fields u = curl(cA) + c Bth and p = c p_loc on the local   *)</c>
+<c>(* domain, extended by zero (paper, (10.4)), and their residual f (10.5).   *)</c>
+<k>let</k> <d s=125>ns_loc_velocity</d> = <m c=0>new_definition</m>
+ <t>`<d s=126>ns_loc_velocity</d> h qstar (A:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) (Bth:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^3) z =
+    if z <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar
+    then <a s=40>ns_curl</a> (\<v>y</v>. <a s=122>ns_loc_cutoff</a> h qstar <v>y</v> <a s=104>%</a> A <v>y</v>) z <m c=5>+</m> <a s=122>ns_loc_cutoff</a> h qstar z <a s=104>%</a> Bth z
+    else <a s=50>vec</a> 0`</t>;;
+
+<k>let</k> <d s=127>ns_loc_pressure</d> = <m c=0>new_definition</m>
+ <t>`<d s=128>ns_loc_pressure</d> h qstar (p:<a s=6>real</a>^(3,1)finite_sum-&gt;<a s=6>real</a>^1) z =
+    if z <a s=18>IN</a> <a s=16>ns_local_domain</a> h qstar then <a s=122>ns_loc_cutoff</a> h qstar z <a s=104>%</a> p z else <a s=50>vec</a> 0`</t>;;
+
+<k>let</k> <d s=129>ns_loc_force</d> = <m c=0>new_definition</m>
+ <t>`<d s=130>ns_loc_force</d> h qstar A Bth p (z:<a s=6>real</a>^(3,1)finite_sum) =
+    <a s=39>ns_residual</a> (<m c=1>&amp;</m>1) (<a s=126>ns_loc_velocity</a> h qstar A Bth) (<a s=128>ns_loc_pressure</a> h qstar p) z`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[261,"../../hol-light/preterm.ml.html"],[28,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[246,"../../hol-light/int.ml.html"],[266,"../../hol-light/realax.ml.html"],[218,"../../hol-light/arith.ml.html"],[221,"../../hol-light/bool.ml.html"],[120,"ns_smooth.ml.html"],[29,"ns_local_iface.ml.html"],[269,"../../hol-light/sets.ml.html"],[226,"../../hol-light/cart.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[122,"ns_spacetime.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[250,"../../hol-light/lists.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[258,"../../hol-light/nums.ml.html"],[264,"../../hol-light/real.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[273,"../../hol-light/tactics.ml.html"],[270,"../../hol-light/simp.ml.html"],[15,"ns_cutoff.ml.html"],[265,"../../hol-light/realarith.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[276,"../../hol-light/trivia.ml.html"],[227,"../../hol-light/class.ml.html"],[231,"../../hol-light/equal.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,27,2],[2,13,0],[3,575,19],[4,150,27],[2,14,14],[5,1556,379],[6,87,568],[7,397,242],[6,78,565],[7,1767,256],[8,278,274],[9,98,68],[7,1783,261],[5,62,375],[10,897,113],[11,29,14],[9,244,70],[12,39,680],[9,159,69],[13,116,107],[13,185,110],[6,130,572],[8,146,271],[5,54,373],[6,105,570],[8,49,270],[14,2659,1253],[15,16,13],[16,5297,2539],[6,75,564],[8,274,273],[17,44795,2797],[18,66,159],[9,326,71],[11,20,11],[14,411,1243],[10,2059,116],[11,26,13],[15,29,16],[11,33,15],[6,173,577],[7,1779,260],[5,65,376],[19,2810,1420],[20,69,36],[19,1391,1416],[17,10781,2710],[6,142,573],[7,1776,259],[14,87,1241],[11,40,16],[11,45,17],[21,1618,335],[11,23,12],[6,122,571],[7,1764,255],[8,842,281],[14,2662,1254],[14,3810,1270],[13,188,111],[19,8551,1433],[14,3807,1269],[6,95,569],[14,2656,1252],[19,8554,1434],[22,6440,796],[13,180,109],[13,534,112],[2,61,1],[23,907,115],[11,51,18],[24,666,55],[11,50,8],[2,67,2],[2,68,15],[25,20,33],[2,70,3],[23,183,16],[23,688,89],[23,134,8],[23,582,73],[25,417,21],[24,738,76],[21,909,184],[26,61,11],[27,617,43],[2,76,4],[25,412,20],[21,917,185],[2,82,5],[25,426,22],[2,86,6],[28,19,17],[23,705,92],[23,404,53],[23,134,9],[29,35,3],[28,24,2],[14,3816,550],[23,177,14],[25,489,26],[16,84,15],[5,58,374],[14,80,1240],[30,373,43],[14,3894,566],[14,3987,588],[14,3991,589],[23,518,65],[7,1782,232],[27,566,41],[21,101,13],[10,1252,49],[10,916,31],[10,1260,50],[10,900,30],[2,105,7],[2,106,16],[2,108,8],[2,109,17],[2,114,9],[2,115,18],[2,122,10],[2,123,19],[2,129,11],[2,130,20],[2,135,12],[2,136,21],[2,139,13],[2,140,22]];window.HOLDOC_SETS=[[3,4],[7,8],[9,10,11],[13,14],[22,23,24],[25,26,27],[30,31,32],[41,42,43],[48,49],[55,56,57,58],[63,64],[111,112]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

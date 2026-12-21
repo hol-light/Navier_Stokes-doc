@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_p55_base.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_p55_base.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_p55_base.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (68)</summary><ul class="outline"><li class="k-definition"><a href="#L34" title="ns_p55_lam">ns_p55_lam</a></li>
+<li class="k-constant"><a href="#L35" title="ns_p55_lam">ns_p55_lam</a></li>
+<li class="k-definition"><a href="#L38" title="ns_p55_pXX">ns_p55_pXX</a></li>
+<li class="k-constant"><a href="#L39" title="ns_p55_pXX">ns_p55_pXX</a></li>
+<li class="k-definition"><a href="#L44" title="ns_p55_V0X">ns_p55_V0X</a></li>
+<li class="k-constant"><a href="#L45" title="ns_p55_V0X">ns_p55_V0X</a></li>
+<li class="k-definition"><a href="#L51" title="ns_p55_V0Xm">ns_p55_V0Xm</a></li>
+<li class="k-constant"><a href="#L52" title="ns_p55_V0Xm">ns_p55_V0Xm</a></li>
+<li class="k-definition"><a href="#L55" title="ns_p55_Vm">ns_p55_Vm</a></li>
+<li class="k-constant"><a href="#L56" title="ns_p55_Vm">ns_p55_Vm</a></li>
+<li class="k-definition"><a href="#L59" title="ns_p55_avgm">ns_p55_avgm</a></li>
+<li class="k-constant"><a href="#L60" title="ns_p55_avgm">ns_p55_avgm</a></li>
+<li class="k-definition"><a href="#L63" title="ns_p55_Z2">ns_p55_Z2</a></li>
+<li class="k-constant"><a href="#L64" title="ns_p55_Z2">ns_p55_Z2</a></li>
+<li class="k-definition"><a href="#L71" title="ns_p55_rth">ns_p55_rth</a></li>
+<li class="k-constant"><a href="#L72" title="ns_p55_rth">ns_p55_rth</a></li>
+<li class="k-definition"><a href="#L84" title="ns_p55_rz">ns_p55_rz</a></li>
+<li class="k-constant"><a href="#L85" title="ns_p55_rz">ns_p55_rz</a></li>
+<li class="k-definition"><a href="#L98" title="ns_p55_omega">ns_p55_omega</a></li>
+<li class="k-constant"><a href="#L99" title="ns_p55_omega">ns_p55_omega</a></li>
+<li class="k-definition"><a href="#L113" title="ns_p55_prhs">ns_p55_prhs</a></li>
+<li class="k-constant"><a href="#L114" title="ns_p55_prhs">ns_p55_prhs</a></li>
+<li class="k-definition"><a href="#L124" title="ns_p55_Tth">ns_p55_Tth</a></li>
+<li class="k-constant"><a href="#L125" title="ns_p55_Tth">ns_p55_Tth</a></li>
+<li class="k-definition"><a href="#L128" title="ns_p55_Tz">ns_p55_Tz</a></li>
+<li class="k-constant"><a href="#L129" title="ns_p55_Tz">ns_p55_Tz</a></li>
+<li class="k-definition"><a href="#L133" title="ns_p55_Tthm">ns_p55_Tthm</a></li>
+<li class="k-constant"><a href="#L134" title="ns_p55_Tthm">ns_p55_Tthm</a></li>
+<li class="k-definition"><a href="#L137" title="ns_p55_Tzm">ns_p55_Tzm</a></li>
+<li class="k-constant"><a href="#L138" title="ns_p55_Tzm">ns_p55_Tzm</a></li>
+<li class="k-definition"><a href="#L144" title="ns_p55_mom1">ns_p55_mom1</a></li>
+<li class="k-constant"><a href="#L145" title="ns_p55_mom1">ns_p55_mom1</a></li>
+<li class="k-definition"><a href="#L148" title="ns_p55_mom2">ns_p55_mom2</a></li>
+<li class="k-constant"><a href="#L149" title="ns_p55_mom2">ns_p55_mom2</a></li>
+<li class="k-definition"><a href="#L152" title="ns_p55_mom3">ns_p55_mom3</a></li>
+<li class="k-constant"><a href="#L153" title="ns_p55_mom3">ns_p55_mom3</a></li>
+<li class="k-definition"><a href="#L156" title="ns_p55_mom4">ns_p55_mom4</a></li>
+<li class="k-constant"><a href="#L157" title="ns_p55_mom4">ns_p55_mom4</a></li>
+<li class="k-definition"><a href="#L161" title="ns_p55_mom5">ns_p55_mom5</a></li>
+<li class="k-constant"><a href="#L162" title="ns_p55_mom5">ns_p55_mom5</a></li>
+<li class="k-definition"><a href="#L178" title="ns_p55_A">ns_p55_A</a></li>
+<li class="k-constant"><a href="#L179" title="ns_p55_A">ns_p55_A</a></li>
+<li class="k-definition"><a href="#L184" title="ns_p55_B">ns_p55_B</a></li>
+<li class="k-constant"><a href="#L185" title="ns_p55_B">ns_p55_B</a></li>
+<li class="k-definition"><a href="#L189" title="ns_p55_umer">ns_p55_umer</a></li>
+<li class="k-constant"><a href="#L190" title="ns_p55_umer">ns_p55_umer</a></li>
+<li class="k-definition"><a href="#L197" title="ns_p55_p">ns_p55_p</a></li>
+<li class="k-constant"><a href="#L198" title="ns_p55_p">ns_p55_p</a></li>
+<li class="k-definition"><a href="#L201" title="ns_p55_Sth">ns_p55_Sth</a></li>
+<li class="k-constant"><a href="#L202" title="ns_p55_Sth">ns_p55_Sth</a></li>
+<li class="k-definition"><a href="#L206" title="ns_p55_Sz">ns_p55_Sz</a></li>
+<li class="k-constant"><a href="#L207" title="ns_p55_Sz">ns_p55_Sz</a></li>
+<li class="k-definition"><a href="#L214" title="ns_p55_Fslow">ns_p55_Fslow</a></li>
+<li class="k-constant"><a href="#L215" title="ns_p55_Fslow">ns_p55_Fslow</a></li>
+<li class="k-definition"><a href="#L225" title="ns_p55_chi">ns_p55_chi</a></li>
+<li class="k-constant"><a href="#L226" title="ns_p55_chi">ns_p55_chi</a></li>
+<li class="k-definition"><a href="#L228" title="ns_p55_cutsum">ns_p55_cutsum</a></li>
+<li class="k-constant"><a href="#L229" title="ns_p55_cutsum">ns_p55_cutsum</a></li>
+<li class="k-definition"><a href="#L242" title="ns_p55_uniform_collar">ns_p55_uniform_collar</a></li>
+<li class="k-constant"><a href="#L243" title="ns_p55_uniform_collar">ns_p55_uniform_collar</a></li>
+<li class="k-definition"><a href="#L259" title="ns_p55_terminal">ns_p55_terminal</a></li>
+<li class="k-constant"><a href="#L260" title="ns_p55_terminal">ns_p55_terminal</a></li>
+<li class="k-definition"><a href="#L281" title="ns_p55_inner">ns_p55_inner</a></li>
+<li class="k-constant"><a href="#L282" title="ns_p55_inner">ns_p55_inner</a></li>
+<li class="k-definition"><a href="#L310" title="ns_p55_final">ns_p55_final</a></li>
+<li class="k-constant"><a href="#L311" title="ns_p55_final">ns_p55_final</a></li>
+<li class="k-definition"><a href="#L350" title="ns_p55_fstress">ns_p55_fstress</a></li>
+<li class="k-constant"><a href="#L351" title="ns_p55_fstress">ns_p55_fstress</a></li></ul></details>
+<details open><summary>Loads (10)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_base_iface.ml.html">src/ns_base_iface.ml</a></li><li><a href="ns_param_avg.ml.html">src/ns_param_avg.ml</a></li><li><a href="ns_jet_bounds.ml.html">src/ns_jet_bounds.ml</a></li><li><a href="ns_time_ext.ml.html">src/ns_time_ext.ml</a></li><li><a href="ns_vcalc.ml.html">src/ns_vcalc.ml</a></li><li><a href="ns_scaling.ml.html">src/ns_scaling.ml</a></li></ul></details>
+<details><summary>Loaded by (8)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_iface46x.ml.html">src/ns_iface46x.ml</a></li><li><a href="ns_p55_asm.ml.html">src/ns_p55_asm.ml</a></li><li><a href="ns_p55_l51.ml.html">src/ns_p55_l51.ml</a></li><li><a href="ns_p55_l52.ml.html">src/ns_p55_l52.ml</a></li><li><a href="ns_p55_l54.ml.html">src/ns_p55_l54.ml</a></li><li><a href="ns_p55_p53.ml.html">src/ns_p55_p53.ml</a></li><li><a href="ns_p55_unif.ml.html">src/ns_p55_unif.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="373"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* Unit ns_p55_base: definitions of the Proposition 5.5 layer (paper       *)</c>
+<c>(* "Correcting the base flow to every order").                              *)</c>
+<c>(* Definitions only.                                                         *)</c>
+<c>(*                                                                           *)</c>
+<c>(* Conventions.  h is the exponent of (4.1), A = 1/2 + h, D = 1/2 - h,      *)</c>
+<c>(* lambda_n = 2 n h.  Profiles are maps real^2 -&gt; real^1 of w = (X, eta),   *)</c>
+<c>(* as in ns_profiles; ns_pv, ns_pX, ns_peta are value, X- and eta-partial.  *)</c>
+<c>(* The azimuthal profile is Fp = phi / C (E = sqrt(2X) Fp), so the factor   *)</c>
+<c>(* C of (5.1), (5.3), (5.5) and (5.9) disappears.  The operators T_b, Z_b   *)</c>
+<c>(* of (4.2) are ns_Tb, ns_Zb of ns_similarity.  Order-n sequences are maps  *)</c>
+<c>(* num -&gt; profile: Fs (azimuthal Fp_n), Us (axial U_n), Ps (pressure Pi_n); *)</c>
+<c>(* index 0 is the leading profile of Theorem 4.6.  V_n and F_n are derived  *)</c>
+<c>(* from U_n through (5.2) and F_n = X A_X(U_n).  Radial integrals in the    *)</c>
+<c>(* variable R = sqrt(2X) of (5.9)-(5.11) are written in X (R dR = dX).      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_base_iface.ml.html"><g>"src/ns_base_iface.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_param_avg.ml.html"><g>"src/ns_param_avg.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_jet_bounds.ml.html"><g>"src/ns_jet_bounds.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_time_ext.ml.html"><g>"src/ns_time_ext.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_vcalc.ml.html"><g>"src/ns_vcalc.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_scaling.ml.html"><g>"src/ns_scaling.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Order-n coefficient system (5.1)-(5.7).                                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* lambda_n = 2 n h. *)</c>
+<k>let</k> <d s=3>ns_p55_lam</d> = <m c=0>new_definition</m>
+ <t>`<d s=6>ns_p55_lam</d> h n = <m c=1>&amp;</m>2 <m c=2>*</m> <m c=1>&amp;</m>n <m c=2>*</m> h`</t>;;
+
+<c>(* Second X-derivative of a profile. *)</c>
+<k>let</k> <d s=12>ns_p55_pXX</d> = <m c=0>new_definition</m>
+ <t>`<d s=13>ns_p55_pXX</d> (f:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) X eta =
+    <a s=15>drop</a>(<a s=16>partial_derivative</a> 1 (<a s=16>partial_derivative</a> 1 f) (<a s=17>vector</a>[X; eta]))`</t>;;
+
+<c>(* (5.2): V_n / X = (2 eta U_n - 2 eta (D + lambda_n) A_X(U_n)              *)</c>
+<c>(*                    - d d_eta A_X(U_n)) / L; for n = 0 it is ns_profV0X.   *)</c>
+<k>let</k> <d s=18>ns_p55_V0X</d> = <m c=0>new_definition</m>
+ <t>`<d s=19>ns_p55_V0X</d> h n (u:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) X eta =
+    (<m c=1>&amp;</m>2 <m c=2>*</m> eta <m c=2>*</m> <a s=20>ns_pv</a> u X eta <m c=3>-</m>
+     <m c=1>&amp;</m>2 <m c=2>*</m> eta <m c=2>*</m> ((<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=3>-</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m> <a s=30>ns_avg</a> u X eta <m c=3>-</m>
+     <a s=31>ns_dd</a> eta <m c=2>*</m> <a s=32>ns_avg_eta</a> u X eta) <m c=4>/</m> <a s=33>ns_Lh</a> h eta`</t>;;
+
+<c>(* The profiles V_n / X, V_n = X (V_n / X) and F_n / X = A_X(U_n).           *)</c>
+<k>let</k> <d s=34>ns_p55_V0Xm</d> = <m c=0>new_definition</m>
+ <t>`<d s=35>ns_p55_V0Xm</d> h n (u:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (w:<a s=14>real</a>^2) =
+    <a s=36>lift</a>(<a s=19>ns_p55_V0X</a> h n u (w<a s=37>$</a>1) (w<a s=37>$</a>2))`</t>;;
+
+<k>let</k> <d s=38>ns_p55_Vm</d> = <m c=0>new_definition</m>
+ <t>`<d s=39>ns_p55_Vm</d> h n (u:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (w:<a s=14>real</a>^2) =
+    <a s=36>lift</a>(w<a s=37>$</a>1 <m c=2>*</m> <a s=19>ns_p55_V0X</a> h n u (w<a s=37>$</a>1) (w<a s=37>$</a>2))`</t>;;
+
+<k>let</k> <d s=40>ns_p55_avgm</d> = <m c=0>new_definition</m>
+ <t>`<d s=41>ns_p55_avgm</d> (u:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (w:<a s=14>real</a>^2) = <a s=36>lift</a>(<a s=30>ns_avg</a> u (w<a s=37>$</a>1) (w<a s=37>$</a>2))`</t>;;
+
+<c>(* Z^[2]_a f = Z_(a - D) (Z_a f), for an index a that includes lambda_n.     *)</c>
+<k>let</k> <d s=42>ns_p55_Z2</d> = <m c=0>new_definition</m>
+ <t>`<d s=43>ns_p55_Z2</d> h a (f:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (w:<a s=14>real</a>^2) =
+    <a s=44>ns_Zb</a> h (a <m c=3>-</m> (<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=3>-</m> h)) (\<v>w</v>. <a s=36>lift</a>(<a s=44>ns_Zb</a> h a f <v>w</v>)) w`</t>;;
+
+<c>(* The angular residual coefficient of (5.9), divided by R = sqrt(2X):      *)</c>
+<c>(* r_theta,n = R rth_n, with b = -A - 1/2; rth_n = 0 is (5.3).  The         *)</c>
+<c>(* transport term V_i (Fp_j' + Fp_j / X) is written V_i/X (X Fp_j' + Fp_j). *)</c>
+<c>(* Negative indices mean zero.                                              *)</c>
+<k>let</k> <d s=45>ns_p55_rth</d> = <m c=0>new_definition</m>
+ <t>`<d s=46>ns_p55_rth</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n X eta =
+    <a s=47>ns_Tb</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) (Fs n) (<a s=17>vector</a>[X; eta]) <m c=5>+</m>
+    <a s=50>sum</a>(0<a s=51>..</a>n) (\<v>i</v>. <a s=19>ns_p55_V0X</a> h <v>i</v> (Us <v>i</v>) X eta <m c=2>*</m>
+                   (X <m c=2>*</m> <a s=52>ns_pX</a> (Fs (n <m c=3>-</m> <v>i</v>)) X eta <m c=5>+</m> <a s=20>ns_pv</a> (Fs (n <m c=3>-</m> <v>i</v>)) X eta) <m c=5>+</m>
+                   <a s=20>ns_pv</a> (Us <v>i</v>) X eta <m c=2>*</m>
+                   <a s=44>ns_Zb</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h (n <m c=3>-</m> <v>i</v>)) (Fs (n <m c=3>-</m> <v>i</v>))
+                         (<a s=17>vector</a>[X; eta])) <m c=3>-</m>
+    <m c=1>&amp;</m>2 <m c=2>*</m> (X <m c=2>*</m> <a s=13>ns_p55_pXX</a> (Fs n) X eta <m c=5>+</m> <m c=1>&amp;</m>2 <m c=2>*</m> <a s=52>ns_pX</a> (Fs n) X eta) <m c=3>-</m>
+    (if n = 0 then <m c=1>&amp;</m>0
+     else <a s=43>ns_p55_Z2</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h (n <m c=3>-</m> 1)) (Fs (n <m c=3>-</m> 1)) (<a s=17>vector</a>[X; eta]))`</t>;;
+
+<c>(* The axial residual coefficient r_z,n of (5.9), c = -A; rz_n = 0 is (5.4). *)</c>
+<k>let</k> <d s=53>ns_p55_rz</d> = <m c=0>new_definition</m>
+ <t>`<d s=54>ns_p55_rz</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n X eta =
+    <a s=47>ns_Tb</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) (Us n) (<a s=17>vector</a>[X; eta]) <m c=5>+</m>
+    <a s=50>sum</a>(0<a s=51>..</a>n) (\<v>i</v>. <a s=19>ns_p55_V0X</a> h <v>i</v> (Us <v>i</v>) X eta <m c=2>*</m> X <m c=2>*</m> <a s=52>ns_pX</a> (Us (n <m c=3>-</m> <v>i</v>)) X eta <m c=5>+</m>
+                   <a s=20>ns_pv</a> (Us <v>i</v>) X eta <m c=2>*</m>
+                   <a s=44>ns_Zb</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h (n <m c=3>-</m> <v>i</v>)) (Us (n <m c=3>-</m> <v>i</v>))
+                         (<a s=17>vector</a>[X; eta])) <m c=5>+</m>
+    <a s=44>ns_Zb</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> <m c=1>&amp;</m>2 <m c=2>*</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) (Ps n) (<a s=17>vector</a>[X; eta]) <m c=3>-</m>
+    <m c=1>&amp;</m>2 <m c=2>*</m> (X <m c=2>*</m> <a s=13>ns_p55_pXX</a> (Us n) X eta <m c=5>+</m> <a s=52>ns_pX</a> (Us n) X eta) <m c=3>-</m>
+    (if n = 0 then <m c=1>&amp;</m>0
+     else <a s=43>ns_p55_Z2</a> h (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h (n <m c=3>-</m> 1)) (Us (n <m c=3>-</m> 1)) (<a s=17>vector</a>[X; eta]))`</t>;;
+
+<c>(* (5.6) divided by X: omega_k = Omega_k / X, regular at the axis since      *)</c>
+<c>(* V_j = X (V_j / X), T_b (X g) = X T_(b-1) g and Z_b (X g) = X Z_(b-1) g.   *)</c>
+<k>let</k> <d s=55>ns_p55_omega</d> = <m c=0>new_definition</m>
+ <t>`<d s=56>ns_p55_omega</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) k X eta =
+    <a s=47>ns_Tb</a> h (<a s=6>ns_p55_lam</a> h k <m c=3>-</m> <m c=1>&amp;</m>1) (<a s=35>ns_p55_V0Xm</a> h k (Us k)) (<a s=17>vector</a>[X; eta]) <m c=5>+</m>
+    <a s=50>sum</a>(0<a s=51>..</a>k) (\<v>i</v>. <a s=19>ns_p55_V0X</a> h <v>i</v> (Us <v>i</v>) X eta <m c=2>*</m>
+                   (<a s=52>ns_pX</a> (<a s=39>ns_p55_Vm</a> h (k <m c=3>-</m> <v>i</v>) (Us (k <m c=3>-</m> <v>i</v>))) X eta <m c=3>-</m>
+                    <a s=19>ns_p55_V0X</a> h (k <m c=3>-</m> <v>i</v>) (Us (k <m c=3>-</m> <v>i</v>)) X eta <m c=4>/</m> <m c=1>&amp;</m>2) <m c=5>+</m>
+                   <a s=20>ns_pv</a> (Us <v>i</v>) X eta <m c=2>*</m>
+                   <a s=44>ns_Zb</a> h (<a s=6>ns_p55_lam</a> h (k <m c=3>-</m> <v>i</v>) <m c=3>-</m> <m c=1>&amp;</m>1) (<a s=35>ns_p55_V0Xm</a> h (k <m c=3>-</m> <v>i</v>) (Us (k <m c=3>-</m> <v>i</v>)))
+                         (<a s=17>vector</a>[X; eta])) <m c=3>-</m>
+    <m c=1>&amp;</m>2 <m c=2>*</m> <a s=13>ns_p55_pXX</a> (<a s=39>ns_p55_Vm</a> h k (Us k)) X eta <m c=3>-</m>
+    (if k = 0 then <m c=1>&amp;</m>0
+     else <a s=43>ns_p55_Z2</a> h (<a s=6>ns_p55_lam</a> h (k <m c=3>-</m> 1) <m c=3>-</m> <m c=1>&amp;</m>1) (<a s=35>ns_p55_V0Xm</a> h (k <m c=3>-</m> 1) (Us (k <m c=3>-</m> 1)))
+                    (<a s=17>vector</a>[X; eta]))`</t>;;
+
+<c>(* (5.5): Pi_n' = sum_(i+j=n) Fp_i Fp_j - Omega_(n-1) / (2X).                *)</c>
+<k>let</k> <d s=57>ns_p55_prhs</d> = <m c=0>new_definition</m>
+ <t>`<d s=58>ns_p55_prhs</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n X eta =
+    <a s=50>sum</a>(0<a s=51>..</a>n) (\<v>i</v>. <a s=20>ns_pv</a> (Fs <v>i</v>) X eta <m c=2>*</m> <a s=20>ns_pv</a> (Fs (n <m c=3>-</m> <v>i</v>)) X eta) <m c=3>-</m>
+    (if n = 0 then <m c=1>&amp;</m>0 else <a s=56>ns_p55_omega</a> h Us (n <m c=3>-</m> 1) X eta <m c=4>/</m> <m c=1>&amp;</m>2)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The stresses (5.9) and the moments (5.10)-(5.11).                         *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* T_n,theta = -R^-2 int_0^R rho^2 r_theta,n = -X^-1 int_0^X x rth_n dx and  *)</c>
+<c>(* T_n,z = -R^-1 int_0^R rho r_z,n = -(2X)^(-1/2) int_0^X rz_n dx.           *)</c>
+<k>let</k> <d s=59>ns_p55_Tth</d> = <m c=0>new_definition</m>
+ <t>`<d s=60>ns_p55_Tth</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n X eta =
+    <m c=6>--</m>(<a s=61>real_integral</a> (real_interval[<m c=1>&amp;</m>0,X]) (\<v>x</v>. <v>x</v> <m c=2>*</m> <a s=46>ns_p55_rth</a> h Fs Us n <v>x</v> eta)) <m c=4>/</m> X`</t>;;
+
+<k>let</k> <d s=62>ns_p55_Tz</d> = <m c=0>new_definition</m>
+ <t>`<d s=63>ns_p55_Tz</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n X eta =
+    <m c=6>--</m>(<a s=61>real_integral</a> (real_interval[<m c=1>&amp;</m>0,X]) (\<v>x</v>. <a s=54>ns_p55_rz</a> h Us Ps n <v>x</v> eta)) <m c=4>/</m>
+    <a s=64>sqrt</a>(<m c=1>&amp;</m>2 <m c=2>*</m> X)`</t>;;
+
+<k>let</k> <d s=65>ns_p55_Tthm</d> = <m c=0>new_definition</m>
+ <t>`<d s=66>ns_p55_Tthm</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (w:<a s=14>real</a>^2) =
+    <a s=36>lift</a>(<a s=60>ns_p55_Tth</a> h Fs Us n (w<a s=37>$</a>1) (w<a s=37>$</a>2))`</t>;;
+
+<k>let</k> <d s=67>ns_p55_Tzm</d> = <m c=0>new_definition</m>
+ <t>`<d s=68>ns_p55_Tzm</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (w:<a s=14>real</a>^2) =
+    <a s=36>lift</a>(<a s=63>ns_p55_Tz</a> h Us Ps n (w<a s=37>$</a>1) (w<a s=37>$</a>2))`</t>;;
+
+<c>(* (5.10)-(5.11) in X: m1 = int U_n, m2 = int R^2 E_n dR = int 2X Fp_n,      *)</c>
+<c>(* m3 = int d_X Pi_n, m4 = int sum U_i 2X Fp_j, m5 = int (sum U_i U_j -      *)</c>
+<c>(* X d_X Pi_n), all over X &gt;= 0.                                             *)</c>
+<k>let</k> <d s=69>ns_p55_mom1</d> = <m c=0>new_definition</m>
+ <t>`<d s=70>ns_p55_mom1</d> (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n eta =
+    <a s=61>real_integral</a> {x | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> x} (\<v>x</v>. <a s=20>ns_pv</a> (Us n) <v>x</v> eta)`</t>;;
+
+<k>let</k> <d s=74>ns_p55_mom2</d> = <m c=0>new_definition</m>
+ <t>`<d s=75>ns_p55_mom2</d> (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n eta =
+    <a s=61>real_integral</a> {x | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> x} (\<v>x</v>. <m c=1>&amp;</m>2 <m c=2>*</m> <v>x</v> <m c=2>*</m> <a s=20>ns_pv</a> (Fs n) <v>x</v> eta)`</t>;;
+
+<k>let</k> <d s=76>ns_p55_mom3</d> = <m c=0>new_definition</m>
+ <t>`<d s=77>ns_p55_mom3</d> (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n eta =
+    <a s=61>real_integral</a> {x | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> x} (\<v>x</v>. <a s=52>ns_pX</a> (Ps n) <v>x</v> eta)`</t>;;
+
+<k>let</k> <d s=78>ns_p55_mom4</d> = <m c=0>new_definition</m>
+ <t>`<d s=79>ns_p55_mom4</d> (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n eta =
+    <a s=61>real_integral</a> {x | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> x}
+      (\<v>x</v>. <a s=50>sum</a>(0<a s=51>..</a>n) (\<v>i</v>. <a s=20>ns_pv</a> (Us <v>i</v>) <v>x</v> eta <m c=2>*</m> <m c=1>&amp;</m>2 <m c=2>*</m> <v>x</v> <m c=2>*</m> <a s=20>ns_pv</a> (Fs (n <m c=3>-</m> <v>i</v>)) <v>x</v> eta))`</t>;;
+
+<k>let</k> <d s=80>ns_p55_mom5</d> = <m c=0>new_definition</m>
+ <t>`<d s=81>ns_p55_mom5</d> (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n eta =
+    <a s=61>real_integral</a> {x | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> x}
+      (\<v>x</v>. <a s=50>sum</a>(0<a s=51>..</a>n) (\<v>i</v>. <a s=20>ns_pv</a> (Us <v>i</v>) <v>x</v> eta <m c=2>*</m> <a s=20>ns_pv</a> (Us (n <m c=3>-</m> <v>i</v>)) <v>x</v> eta) <m c=3>-</m>
+           <v>x</v> <m c=2>*</m> <a s=52>ns_pX</a> (Ps n) <v>x</v> eta)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Physical coefficients (5.1) and vector potentials (5.27), at a space-time *)</c>
+<c>(* point z with q = ns_qq h z, X = ns_XX h z, eta = ns_eta h z:              *)</c>
+<c>(*   A_n = (1/2) q^(-A + lambda_n) (F_n / X) (-x2, x1, 0)    potential      *)</c>
+<c>(*   B_n = u_theta,n e_theta = q^(-A - 1/2 + lambda_n) Fp_n (-x2, x1, 0)    *)</c>
+<c>(*   umer_n = u_r,n e_r + u_z,n e_z = (x1 al, x2 al, ga), al = (1/2)         *)</c>
+<c>(*            q^(lambda_n - 1) V_n / X, ga = q^(-A + lambda_n) U_n           *)</c>
+<c>(*   p_n = q^(-2A + lambda_n) Pi_n,  Sth_n, Sz_n = q^(-A - 1/2 + lambda_n)  *)</c>
+<c>(*   times the stress profiles T_n,theta, T_n,z of (5.9).                   *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=82>ns_p55_A</d> = <m c=0>new_definition</m>
+ <t>`<d s=83>ns_p55_A</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    (<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=2>*</m> <a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m>
+     <a s=30>ns_avg</a> (Us n) (<a s=86>ns_XX</a> h z) (<a s=87>ns_eta</a> h z)) <a s=88>%</a>
+    <a s=17>vector</a>[<m c=6>--</m>(<a s=89>fstcart</a> z<a s=37>$</a>2); <a s=89>fstcart</a> z<a s=37>$</a>1; <m c=1>&amp;</m>0]:<a s=14>real</a>^3`</t>;;
+
+<k>let</k> <d s=90>ns_p55_B</d> = <m c=0>new_definition</m>
+ <t>`<d s=91>ns_p55_B</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    (<a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m> <a s=15>drop</a>(Fs n (<a s=92>ns_sim_map</a> h z))) <a s=88>%</a>
+    <a s=17>vector</a>[<m c=6>--</m>(<a s=89>fstcart</a> z<a s=37>$</a>2); <a s=89>fstcart</a> z<a s=37>$</a>1; <m c=1>&amp;</m>0]:<a s=14>real</a>^3`</t>;;
+
+<k>let</k> <d s=93>ns_p55_umer</d> = <m c=0>new_definition</m>
+ <t>`<d s=94>ns_p55_umer</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=17>vector</a>[<a s=89>fstcart</a> z<a s=37>$</a>1 <m c=2>*</m> (<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=2>*</m> <a s=84>ns_qq</a> h z <a s=85>rpow</a> (<a s=6>ns_p55_lam</a> h n <m c=3>-</m> <m c=1>&amp;</m>1) <m c=2>*</m>
+                          <a s=19>ns_p55_V0X</a> h n (Us n) (<a s=86>ns_XX</a> h z) (<a s=87>ns_eta</a> h z));
+           <a s=89>fstcart</a> z<a s=37>$</a>2 <m c=2>*</m> (<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=2>*</m> <a s=84>ns_qq</a> h z <a s=85>rpow</a> (<a s=6>ns_p55_lam</a> h n <m c=3>-</m> <m c=1>&amp;</m>1) <m c=2>*</m>
+                          <a s=19>ns_p55_V0X</a> h n (Us n) (<a s=86>ns_XX</a> h z) (<a s=87>ns_eta</a> h z));
+           <a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m> <a s=15>drop</a>(Us n (<a s=92>ns_sim_map</a> h z))]:<a s=14>real</a>^3`</t>;;
+
+<k>let</k> <d s=95>ns_p55_p</d> = <m c=0>new_definition</m>
+ <t>`<d s=96>ns_p55_p</d> h (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=36>lift</a>(<a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> <m c=1>&amp;</m>2 <m c=2>*</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m> <a s=15>drop</a>(Ps n (<a s=92>ns_sim_map</a> h z)))`</t>;;
+
+<k>let</k> <d s=97>ns_p55_Sth</d> = <m c=0>new_definition</m>
+ <t>`<d s=98>ns_p55_Sth</d> h (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=36>lift</a>(<a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m>
+         <a s=60>ns_p55_Tth</a> h Fs Us n (<a s=86>ns_XX</a> h z) (<a s=87>ns_eta</a> h z))`</t>;;
+
+<k>let</k> <d s=99>ns_p55_Sz</d> = <m c=0>new_definition</m>
+ <t>`<d s=100>ns_p55_Sz</d> h (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=36>lift</a>(<a s=84>ns_qq</a> h z <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=5>+</m> h) <m c=5>+</m> <a s=6>ns_p55_lam</a> h n) <m c=2>*</m>
+         <a s=63>ns_p55_Tz</a> h Us Ps n (<a s=86>ns_XX</a> h z) (<a s=87>ns_eta</a> h z))`</t>;;
+
+<c>(* (5.24): F_slow(u, p, T) = R(u, p) + (d_r + 2/r) T_theta e_theta +         *)</c>
+<c>(* (d_r + 1/r) T_z e_z, for the velocity u = curl AA + BB.  At the axis     *)</c>
+<c>(* ns_stress_div is 0 (division by zero), so this is the plain residual.   *)</c>
+<k>let</k> <d s=101>ns_p55_Fslow</d> = <m c=0>new_definition</m>
+ <t>`<d s=102>ns_p55_Fslow</d> (AA:<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^3) (BB:<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^3)
+               (pp:<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^1) (Tt:<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^1)
+               (Tw:<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^1) (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=103>ns_residual</a> (<m c=1>&amp;</m>1) (\<v>z</v>. <a s=104>ns_curl</a> AA <v>z</v> <m c=5>+</m> BB <v>z</v>) pp z <m c=3>-</m> <a s=105>ns_stress_div</a> Tt Tw z`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The cutoff of Lemma 5.4 (equal to 1 on (-oo, 1/2], 0 on [1, oo)) and the  *)</c>
+<c>(* locally finite cutoff sums of (5.34): sum over j &gt;= 1 of chi(a_j q) Z_j. *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<k>let</k> <d s=106>ns_p55_chi</d> = <m c=0>new_definition</m>
+ <t>`<d s=107>ns_p55_chi</d> s = <a s=108>smooth_step</a>(<m c=1>&amp;</m>2 <m c=3>-</m> <m c=1>&amp;</m>2 <m c=2>*</m> s)`</t>;;
+
+<k>let</k> <d s=109>ns_p55_cutsum</d> = <m c=0>new_definition</m>
+ <t>`<d s=110>ns_p55_cutsum</d> h (a:num-&gt;<a s=14>real</a>) (Z:num-&gt;<a s=14>real</a>^(3,1)finite_sum-&gt;<a s=14>real</a>^N)
+                (z:<a s=14>real</a>^(3,1)finite_sum) =
+    <a s=111>vsum</a> {j | 1 <m c=7>&lt;=</m> j <a s=112>/\</a> a j <m c=2>*</m> <a s=84>ns_qq</a> h z <m c=8>&lt;</m> <m c=1>&amp;</m>1} (\<v>j</v>. <a s=107>ns_p55_chi</a>(a <v>j</v> <m c=2>*</m> <a s=84>ns_qq</a> h z) <a s=88>%</a> Z <v>j</v> z)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* Properties of the leading profile used by Section 5 but absent from the   *)</c>
+<c>(* statement ns_leading_profiles of Theorem 4.6 (ns_iface46x.ml adds them to *)</c>
+<c>(* that statement).                                                          *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* Uniform holomorphic collar: the analytic collar of Theorem 4.6(i) with   *)</c>
+<c>(* the eta-extensions bounded uniformly in X on [0, Xan] (Prop B.2, Cor B.6; *)</c>
+<c>(* Lean SlowRecursion.Regular asks joint smoothness of the extension).      *)</c>
+<k>let</k> <d s=116>ns_p55_uniform_collar</d> = <m c=0>new_definition</m>
+ <t>`<d s=117>ns_p55_uniform_collar</d> h Xan (Fp:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (U:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+                        (Pi:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) &lt;=&gt;
+    <a s=118>?</a><v>Om</v>. <a s=119>open</a> <v>Om</v> <a s=112>/\</a> (<a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=7>&lt;=</m> <m c=1>&amp;</m>1 <a s=123>==&gt;</a> <a s=124>Cx</a> <v>eta</v> <a s=125>IN</a> <v>Om</v>) <a s=112>/\</a>
+         <a s=120>!</a><v>j</v> (<v>g</v>:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1).
+           (<v>g</v> = Fp <a s=126>\/</a> <v>g</v> = U <a s=126>\/</a> <v>g</v> = Pi <a s=126>\/</a> <v>g</v> = (\<v>w</v>:<a s=14>real</a>^2. <a s=36>lift</a>(<a s=127>ns_profV0X</a> h U (<v>w</v><a s=37>$</a>1) (<v>w</v><a s=37>$</a>2))))
+           <a s=123>==&gt;</a> <a s=118>?</a>(<v>G</v>:<a s=14>real</a>-&gt;<a s=128>complex</a>-&gt;<a s=128>complex</a>) <v>B</v>.
+                 <a s=120>!</a><v>X</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=7>&lt;=</m> Xan
+                     <a s=123>==&gt;</a> <v>G</v> <v>X</v> <a s=129>holomorphic_on</a> <v>Om</v> <a s=112>/\</a>
+                         (<a s=120>!</a><v>zz</v>. <v>zz</v> <a s=125>IN</a> <v>Om</v> <a s=123>==&gt;</a> <a s=130>norm</a>(<v>G</v> <v>X</v> <v>zz</v>) <m c=7>&lt;=</m> <v>B</v>) <a s=112>/\</a>
+                         <a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                               <a s=123>==&gt;</a> <v>G</v> <v>X</v> (<a s=124>Cx</a> <v>eta</v>) =
+                                   <a s=124>Cx</a>(<a s=15>drop</a>(<a s=131>iterated_partial</a> (<a s=132>REPLICATE</a> <v>j</v> 1) <v>g</v> (<a s=17>vector</a>[<v>X</v>; <v>eta</v>])))`</t>;;
+
+<c>(* Terminal collar (A.12), (A.48)-(A.51): near Xb the azimuthal profile is   *)</c>
+<c>(* the heat profile times f_o, 1 - f_o = exp(-4 / delta_b^2) times a smooth  *)</c>
+<c>(* factor, delta_b = log(Xb / X), and |T0| &gt;= c exp(-4 / delta_b^2).         *)</c>
+<k>let</k> <d s=133>ns_p55_terminal</d> = <m c=0>new_definition</m>
+ <t>`<d s=134>ns_p55_terminal</d> h Xa Xb cinf (Fp:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (U:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+                  (Pi:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) &lt;=&gt;
+    <a s=118>?</a><v>Xt</v> (<v>g</v>:<a s=14>real</a>-&gt;<a s=14>real</a>) <v>c</v>.
+      Xa <m c=8>&lt;</m> <v>Xt</v> <a s=112>/\</a> <v>Xt</v> <m c=8>&lt;</m> Xb <a s=112>/\</a> <m c=1>&amp;</m>0 <m c=8>&lt;</m> <v>c</v> <a s=112>/\</a> <a s=135>smooth_map_on</a> (:<a s=14>real</a>^1) (<a s=36>lift</a> <a s=136>o</a> <v>g</v> <a s=136>o</a> <a s=15>drop</a>) <a s=112>/\</a>
+      <a s=120>!</a><v>X</v> <v>eta</v>. <v>Xt</v> <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=8>&lt;</m> Xb <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+              <a s=123>==&gt;</a> <a s=137>ns_profE</a> Fp <v>X</v> <v>eta</v> =
+                  cinf <m c=2>*</m> <v>X</v> <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m>1 <m c=4>/</m> <m c=1>&amp;</m>2 <m c=5>+</m> h)) <m c=2>*</m> <a s=138>ns_heat_H</a> h (<m c=1>&amp;</m>2 <m c=2>*</m> <a s=31>ns_dd</a> <v>eta</v> <m c=4>/</m> <v>X</v>) <m c=2>*</m>
+                  (<m c=1>&amp;</m>1 <m c=3>-</m> <a s=139>exp</a>(<m c=6>--</m>(<m c=1>&amp;</m>4) <m c=4>/</m> <a s=140>log</a>(Xb <m c=4>/</m> <v>X</v>) <m c=10>pow</m> 2) <m c=2>*</m> <v>g</v> <v>X</v>) <a s=112>/\</a>
+                  <v>c</v> <m c=2>*</m> <a s=139>exp</a>(<m c=6>--</m>(<m c=1>&amp;</m>4) <m c=4>/</m> <a s=140>log</a>(Xb <m c=4>/</m> <v>X</v>) <m c=10>pow</m> 2) <m c=7>&lt;=</m>
+                  <a s=64>sqrt</a>(<a s=144>ns_profT0th</a> h Fp U <v>X</v> <v>eta</v> <m c=10>pow</m> 2 <m c=5>+</m> <a s=145>ns_profT0z</a> h Fp U Pi <v>X</v> <v>eta</v> <m c=10>pow</m> 2)`</t>;;
+
+<c>(* ------------------------------------------------------------------------- *)</c>
+<c>(* The order-n conclusions of Lemmas 5.1 and 5.2, as predicates.            *)</c>
+<c>(* ------------------------------------------------------------------------- *)</c>
+
+<c>(* Lemma 5.1, built uncut as in the Lean (SlowRecursion.LocalHierarchy): the *)</c>
+<c>(* inner hierarchy (Fs, Us, Ps) on the fixed radial interval [0, a^2],       *)</c>
+<c>(* a^2 in the analytic collar (Xa, Xan]: smooth up to the axis, each radial  *)</c>
+<c>(* derivative holomorphic in eta near [-1,1], zero axis traces, and the      *)</c>
+<c>(* order-n equations (5.3), (5.4), (5.5) with sources from the uncut lower   *)</c>
+<c>(* orders.                                                                   *)</c>
+<k>let</k> <d s=146>ns_p55_inner</d> = <m c=0>new_definition</m>
+ <t>`<d s=147>ns_p55_inner</d> h Xa Xan a (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+               (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) &lt;=&gt;
+    <m c=1>&amp;</m>0 <m c=8>&lt;</m> a <a s=112>/\</a> Xa <m c=8>&lt;</m> a <m c=10>pow</m> 2 <a s=112>/\</a> a <m c=10>pow</m> 2 <m c=7>&lt;=</m> Xan <a s=112>/\</a>
+    <a s=120>!</a><v>n</v>. 1 <m c=7>&lt;=</m> <v>n</v>
+        <a s=123>==&gt;</a> (<a s=118>?</a><v>V</v>. <a s=119>open</a> <v>V</v> <a s=112>/\</a> {w:<a s=14>real</a>^2 | <m c=1>&amp;</m>0 <m c=7>&lt;=</m> w<a s=37>$</a>1 <a s=112>/\</a> w<a s=37>$</a>1 <m c=7>&lt;=</m> a <m c=10>pow</m> 2 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} <a s=148>SUBSET</a> <v>V</v> <a s=112>/\</a>
+                 <a s=135>smooth_map_on</a> <v>V</v> (Fs <v>n</v>) <a s=112>/\</a> <a s=135>smooth_map_on</a> <v>V</v> (Us <v>n</v>) <a s=112>/\</a> <a s=135>smooth_map_on</a> <v>V</v> (Ps <v>n</v>)) <a s=112>/\</a>
+            (<a s=120>!</a><v>j</v>. <a s=118>?</a><v>Om</v>. <a s=119>open</a> <v>Om</v> <a s=112>/\</a> (<a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=7>&lt;=</m> <m c=1>&amp;</m>1 <a s=123>==&gt;</a> <a s=124>Cx</a> <v>eta</v> <a s=125>IN</a> <v>Om</v>) <a s=112>/\</a>
+                      <a s=120>!</a><v>X</v> (<v>g</v>:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1).
+                        <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=7>&lt;=</m> a <m c=10>pow</m> 2 <a s=112>/\</a> (<v>g</v> = Fs <v>n</v> <a s=126>\/</a> <v>g</v> = Us <v>n</v> <a s=126>\/</a> <v>g</v> = Ps <v>n</v>)
+                        <a s=123>==&gt;</a> <a s=118>?</a><v>G</v>. <v>G</v> <a s=129>holomorphic_on</a> <v>Om</v> <a s=112>/\</a>
+                                <a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                                      <a s=123>==&gt;</a> <v>G</v>(<a s=124>Cx</a> <v>eta</v>) =
+                                          <a s=124>Cx</a>(<a s=15>drop</a>(<a s=131>iterated_partial</a> (<a s=132>REPLICATE</a> <v>j</v> 1) <v>g</v>
+                                                                   (<a s=17>vector</a>[<v>X</v>; <v>eta</v>])))) <a s=112>/\</a>
+            (<a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                   <a s=123>==&gt;</a> <a s=20>ns_pv</a> (Fs <v>n</v>) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=20>ns_pv</a> (Us <v>n</v>) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+                       <a s=20>ns_pv</a> (Ps <v>n</v>) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+            (<a s=120>!</a><v>X</v> <v>eta</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=7>&lt;=</m> a <m c=10>pow</m> 2 <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                     <a s=123>==&gt;</a> <a s=46>ns_p55_rth</a> h Fs Us <v>n</v> <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=54>ns_p55_rz</a> h Us Ps <v>n</v> <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+                         <a s=52>ns_pX</a> (Ps <v>n</v>) <v>X</v> <v>eta</v> = <a s=58>ns_p55_prhs</a> h Fs Us <v>n</v> <v>X</v> <v>eta</v>)`</t>;;
+
+<c>(* Lemma 5.2 at order n (the lower orders being the entries &lt; n of the      *)</c>
+<c>(* sequences): smooth across the axis (on a strip X &gt; -d0, as the leading   *)</c>
+<c>(* profile in ns_leading_profiles), (5.5) for all X &gt;= 0 ((5.2) is built    *)</c>
+<c>(* into ns_p55_V0X), (5.12) moments and support in [0, Xp], agreement with   *)</c>
+<c>(* the inner solution (Fi, Ui, Pin) on [0, Xm], (5.18) beyond the patch       *)</c>
+<c>(* [p1, p2], zero axis traces, and (5.17) bounds for Fp_n, U_n, Pi_n, V_n/X, *)</c>
+<c>(* F_n/X on X &gt;= 0.                                                          *)</c>
+<k>let</k> <d s=149>ns_p55_final</d> = <m c=0>new_definition</m>
+ <t>`<d s=150>ns_p55_final</d> h p2 Xm Xp (Fi:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ui:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+               (Pin:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+               (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n &lt;=&gt;
+    (<a s=118>?</a><v>d0</v>. <m c=1>&amp;</m>0 <m c=8>&lt;</m> <v>d0</v> <a s=112>/\</a>
+          <a s=135>smooth_map_on</a> {w:<a s=14>real</a>^2 | <m c=6>--</m><v>d0</v> <m c=8>&lt;</m> w<a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} (Fs n) <a s=112>/\</a>
+          <a s=135>smooth_map_on</a> {w:<a s=14>real</a>^2 | <m c=6>--</m><v>d0</v> <m c=8>&lt;</m> w<a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} (Us n) <a s=112>/\</a>
+          <a s=135>smooth_map_on</a> {w:<a s=14>real</a>^2 | <m c=6>--</m><v>d0</v> <m c=8>&lt;</m> w<a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} (Ps n)) <a s=112>/\</a>
+    (<a s=120>!</a><v>X</v> <v>eta</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1 <a s=123>==&gt;</a> <a s=52>ns_pX</a> (Ps n) <v>X</v> <v>eta</v> = <a s=58>ns_p55_prhs</a> h Fs Us n <v>X</v> <v>eta</v>) <a s=112>/\</a>
+    (<a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+           <a s=123>==&gt;</a> <a s=70>ns_p55_mom1</a> Us n <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=75>ns_p55_mom2</a> Fs n <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+               <a s=77>ns_p55_mom3</a> Ps n <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=79>ns_p55_mom4</a> Fs Us n <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+               <a s=81>ns_p55_mom5</a> Us Ps n <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (<a s=120>!</a><v>X</v> <v>eta</v>. Xp <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+             <a s=123>==&gt;</a> <a s=20>ns_pv</a> (Fs n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=20>ns_pv</a> (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+                 <a s=20>ns_pv</a> (Ps n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=30>ns_avg</a> (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+                 <a s=19>ns_p55_V0X</a> h n (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (<a s=120>!</a><v>X</v> <v>eta</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=7>&lt;=</m> Xm <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+             <a s=123>==&gt;</a> Fs n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]) = Fi n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]) <a s=112>/\</a>
+                 Us n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]) = Ui n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]) <a s=112>/\</a>
+                 Ps n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]) = Pin n (<a s=17>vector</a>[<v>X</v>; <v>eta</v>])) <a s=112>/\</a>
+    (<a s=120>!</a><v>X</v> <v>eta</v>. p2 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+             <a s=123>==&gt;</a> <a s=20>ns_pv</a> (Fs n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=20>ns_pv</a> (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+                 <a s=30>ns_avg</a> (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=19>ns_p55_V0X</a> h n (Us n) <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (<a s=120>!</a><v>eta</v>. <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+           <a s=123>==&gt;</a> <a s=20>ns_pv</a> (Fs n) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=20>ns_pv</a> (Us n) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a>
+               <a s=20>ns_pv</a> (Ps n) (<m c=1>&amp;</m>0) <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (<a s=120>!</a><v>l</v>. <a s=151>ALL</a> (\<v>i</v>. 1 <m c=7>&lt;=</m> <v>i</v> <a s=112>/\</a> <v>i</v> <m c=7>&lt;=</m> 2) <v>l</v>
+         <a s=123>==&gt;</a> <a s=118>?</a><v>M</v>. <a s=120>!</a><v>w</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>w</v><a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(<v>w</v><a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                     <a s=123>==&gt;</a> <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (Fs n) <v>w</v>) <m c=7>&lt;=</m> <v>M</v> <a s=112>/\</a>
+                         <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (Us n) <v>w</v>) <m c=7>&lt;=</m> <v>M</v> <a s=112>/\</a>
+                         <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (Ps n) <v>w</v>) <m c=7>&lt;=</m> <v>M</v> <a s=112>/\</a>
+                         <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=35>ns_p55_V0Xm</a> h n (Us n)) <v>w</v>) <m c=7>&lt;=</m> <v>M</v> <a s=112>/\</a>
+                         <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=41>ns_p55_avgm</a> (Us n)) <v>w</v>) <m c=7>&lt;=</m> <v>M</v>)`</t>;;
+
+<c>(* The stress conclusions of Lemma 5.2 at order n: smoothness for X &gt; 0,    *)</c>
+<c>(* support in [Xm, Xb]                                                     *)</c>
+<c>(* (in [Xm, Xp] for n &gt;= 2) and the weighted bound (5.13), written with      *)</c>
+<c>(* |T0| (c zeta &lt;= |T0| &lt;= C zeta delta^-m by Theorem 4.6(iv)); for n &gt;= 2   *)</c>
+<c>(* without a power of delta.                                                 *)</c>
+<k>let</k> <d s=152>ns_p55_fstress</d> = <m c=0>new_definition</m>
+ <t>`<d s=153>ns_p55_fstress</d> h Xa Xb (Fp:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (U:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Pi:<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+                 Xm Xp (Fs:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) (Us:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1)
+                 (Ps:num-&gt;<a s=14>real</a>^2-&gt;<a s=14>real</a>^1) n &lt;=&gt;
+    <a s=135>smooth_map_on</a> {w:<a s=14>real</a>^2 | <m c=1>&amp;</m>0 <m c=8>&lt;</m> w<a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} (<a s=66>ns_p55_Tthm</a> h Fs Us n) <a s=112>/\</a>
+    <a s=135>smooth_map_on</a> {w:<a s=14>real</a>^2 | <m c=1>&amp;</m>0 <m c=8>&lt;</m> w<a s=37>$</a>1 <a s=112>/\</a> <m c=9>abs</m>(w<a s=37>$</a>2) <m c=8>&lt;</m> <m c=1>&amp;</m>1} (<a s=68>ns_p55_Tzm</a> h Us Ps n) <a s=112>/\</a>
+    (<a s=120>!</a><v>X</v> <v>eta</v>. <m c=1>&amp;</m>0 <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1 <a s=112>/\</a> (<v>X</v> <m c=7>&lt;=</m> Xm <a s=126>\/</a> Xb <m c=7>&lt;=</m> <v>X</v>)
+             <a s=123>==&gt;</a> <a s=60>ns_p55_Tth</a> h Fs Us n <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=63>ns_p55_Tz</a> h Us Ps n <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (2 <m c=7>&lt;=</m> n <a s=123>==&gt;</a> <a s=120>!</a><v>X</v> <v>eta</v>. Xp <m c=7>&lt;=</m> <v>X</v> <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                        <a s=123>==&gt;</a> <a s=60>ns_p55_Tth</a> h Fs Us n <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0 <a s=112>/\</a> <a s=63>ns_p55_Tz</a> h Us Ps n <v>X</v> <v>eta</v> = <m c=1>&amp;</m>0) <a s=112>/\</a>
+    (<a s=120>!</a><v>l</v>. <a s=151>ALL</a> (\<v>i</v>. 1 <m c=7>&lt;=</m> <v>i</v> <a s=112>/\</a> <v>i</v> <m c=7>&lt;=</m> 2) <v>l</v>
+         <a s=123>==&gt;</a> <a s=118>?</a><v>C</v> <v>N</v>. <a s=120>!</a><v>X</v> <v>eta</v>. Xa <m c=8>&lt;</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=8>&lt;</m> Xb <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                   <a s=123>==&gt;</a> <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=66>ns_p55_Tthm</a> h Fs Us n) (<a s=17>vector</a>[<v>X</v>; <v>eta</v>])) <m c=5>+</m>
+                       <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=68>ns_p55_Tzm</a> h Us Ps n) (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]))
+                       <m c=7>&lt;=</m> <v>C</v> <m c=2>*</m> <a s=64>sqrt</a>(<a s=144>ns_profT0th</a> h Fp U <v>X</v> <v>eta</v> <m c=10>pow</m> 2 <m c=5>+</m>
+                                   <a s=145>ns_profT0z</a> h Fp U Pi <v>X</v> <v>eta</v> <m c=10>pow</m> 2) <m c=2>*</m>
+                          min (<m c=1>&amp;</m>1) (min (<a s=140>log</a>(<v>X</v> <m c=4>/</m> Xa)) (<a s=140>log</a>(Xb <m c=4>/</m> <v>X</v>))) <a s=85>rpow</a> (<m c=6>--</m>(<m c=1>&amp;</m><v>N</v>))) <a s=112>/\</a>
+    (2 <m c=7>&lt;=</m> n <a s=123>==&gt;</a> <a s=120>!</a><v>l</v>. <a s=151>ALL</a> (\<v>i</v>. 1 <m c=7>&lt;=</m> <v>i</v> <a s=112>/\</a> <v>i</v> <m c=7>&lt;=</m> 2) <v>l</v>
+                    <a s=123>==&gt;</a> <a s=118>?</a><v>C</v>. <a s=120>!</a><v>X</v> <v>eta</v>. Xa <m c=8>&lt;</m> <v>X</v> <a s=112>/\</a> <v>X</v> <m c=8>&lt;</m> Xb <a s=112>/\</a> <m c=9>abs</m> <v>eta</v> <m c=8>&lt;</m> <m c=1>&amp;</m>1
+                            <a s=123>==&gt;</a> <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=66>ns_p55_Tthm</a> h Fs Us n) (<a s=17>vector</a>[<v>X</v>; <v>eta</v>])) <m c=5>+</m>
+                                <a s=130>norm</a>(<a s=131>iterated_partial</a> <v>l</v> (<a s=68>ns_p55_Tzm</a> h Us Ps n) (<a s=17>vector</a>[<v>X</v>; <v>eta</v>]))
+                                <m c=7>&lt;=</m> <v>C</v> <m c=2>*</m> <a s=64>sqrt</a>(<a s=144>ns_profT0th</a> h Fp U <v>X</v> <v>eta</v> <m c=10>pow</m> 2 <m c=5>+</m>
+                                            <a s=145>ns_profT0z</a> h Fp U Pi <v>X</v> <v>eta</v> <m c=10>pow</m> 2))`</t>;;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[35,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[120,"ns_smooth.ml.html"],[226,"../../hol-light/cart.ml.html"],[112,"ns_profiles.ml.html"],[119,"ns_similarity.ml.html"],[248,"../../hol-light/iterate.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[264,"../../hol-light/real.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[29,"ns_local_iface.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[122,"ns_spacetime.ml.html"],[12,"ns_base_iface.ml.html"],[15,"ns_cutoff.ml.html"],[221,"../../hol-light/bool.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[269,"../../hol-light/sets.ml.html"],[196,"../../hol-light/Multivariate/canal.ml.html"],[250,"../../hol-light/lists.ml.html"],[276,"../../hol-light/trivia.ml.html"],[24,"ns_heat_factor.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,34,0],[4,575,19],[5,150,27],[3,35,34],[6,87,568],[1,397,242],[6,130,572],[7,146,271],[8,54,373],[3,38,1],[3,39,35],[8,1556,379],[9,3810,1270],[10,2055,115],[11,534,112],[3,44,2],[3,45,36],[12,17,32],[6,122,571],[1,1764,255],[7,842,281],[9,2662,1254],[1,1783,261],[8,62,375],[6,105,570],[7,49,270],[9,2659,1253],[12,40,39],[12,29,36],[12,44,40],[12,26,35],[3,51,3],[3,52,37],[9,3807,1269],[11,116,107],[3,55,4],[3,56,38],[3,59,5],[3,60,39],[3,63,6],[3,64,40],[13,31,78],[3,71,7],[3,72,41],[13,26,77],[6,95,569],[9,2656,1252],[14,2070,351],[14,19,341],[12,20,33],[3,84,8],[3,85,42],[3,98,9],[3,99,43],[3,113,10],[3,114,44],[3,124,11],[3,125,45],[15,8554,1434],[3,128,12],[3,129,46],[16,1618,335],[3,133,13],[3,134,47],[3,137,14],[3,138,48],[3,144,15],[3,145,49],[6,75,564],[7,274,273],[17,44795,2797],[3,148,16],[3,149,50],[3,152,17],[3,153,51],[3,156,18],[3,157,52],[3,161,19],[3,162,53],[3,178,20],[3,179,54],[18,20,11],[19,6440,796],[18,26,13],[13,20,75],[9,80,1240],[11,185,110],[3,184,21],[3,185,55],[13,23,76],[3,189,22],[3,190,56],[3,197,23],[3,198,57],[3,201,24],[3,202,58],[3,206,25],[3,207,59],[3,214,26],[3,215,60],[20,29,16],[18,33,15],[21,39,11],[3,225,27],[3,226,61],[22,20,33],[3,228,28],[3,229,62],[9,1229,1245],[23,98,68],[6,78,565],[1,1767,256],[7,278,274],[3,242,29],[3,243,63],[23,326,71],[24,21,2515],[23,244,70],[6,142,573],[1,1776,259],[23,159,69],[8,44,371],[25,39,680],[23,373,72],[12,152,60],[8,41,370],[26,971,385],[9,411,1243],[10,2059,116],[27,58,157],[3,259,30],[3,260,64],[10,897,113],[28,19,17],[12,33,37],[29,547,48],[19,451,777],[19,954,780],[6,173,577],[1,1779,260],[8,65,376],[12,106,53],[12,110,54],[3,281,31],[3,282,65],[25,117,692],[3,310,32],[3,311,66],[27,66,159],[3,350,33],[3,351,67]];window.HOLDOC_SETS=[[4,5],[7,8],[9,10,11],[21,22,23,24],[25,26],[27,28,29],[48,49],[71,72,73],[113,114,115],[121,122],[141,142,143]];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>src/ns_endgame_thm11.ml — Navier_Stokes</title>
+<link rel="stylesheet" href="../../static/style.css">
+</head>
+<body data-root="../..">
+<header>
+<a class="home" href="../../index.html">Navier_Stokes</a>
+<span class="path">src/ns_endgame_thm11.ml</span> <a class="upstream" href="https://github.com/hol-light-family/Navier_Stokes/blob/413c156727d4500d8a93273eecfbae1211690532/src/ns_endgame_thm11.ml#L1">source</a>
+<input id="search" type="search" placeholder="Search names…" autocomplete="off">
+<div id="results"></div>
+</header>
+<div class="layout">
+<nav class="side">
+<details open><summary>Defined here (1)</summary><ul class="outline"><li class="k-theorem"><a href="#L14" title="NS_THEOREM_1_1_FROM_THEOREM_3_1">NS_THEOREM_1_1_FROM_THEOREM_3_1</a></li></ul></details>
+<details open><summary>Loads (6)</summary><ul><li><a href="../../hol-light/Multivariate/cauchy.ml.html">HOL Light: Multivariate/cauchy.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/lpspaces.ml.html">HOL Light: Multivariate/lpspaces.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/100/green.ml.html">HOL Light: 100/green.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="../../hol-light/Multivariate/cross.ml.html">HOL Light: Multivariate/cross.ml</a> <small class="extra" title="From the extra dependencies, not the source">(extra)</small></li><li><a href="ns_endgame_m3.ml.html">src/ns_endgame_m3.ml</a></li><li><a href="ns_energy.ml.html">src/ns_energy.ml</a></li></ul></details>
+<details><summary>Loaded by (2)</summary><ul><li><a href="../make.ml.html">make.ml</a></li><li><a href="ns_endgame_final.ml.html">src/ns_endgame_final.ml</a></li></ul></details>
+</nav>
+<main><div class="code"><pre class="gutter" data-lines="30"></pre><pre class="src"><c>(* ========================================================================= *)</c>
+<c>(* The paper's Theorem 1.1 (with its energy bound) from Theorem 3.1: the    *)</c>
+<c>(* blowup candidates built from Theorem 3.1 in ns_endgame_m3.ml have         *)</c>
+<c>(* uniformly bounded energy before time one (Lemma 10.4, ns_energy.ml).      *)</c>
+<c>(* ========================================================================= *)</c>
+
+<a s=0>needs</a> <a href="ns_endgame_m3.ml.html"><g>"src/ns_endgame_m3.ml"</g></a>;;
+<a s=0>needs</a> <a href="ns_energy.ml.html"><g>"src/ns_energy.ml"</g></a>;;
+
+<a s=1>prioritize_real</a>();;
+
+<a s=2>type_invention_error</a> := <k>true</k>;;
+
+<k>let</k> <d s=3>NS_THEOREM_1_1_FROM_THEOREM_3_1</d> = <a s=4>prove</a>
+ (<t>`<a s=5>NS_THEOREM_3_1_STATEMENT</a> <a s=6>==&gt;</a> <a s=7>NS_THEOREM_1_1_STATEMENT</a>`</t>,
+  <a s=8>DISCH_THEN</a>(<a s=9>MP_TAC</a> <a s=10>o</a> <a s=11>MATCH_MP</a> <a s=12>NS_CANDIDATE_EXISTENCE_FROM_THEOREM_3_1</a>) <a s=13>THEN</a>
+  <a s=14>REWRITE_TAC</a>[<a s=15>NS_CANDIDATE_EXISTENCE_STATEMENT</a>; <a s=16>NS_THEOREM_1_1_STATEMENT</a>] <a s=13>THEN</a>
+  <a s=17>DISCH_TAC</a> <a s=13>THEN</a> <a s=18>X_GEN_TAC</a> <t>`nu:<a s=19>real</a>`</t> <a s=13>THEN</a> <a s=17>DISCH_TAC</a> <a s=13>THEN</a>
+  <a s=20>FIRST_X_ASSUM</a>(<a s=9>MP_TAC</a> <a s=10>o</a> <a s=21>SPEC</a> <t>`nu:<a s=19>real</a>`</t>) <a s=13>THEN</a> <a s=22>ASM_REWRITE_TAC</a>[] <a s=13>THEN</a>
+  <a s=14>REWRITE_TAC</a>[<a s=23>LEFT_IMP_EXISTS_THM</a>] <a s=13>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=18>X_GEN_TAC</a> [<t>`u:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
+                       <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
+  <a s=17>DISCH_TAC</a> <a s=13>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=25>EXISTS_TAC</a> [<t>`u:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
+                        <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
+  <a s=22>ASM_REWRITE_TAC</a>[] <a s=13>THEN</a> <a s=26>MATCH_MP_TAC</a> <a s=27>NS_CANDIDATE_ENERGY_BOUND</a> <a s=13>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=25>EXISTS_TAC</a> [<t>`nu:<a s=19>real</a>`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
+                        <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
+  <a s=28>ASM_SIMP_TAC</a>[<a s=29>REAL_LT_IMP_LE</a>]);;
+
+</pre></div></main>
+</div>
+<div id="tip" hidden></div>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[20,""],[273,"../../hol-light/tactics.ml.html"],[29,"ns_local_iface.ml.html"],[221,"../../hol-light/bool.ml.html"],[122,"ns_spacetime.ml.html"],[249,"../../hol-light/lib.ml.html"],[230,"../../hol-light/drule.ml.html"],[19,"ns_endgame_m3.ml.html"],[270,"../../hol-light/simp.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[275,"../../hol-light/theorems.ml.html"],[21,"ns_energy.ml.html"],[265,"../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,14,0],[4,907,115],[5,51,18],[6,159,69],[7,59,18],[4,639,79],[4,446,58],[8,28,7],[9,501,17],[10,70,3],[4,134,8],[11,666,55],[5,101,9],[7,58,5],[4,432,57],[4,472,62],[12,1556,379],[4,698,91],[6,249,31],[11,675,59],[13,333,54],[4,192,19],[4,474,64],[4,582,73],[14,847,31],[11,738,76],[15,24,2]];window.HOLDOC_SETS=[];</script>
+<script src="../../static/app.js"></script>
+</body>
+</html>
