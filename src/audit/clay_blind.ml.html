@@ -102,11 +102,11 @@
 <c>(* ------------------------------------------------------------------------- *)</c>
 
 <k>let</k> <d s=1>clay_blind_has_pd3</d> = <m c=0>new_definition</m>
- <t>`<d s=4>clay_blind_has_pd3</d> (i:num) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) (d:<a s=5>real</a>) (x:<a s=5>real</a>^3) &lt;=&gt;
-    ((\<v>s</v>. g(x <m c=1>+</m> <v>s</v> <a s=9>%</a> <a s=10>basis</a> i)) <a s=11>has_real_derivative</a> d) (<a s=12>atreal</a> (<m c=2>&amp;</m>0))`</t>;;
+ <t>`<d s=4>clay_blind_has_pd3</d> (i:<a s=5>num</a>) (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>) (d:<a s=6>real</a>) (x:<a s=6>real</a>^3) &lt;=&gt;
+    ((\<v>s</v>. g(x <m c=1>+</m> <v>s</v> <a s=10>%</a> <a s=11>basis</a> i)) <a s=12>has_real_derivative</a> d) (<a s=13>atreal</a> (<m c=2>&amp;</m>0))`</t>;;
 
-<k>let</k> <d s=15>clay_blind_pd3</d> = <m c=0>new_definition</m>
- <t>`<d s=16>clay_blind_pd3</d> (i:num) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) (x:<a s=5>real</a>^3) =
+<k>let</k> <d s=16>clay_blind_pd3</d> = <m c=0>new_definition</m>
+ <t>`<d s=17>clay_blind_pd3</d> (i:<a s=5>num</a>) (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>) (x:<a s=6>real</a>^3) =
     @<v>d</v>. <a s=4>clay_blind_has_pd3</a> i g <v>d</v> x`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
@@ -117,32 +117,32 @@
 <c>(* are continuous, which is the usual definition of C-infinity(R^3).         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=17>clay_blind_smooth3</d> = <m c=0>new_definition</m>
- <t>`<d s=18>clay_blind_smooth3</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>) &lt;=&gt;
-    <a s=19>!</a><v>w</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>w</v>
-        <a s=25>==&gt;</a> (<a s=26>lift</a> <a s=27>o</a> <a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> <v>w</v> g) <a s=29>continuous_on</a> (:<a s=5>real</a>^3) <a s=24>/\</a>
-            (<a s=19>!</a><v>i</v> <v>x</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
-                   <a s=25>==&gt;</a> <a s=30>?</a><v>d</v>. <a s=4>clay_blind_has_pd3</a> <v>i</v> (<a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> <v>w</v> g) <v>d</v> <v>x</v>)`</t>;;
+<k>let</k> <d s=18>clay_blind_smooth3</d> = <m c=0>new_definition</m>
+ <t>`<d s=19>clay_blind_smooth3</d> (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>) &lt;=&gt;
+    <a s=20>!</a><v>w</v>. <a s=21>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>w</v>
+        <a s=26>==&gt;</a> (<a s=27>lift</a> <a s=28>o</a> <a s=29>ITLIST</a> <a s=17>clay_blind_pd3</a> <v>w</v> g) <a s=30>continuous_on</a> (:<a s=6>real</a>^3) <a s=25>/\</a>
+            (<a s=20>!</a><v>i</v> <v>x</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
+                   <a s=26>==&gt;</a> <a s=31>?</a><v>d</v>. <a s=4>clay_blind_has_pd3</a> <v>i</v> (<a s=29>ITLIST</a> <a s=17>clay_blind_pd3</a> <v>w</v> g) <v>d</v> <v>x</v>)`</t>;;
 
 <c>(* A vector field on R^3 is smooth when its three components are.           *)</c>
 
-<k>let</k> <d s=31>clay_blind_smooth3_field</d> = <m c=0>new_definition</m>
- <t>`<d s=32>clay_blind_smooth3_field</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=25>==&gt;</a> <a s=18>clay_blind_smooth3</a> (\<v>x</v>. g <v>x</v><a s=33>$</a><v>i</v>)`</t>;;
+<k>let</k> <d s=32>clay_blind_smooth3_field</d> = <m c=0>new_definition</m>
+ <t>`<d s=33>clay_blind_smooth3_field</d> (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=26>==&gt;</a> <a s=19>clay_blind_smooth3</a> (\<v>x</v>. g <v>x</v><a s=34>$</a><v>i</v>)`</t>;;
 
 <c>(* The iterated derivative along w of a vector field on R^3, taken           *)</c>
 <c>(* componentwise; this is the vector d_x^alpha u0(x) whose Euclidean norm    *)</c>
 <c>(* appears in (4).                                                           *)</c>
 
-<k>let</k> <d s=34>clay_blind_vpd3</d> = <m c=0>new_definition</m>
- <t>`<d s=35>clay_blind_vpd3</d> (w:num list) (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (x:<a s=5>real</a>^3) =
-    (<a s=36>lambda</a> <v>i</v>. <a s=28>ITLIST</a> <a s=16>clay_blind_pd3</a> w (\<v>y</v>. g <v>y</v><a s=33>$</a><v>i</v>) x):<a s=5>real</a>^3`</t>;;
+<k>let</k> <d s=35>clay_blind_vpd3</d> = <m c=0>new_definition</m>
+ <t>`<d s=36>clay_blind_vpd3</d> (w:<a s=5>num</a> <a s=37>list</a>) (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) (x:<a s=6>real</a>^3) =
+    (<a s=38>lambda</a> <v>i</v>. <a s=29>ITLIST</a> <a s=17>clay_blind_pd3</a> w (\<v>y</v>. g <v>y</v><a s=34>$</a><v>i</v>) x):<a s=6>real</a>^3`</t>;;
 
 <c>(* Divergence-free vector field on R^3: div u0 = 0 everywhere.               *)</c>
 
-<k>let</k> <d s=37>clay_blind_div_free3</d> = <m c=0>new_definition</m>
- <t>`<d s=38>clay_blind_div_free3</d> (g:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>x</v>. <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>i</v>. <a s=16>clay_blind_pd3</a> <v>i</v> (\<v>y</v>. g <v>y</v><a s=33>$</a><v>i</v>) <v>x</v>) = <m c=2>&amp;</m>0`</t>;;
+<k>let</k> <d s=39>clay_blind_div_free3</d> = <m c=0>new_definition</m>
+ <t>`<d s=40>clay_blind_div_free3</d> (g:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>x</v>. <a s=41>sum</a> (1<a s=42>..</a>3) (\<v>i</v>. <a s=17>clay_blind_pd3</a> <v>i</v> (\<v>y</v>. g <v>y</v><a s=34>$</a><v>i</v>) <v>x</v>) = <m c=2>&amp;</m>0`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Partial derivatives of functions on R^3 x [0,oo).                         *)</c>
@@ -158,15 +158,15 @@
 <c>(* t &gt;= 0 is a limit point of [0,oo)).                                       *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=41>clay_blind_has_pd</d> = <m c=0>new_definition</m>
- <t>`<d s=42>clay_blind_has_pd</d> (k:num) (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (d:<a s=5>real</a>) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) &lt;=&gt;
+<k>let</k> <d s=43>clay_blind_has_pd</d> = <m c=0>new_definition</m>
+ <t>`<d s=44>clay_blind_has_pd</d> (k:<a s=5>num</a>) (h:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>) (d:<a s=6>real</a>) (x:<a s=6>real</a>^3) (t:<a s=6>real</a>) &lt;=&gt;
     if k = 0
-    then ((\<v>s</v>. h x <v>s</v>) <a s=11>has_real_derivative</a> d) (<a s=12>atreal</a> t <a s=43>within</a> {s | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> s})
+    then ((\<v>s</v>. h x <v>s</v>) <a s=12>has_real_derivative</a> d) (<a s=13>atreal</a> t <a s=45>within</a> {s | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> s})
     else <a s=4>clay_blind_has_pd3</a> k (\<v>y</v>. h <v>y</v> t) d x`</t>;;
 
-<k>let</k> <d s=44>clay_blind_pd</d> = <m c=0>new_definition</m>
- <t>`<d s=45>clay_blind_pd</d> (k:num) (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) =
-    @<v>d</v>. <a s=42>clay_blind_has_pd</a> k h <v>d</v> x t`</t>;;
+<k>let</k> <d s=46>clay_blind_pd</d> = <m c=0>new_definition</m>
+ <t>`<d s=47>clay_blind_pd</d> (k:<a s=5>num</a>) (h:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>) (x:<a s=6>real</a>^3) (t:<a s=6>real</a>) =
+    @<v>d</v>. <a s=44>clay_blind_has_pd</a> k h <v>d</v> x t`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* C-infinity on R^3 x [0,oo), as in (6) and (11). Along every finite        *)</c>
@@ -183,27 +183,27 @@
 <c>(* real^(3,1)finite_sum, i.e. R^3 x [0,oo).                                  *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=46>clay_blind_smooth</d> = <m c=0>new_definition</m>
- <t>`<d s=47>clay_blind_smooth</d> (h:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) &lt;=&gt;
-    <a s=19>!</a><v>w</v>. <a s=20>ALL</a> (\<v>k</v>. <v>k</v> <m c=3>&lt;=</m> 3) <v>w</v>
-        <a s=25>==&gt;</a> (\<v>z</v>. <a s=26>lift</a>(<a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> <v>w</v> h (<a s=48>fstcart</a> <v>z</v>) (<a s=49>drop</a>(<a s=50>sndcart</a> <v>z</v>))))
-              <a s=29>continuous_on</a> ((:<a s=5>real</a>^3) <a s=51>PCROSS</a> {<a s=26>lift</a> t | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> t}) <a s=24>/\</a>
-            (<a s=19>!</a><v>k</v> <v>x</v> <v>t</v>. <v>k</v> <m c=3>&lt;=</m> 3 <a s=24>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
-                     <a s=25>==&gt;</a> <a s=30>?</a><v>d</v>. <a s=42>clay_blind_has_pd</a> <v>k</v> (<a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> <v>w</v> h) <v>d</v> <v>x</v> <v>t</v>)`</t>;;
+<k>let</k> <d s=48>clay_blind_smooth</d> = <m c=0>new_definition</m>
+ <t>`<d s=49>clay_blind_smooth</d> (h:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>) &lt;=&gt;
+    <a s=20>!</a><v>w</v>. <a s=21>ALL</a> (\<v>k</v>. <v>k</v> <m c=3>&lt;=</m> 3) <v>w</v>
+        <a s=26>==&gt;</a> (\<v>z</v>. <a s=27>lift</a>(<a s=29>ITLIST</a> <a s=47>clay_blind_pd</a> <v>w</v> h (<a s=50>fstcart</a> <v>z</v>) (<a s=51>drop</a>(<a s=52>sndcart</a> <v>z</v>))))
+              <a s=30>continuous_on</a> ((:<a s=6>real</a>^3) <a s=53>PCROSS</a> {<a s=27>lift</a> t | <m c=2>&amp;</m>0 <m c=3>&lt;=</m> t}) <a s=25>/\</a>
+            (<a s=20>!</a><v>k</v> <v>x</v> <v>t</v>. <v>k</v> <m c=3>&lt;=</m> 3 <a s=25>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                     <a s=26>==&gt;</a> <a s=31>?</a><v>d</v>. <a s=44>clay_blind_has_pd</a> <v>k</v> (<a s=29>ITLIST</a> <a s=47>clay_blind_pd</a> <v>w</v> h) <v>d</v> <v>x</v> <v>t</v>)`</t>;;
 
 <c>(* A vector field on R^3 x [0,oo) is smooth when its three components are.  *)</c>
 
-<k>let</k> <d s=52>clay_blind_smooth_field</d> = <m c=0>new_definition</m>
- <t>`<d s=53>clay_blind_smooth_field</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=25>==&gt;</a> <a s=47>clay_blind_smooth</a> (\<v>x</v> <v>t</v>. u <v>x</v> <v>t</v><a s=33>$</a><v>i</v>)`</t>;;
+<k>let</k> <d s=54>clay_blind_smooth_field</d> = <m c=0>new_definition</m>
+ <t>`<d s=55>clay_blind_smooth_field</d> (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3 <a s=26>==&gt;</a> <a s=49>clay_blind_smooth</a> (\<v>x</v> <v>t</v>. u <v>x</v> <v>t</v><a s=34>$</a><v>i</v>)`</t>;;
 
 <c>(* The iterated derivative along w of a vector field on R^3 x [0,oo), taken  *)</c>
 <c>(* componentwise; with w = APPEND a (REPLICATE m 0) it is the vector         *)</c>
 <c>(* d_x^alpha d_t^m f(x,t) of (5) and (9).                                    *)</c>
 
-<k>let</k> <d s=54>clay_blind_vpd</d> = <m c=0>new_definition</m>
- <t>`<d s=55>clay_blind_vpd</d> (w:num list) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) (x:<a s=5>real</a>^3) (t:<a s=5>real</a>) =
-    (<a s=36>lambda</a> <v>i</v>. <a s=28>ITLIST</a> <a s=45>clay_blind_pd</a> w (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) x t):<a s=5>real</a>^3`</t>;;
+<k>let</k> <d s=56>clay_blind_vpd</d> = <m c=0>new_definition</m>
+ <t>`<d s=57>clay_blind_vpd</d> (w:<a s=5>num</a> <a s=37>list</a>) (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) (x:<a s=6>real</a>^3) (t:<a s=6>real</a>) =
+    (<a s=38>lambda</a> <v>i</v>. <a s=29>ITLIST</a> <a s=47>clay_blind_pd</a> w (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=34>$</a><v>i</v>) x t):<a s=6>real</a>^3`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The Navier-Stokes system with viscosity nu and force f, for the unknown   *)</c>
@@ -215,22 +215,22 @@
 <c>(* (3) u(x,0) = u0(x) for x in R^3.                                          *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=56>clay_blind_momentum</d> = <m c=0>new_definition</m>
- <t>`<d s=57>clay_blind_momentum</d> (nu:<a s=5>real</a>) (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3)
-                      (p:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>x</v> <v>t</v> <v>i</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=24>/\</a> 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
-            <a s=25>==&gt;</a> <a s=45>clay_blind_pd</a> 0 (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v> <m c=1>+</m>
-                <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>j</v>. u <v>x</v> <v>t</v><a s=33>$</a><v>j</v> <m c=4>*</m> <a s=45>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v>) =
-                nu <m c=4>*</m> <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>j</v>. <a s=45>clay_blind_pd</a> <v>j</v> (<a s=45>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>)) <v>x</v> <v>t</v>) <m c=5>-</m>
-                <a s=45>clay_blind_pd</a> <v>i</v> p <v>x</v> <v>t</v> <m c=1>+</m> f <v>x</v> <v>t</v><a s=33>$</a><v>i</v>`</t>;;
+<k>let</k> <d s=58>clay_blind_momentum</d> = <m c=0>new_definition</m>
+ <t>`<d s=59>clay_blind_momentum</d> (nu:<a s=6>real</a>) (f:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3)
+                      (p:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>) (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>x</v> <v>t</v> <v>i</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=25>/\</a> 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3
+            <a s=26>==&gt;</a> <a s=47>clay_blind_pd</a> 0 (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=34>$</a><v>i</v>) <v>x</v> <v>t</v> <m c=1>+</m>
+                <a s=41>sum</a> (1<a s=42>..</a>3) (\<v>j</v>. u <v>x</v> <v>t</v><a s=34>$</a><v>j</v> <m c=4>*</m> <a s=47>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=34>$</a><v>i</v>) <v>x</v> <v>t</v>) =
+                nu <m c=4>*</m> <a s=41>sum</a> (1<a s=42>..</a>3) (\<v>j</v>. <a s=47>clay_blind_pd</a> <v>j</v> (<a s=47>clay_blind_pd</a> <v>j</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=34>$</a><v>i</v>)) <v>x</v> <v>t</v>) <m c=5>-</m>
+                <a s=47>clay_blind_pd</a> <v>i</v> p <v>x</v> <v>t</v> <m c=1>+</m> f <v>x</v> <v>t</v><a s=34>$</a><v>i</v>`</t>;;
 
-<k>let</k> <d s=65>clay_blind_incompressible</d> = <m c=0>new_definition</m>
- <t>`<d s=66>clay_blind_incompressible</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=25>==&gt;</a> <a s=39>sum</a> (1<a s=40>..</a>3) (\<v>i</v>. <a s=45>clay_blind_pd</a> <v>i</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=33>$</a><v>i</v>) <v>x</v> <v>t</v>) = <m c=2>&amp;</m>0`</t>;;
+<k>let</k> <d s=67>clay_blind_incompressible</d> = <m c=0>new_definition</m>
+ <t>`<d s=68>clay_blind_incompressible</d> (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=26>==&gt;</a> <a s=41>sum</a> (1<a s=42>..</a>3) (\<v>i</v>. <a s=47>clay_blind_pd</a> <v>i</v> (\<v>y</v> <v>s</v>. u <v>y</v> <v>s</v><a s=34>$</a><v>i</v>) <v>x</v> <v>t</v>) = <m c=2>&amp;</m>0`</t>;;
 
-<k>let</k> <d s=67>clay_blind_initial_condition</d> = <m c=0>new_definition</m>
- <t>`<d s=68>clay_blind_initial_condition</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>x</v>. u <v>x</v> (<m c=2>&amp;</m>0) = u0 <v>x</v>`</t>;;
+<k>let</k> <d s=69>clay_blind_initial_condition</d> = <m c=0>new_definition</m>
+ <t>`<d s=70>clay_blind_initial_condition</d> (u0:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>x</v>. u <v>x</v> (<m c=2>&amp;</m>0) = u0 <v>x</v>`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* Conditions on the data in the R^3 case.                                   *)</c>
@@ -247,17 +247,17 @@
 <c>(* directions, applied first as in d_x^alpha d_t^m.                          *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=69>clay_blind_initial_decay</d> = <m c=0>new_definition</m>
- <t>`<d s=70>clay_blind_initial_decay</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>a</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
-           <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v>. <a s=71>norm</a>(<a s=35>clay_blind_vpd3</a> <v>a</v> u0 <v>x</v>) <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=71>norm</a> <v>x</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
+<k>let</k> <d s=71>clay_blind_initial_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=72>clay_blind_initial_decay</d> (u0:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>a</v> <v>kk</v>. <a s=21>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+           <a s=26>==&gt;</a> <a s=31>?</a><v>C</v>. <a s=20>!</a><v>x</v>. <a s=73>norm</a>(<a s=36>clay_blind_vpd3</a> <v>a</v> u0 <v>x</v>) <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=73>norm</a> <v>x</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
 
-<k>let</k> <d s=77>clay_blind_force_decay</d> = <m c=0>new_definition</m>
- <t>`<d s=78>clay_blind_force_decay</d> (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
-             <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
-                           <a s=25>==&gt;</a> <a s=71>norm</a>(<a s=55>clay_blind_vpd</a> (<a s=79>APPEND</a> <v>a</v> (<a s=80>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
-                               <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=71>norm</a> <v>x</v> <m c=1>+</m> <v>t</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
+<k>let</k> <d s=79>clay_blind_force_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=80>clay_blind_force_decay</d> (f:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=21>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+             <a s=26>==&gt;</a> <a s=31>?</a><v>C</v>. <a s=20>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                           <a s=26>==&gt;</a> <a s=73>norm</a>(<a s=57>clay_blind_vpd</a> (<a s=81>APPEND</a> <v>a</v> (<a s=82>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
+                               <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <a s=73>norm</a> <v>x</v> <m c=1>+</m> <v>t</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* (7) Bounded energy: there is a constant C with                            *)</c>
@@ -270,11 +270,11 @@
 <c>(* all t (it may depend on the solution).                                    *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=81>clay_blind_bounded_energy</d> = <m c=0>new_definition</m>
- <t>`<d s=82>clay_blind_bounded_energy</d> (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=30>?</a><v>C</v>. <a s=19>!</a><v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
-            <a s=25>==&gt;</a> (\<v>x</v>. <a s=26>lift</a>(<a s=71>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2)) <a s=83>absolutely_integrable_on</a> (:<a s=5>real</a>^3) <a s=24>/\</a>
-                <a s=49>drop</a>(<a s=84>integral</a> (:<a s=5>real</a>^3) (\<v>x</v>. <a s=26>lift</a>(<a s=71>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2))) <m c=8>&lt;</m> <v>C</v>`</t>;;
+<k>let</k> <d s=83>clay_blind_bounded_energy</d> = <m c=0>new_definition</m>
+ <t>`<d s=84>clay_blind_bounded_energy</d> (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=31>?</a><v>C</v>. <a s=20>!</a><v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+            <a s=26>==&gt;</a> (\<v>x</v>. <a s=27>lift</a>(<a s=73>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2)) <a s=85>absolutely_integrable_on</a> (:<a s=6>real</a>^3) <a s=25>/\</a>
+                <a s=51>drop</a>(<a s=86>integral</a> (:<a s=6>real</a>^3) (\<v>x</v>. <a s=27>lift</a>(<a s=73>norm</a>(u <v>x</v> <v>t</v>) <m c=7>pow</m> 2))) <m c=8>&lt;</m> <v>C</v>`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* The periodic setting, e_j = basis j the j-th unit vector of R^3.          *)</c>
@@ -290,23 +290,23 @@
 <c>(*     a sign correction of the weak formulation, does not affect (C), (D).) *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=88>clay_blind_periodic_data</d> = <m c=0>new_definition</m>
- <t>`<d s=89>clay_blind_periodic_data</d> (u0:<a s=5>real</a>^3-&gt;<a s=5>real</a>^3) (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>j</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=24>/\</a> <v>j</v> <m c=3>&lt;=</m> 3
-        <a s=25>==&gt;</a> (<a s=19>!</a><v>x</v>. u0(<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) = u0 <v>x</v>) <a s=24>/\</a>
-            (<a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=25>==&gt;</a> f (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> = f <v>x</v> <v>t</v>)`</t>;;
+<k>let</k> <d s=90>clay_blind_periodic_data</d> = <m c=0>new_definition</m>
+ <t>`<d s=91>clay_blind_periodic_data</d> (u0:<a s=6>real</a>^3-&gt;<a s=6>real</a>^3) (f:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>j</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=25>/\</a> <v>j</v> <m c=3>&lt;=</m> 3
+        <a s=26>==&gt;</a> (<a s=20>!</a><v>x</v>. u0(<v>x</v> <m c=1>+</m> <a s=11>basis</a> <v>j</v>) = u0 <v>x</v>) <a s=25>/\</a>
+            (<a s=20>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v> <a s=26>==&gt;</a> f (<v>x</v> <m c=1>+</m> <a s=11>basis</a> <v>j</v>) <v>t</v> = f <v>x</v> <v>t</v>)`</t>;;
 
-<k>let</k> <d s=90>clay_blind_force_time_decay</d> = <m c=0>new_definition</m>
- <t>`<d s=91>clay_blind_force_time_decay</d> (f:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=20>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=24>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
-             <a s=25>==&gt;</a> <a s=30>?</a><v>C</v>. <a s=19>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
-                           <a s=25>==&gt;</a> <a s=71>norm</a>(<a s=55>clay_blind_vpd</a> (<a s=79>APPEND</a> <v>a</v> (<a s=80>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
+<k>let</k> <d s=92>clay_blind_force_time_decay</d> = <m c=0>new_definition</m>
+ <t>`<d s=93>clay_blind_force_time_decay</d> (f:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>a</v> <v>m</v> <v>kk</v>. <a s=21>ALL</a> (\<v>i</v>. 1 <m c=3>&lt;=</m> <v>i</v> <a s=25>/\</a> <v>i</v> <m c=3>&lt;=</m> 3) <v>a</v>
+             <a s=26>==&gt;</a> <a s=31>?</a><v>C</v>. <a s=20>!</a><v>x</v> <v>t</v>. <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+                           <a s=26>==&gt;</a> <a s=73>norm</a>(<a s=57>clay_blind_vpd</a> (<a s=81>APPEND</a> <v>a</v> (<a s=82>REPLICATE</a> <v>m</v> 0)) f <v>x</v> <v>t</v>)
                                <m c=3>&lt;=</m> <v>C</v> <m c=6>/</m> ((<m c=2>&amp;</m>1 <m c=1>+</m> <m c=9>abs</m> <v>t</v>) <m c=7>pow</m> <v>kk</v>)`</t>;;
 
-<k>let</k> <d s=94>clay_blind_periodic_solution</d> = <m c=0>new_definition</m>
- <t>`<d s=95>clay_blind_periodic_solution</d> (p:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>) (u:<a s=5>real</a>^3-&gt;<a s=5>real</a>-&gt;<a s=5>real</a>^3) &lt;=&gt;
-    <a s=19>!</a><v>j</v> <v>x</v> <v>t</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=24>/\</a> <v>j</v> <m c=3>&lt;=</m> 3 <a s=24>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
-            <a s=25>==&gt;</a> u <v>x</v> <v>t</v> = u (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> <a s=24>/\</a> p (<v>x</v> <m c=1>+</m> <a s=10>basis</a> <v>j</v>) <v>t</v> = p <v>x</v> <v>t</v>`</t>;;
+<k>let</k> <d s=96>clay_blind_periodic_solution</d> = <m c=0>new_definition</m>
+ <t>`<d s=97>clay_blind_periodic_solution</d> (p:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>) (u:<a s=6>real</a>^3-&gt;<a s=6>real</a>-&gt;<a s=6>real</a>^3) &lt;=&gt;
+    <a s=20>!</a><v>j</v> <v>x</v> <v>t</v>. 1 <m c=3>&lt;=</m> <v>j</v> <a s=25>/\</a> <v>j</v> <m c=3>&lt;=</m> 3 <a s=25>/\</a> <m c=2>&amp;</m>0 <m c=3>&lt;=</m> <v>t</v>
+            <a s=26>==&gt;</a> u <v>x</v> <v>t</v> = u (<v>x</v> <m c=1>+</m> <a s=11>basis</a> <v>j</v>) <v>t</v> <a s=25>/\</a> p (<v>x</v> <m c=1>+</m> <a s=11>basis</a> <v>j</v>) <v>t</v> = p <v>x</v> <v>t</v>`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* (C) Breakdown of Navier-Stokes solutions on R^3. Take nu &gt; 0 and n = 3.   *)</c>
@@ -317,20 +317,20 @@
 <c>(* and the data may depend on nu.                                            *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=96>CLAY_BLIND_C</d> = <m c=0>new_definition</m>
- <t>`<d s=97>CLAY_BLIND_C</d> &lt;=&gt;
-    <a s=19>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
-         <a s=25>==&gt;</a> <a s=30>?</a><v>u0</v> <v>f</v>. <a s=32>clay_blind_smooth3_field</a> <v>u0</v> <a s=24>/\</a>
-                    <a s=38>clay_blind_div_free3</a> <v>u0</v> <a s=24>/\</a>
-                    <a s=53>clay_blind_smooth_field</a> <v>f</v> <a s=24>/\</a>
-                    <a s=70>clay_blind_initial_decay</a> <v>u0</v> <a s=24>/\</a>
-                    <a s=78>clay_blind_force_decay</a> <v>f</v> <a s=24>/\</a>
-                    <a s=98>~</a>(<a s=30>?</a><v>p</v> <v>u</v>. <a s=57>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=24>/\</a>
-                            <a s=66>clay_blind_incompressible</a> <v>u</v> <a s=24>/\</a>
-                            <a s=68>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=24>/\</a>
-                            <a s=47>clay_blind_smooth</a> <v>p</v> <a s=24>/\</a>
-                            <a s=53>clay_blind_smooth_field</a> <v>u</v> <a s=24>/\</a>
-                            <a s=82>clay_blind_bounded_energy</a> <v>u</v>)`</t>;;
+<k>let</k> <d s=98>CLAY_BLIND_C</d> = <m c=0>new_definition</m>
+ <t>`<d s=99>CLAY_BLIND_C</d> &lt;=&gt;
+    <a s=20>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
+         <a s=26>==&gt;</a> <a s=31>?</a><v>u0</v> <v>f</v>. <a s=33>clay_blind_smooth3_field</a> <v>u0</v> <a s=25>/\</a>
+                    <a s=40>clay_blind_div_free3</a> <v>u0</v> <a s=25>/\</a>
+                    <a s=55>clay_blind_smooth_field</a> <v>f</v> <a s=25>/\</a>
+                    <a s=72>clay_blind_initial_decay</a> <v>u0</v> <a s=25>/\</a>
+                    <a s=80>clay_blind_force_decay</a> <v>f</v> <a s=25>/\</a>
+                    <a s=100>~</a>(<a s=31>?</a><v>p</v> <v>u</v>. <a s=59>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=25>/\</a>
+                            <a s=68>clay_blind_incompressible</a> <v>u</v> <a s=25>/\</a>
+                            <a s=70>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=25>/\</a>
+                            <a s=49>clay_blind_smooth</a> <v>p</v> <a s=25>/\</a>
+                            <a s=55>clay_blind_smooth_field</a> <v>u</v> <a s=25>/\</a>
+                            <a s=84>clay_blind_bounded_energy</a> <v>u</v>)`</t>;;
 
 <c>(* ------------------------------------------------------------------------- *)</c>
 <c>(* (D) Breakdown of Navier-Stokes solutions on R^3/Z^3. Take nu &gt; 0 and      *)</c>
@@ -341,24 +341,24 @@
 <c>(* smoothness of p and u, as in (6).                                         *)</c>
 <c>(* ------------------------------------------------------------------------- *)</c>
 
-<k>let</k> <d s=99>CLAY_BLIND_D</d> = <m c=0>new_definition</m>
- <t>`<d s=100>CLAY_BLIND_D</d> &lt;=&gt;
-    <a s=19>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
-         <a s=25>==&gt;</a> <a s=30>?</a><v>u0</v> <v>f</v>. <a s=32>clay_blind_smooth3_field</a> <v>u0</v> <a s=24>/\</a>
-                    <a s=38>clay_blind_div_free3</a> <v>u0</v> <a s=24>/\</a>
-                    <a s=53>clay_blind_smooth_field</a> <v>f</v> <a s=24>/\</a>
-                    <a s=89>clay_blind_periodic_data</a> <v>u0</v> <v>f</v> <a s=24>/\</a>
-                    <a s=91>clay_blind_force_time_decay</a> <v>f</v> <a s=24>/\</a>
-                    <a s=98>~</a>(<a s=30>?</a><v>p</v> <v>u</v>. <a s=57>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=24>/\</a>
-                            <a s=66>clay_blind_incompressible</a> <v>u</v> <a s=24>/\</a>
-                            <a s=68>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=24>/\</a>
-                            <a s=95>clay_blind_periodic_solution</a> <v>p</v> <v>u</v> <a s=24>/\</a>
-                            <a s=47>clay_blind_smooth</a> <v>p</v> <a s=24>/\</a>
-                            <a s=53>clay_blind_smooth_field</a> <v>u</v>)`</t>;;
+<k>let</k> <d s=101>CLAY_BLIND_D</d> = <m c=0>new_definition</m>
+ <t>`<d s=102>CLAY_BLIND_D</d> &lt;=&gt;
+    <a s=20>!</a><v>nu</v>. <m c=2>&amp;</m>0 <m c=8>&lt;</m> <v>nu</v>
+         <a s=26>==&gt;</a> <a s=31>?</a><v>u0</v> <v>f</v>. <a s=33>clay_blind_smooth3_field</a> <v>u0</v> <a s=25>/\</a>
+                    <a s=40>clay_blind_div_free3</a> <v>u0</v> <a s=25>/\</a>
+                    <a s=55>clay_blind_smooth_field</a> <v>f</v> <a s=25>/\</a>
+                    <a s=91>clay_blind_periodic_data</a> <v>u0</v> <v>f</v> <a s=25>/\</a>
+                    <a s=93>clay_blind_force_time_decay</a> <v>f</v> <a s=25>/\</a>
+                    <a s=100>~</a>(<a s=31>?</a><v>p</v> <v>u</v>. <a s=59>clay_blind_momentum</a> <v>nu</v> <v>f</v> <v>p</v> <v>u</v> <a s=25>/\</a>
+                            <a s=68>clay_blind_incompressible</a> <v>u</v> <a s=25>/\</a>
+                            <a s=70>clay_blind_initial_condition</a> <v>u0</v> <v>u</v> <a s=25>/\</a>
+                            <a s=97>clay_blind_periodic_solution</a> <v>p</v> <v>u</v> <a s=25>/\</a>
+                            <a s=49>clay_blind_smooth</a> <v>p</v> <a s=25>/\</a>
+                            <a s=55>clay_blind_smooth_field</a> <v>u</v>)`</t>;;
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[261,"../../hol-light/preterm.ml.html"],[1,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[266,"../../hol-light/realax.ml.html"],[221,"../../hol-light/bool.ml.html"],[250,"../../hol-light/lists.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[276,"../../hol-light/trivia.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[226,"../../hol-light/cart.ml.html"],[248,"../../hol-light/iterate.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"]];window.HOLDOC_SYMBOLS=[[0,27,2],[1,41,0],[2,575,19],[3,150,27],[1,42,22],[4,1556,379],[5,105,570],[6,49,270],[7,2659,1253],[7,80,1240],[7,1837,1246],[8,2810,1420],[8,1391,1416],[5,87,568],[9,397,242],[1,45,1],[1,46,23],[1,57,2],[1,58,24],[10,244,70],[11,66,159],[5,75,564],[6,274,273],[12,44795,2797],[10,98,68],[10,159,69],[7,3807,1269],[13,19,17],[11,74,161],[14,6521,2543],[10,326,71],[1,66,3],[1,67,25],[15,116,107],[1,74,4],[1,75,26],[15,127,108],[1,80,5],[1,81,27],[16,2070,351],[16,19,341],[1,98,6],[1,99,28],[12,10781,2710],[1,104,7],[1,105,29],[1,123,8],[1,124,30],[15,185,110],[7,3810,1270],[15,188,111],[15,551,113],[1,133,9],[1,134,31],[1,141,10],[1,142,32],[1,155,11],[1,156,33],[5,130,572],[6,146,271],[4,54,373],[5,122,571],[9,1764,255],[6,842,281],[7,2662,1254],[1,164,12],[1,165,34],[1,168,13],[1,169,35],[1,187,14],[1,188,36],[7,411,1243],[9,1783,261],[4,62,375],[5,173,577],[9,1779,260],[4,65,376],[1,192,15],[1,193,37],[11,35,151],[11,58,157],[1,210,16],[1,211,38],[17,9573,939],[17,1717,932],[5,78,565],[9,1767,256],[6,278,274],[1,230,17],[1,231,39],[1,236,18],[1,237,40],[5,142,573],[9,1776,259],[1,243,19],[1,244,41],[1,257,20],[1,258,42],[10,429,74],[1,281,21],[1,282,43]];window.HOLDOC_SETS=[[2,3],[6,7,8],[13,14],[21,22,23],[58,59,60],[61,62,63,64],[72,73],[74,75,76],[85,86,87],[92,93]];</script>
+<script>window.HOLDOC_FILES=[[261,"../../hol-light/preterm.ml.html"],[1,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[258,"../../hol-light/nums.ml.html"],[266,"../../hol-light/realax.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[214,"../../hol-light/Multivariate/realanalysis.ml.html"],[221,"../../hol-light/bool.ml.html"],[250,"../../hol-light/lists.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[276,"../../hol-light/trivia.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[226,"../../hol-light/cart.ml.html"],[244,"../../hol-light/ind_types.ml.html"],[248,"../../hol-light/iterate.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[206,"../../hol-light/Multivariate/integration.ml.html"]];window.HOLDOC_SYMBOLS=[[0,27,2],[1,41,0],[2,575,19],[3,150,27],[1,42,22],[4,62,38],[5,1694,266],[6,105,570],[7,49,270],[8,2659,1253],[8,80,1240],[8,1837,1246],[9,2810,1420],[9,1391,1416],[6,87,568],[5,397,242],[1,45,1],[1,46,23],[1,57,2],[1,58,24],[10,244,70],[11,66,159],[6,75,564],[7,274,273],[12,44795,2797],[10,98,68],[10,159,69],[8,3807,1269],[13,19,17],[11,74,161],[14,6521,2543],[10,326,71],[1,66,3],[1,67,25],[15,116,107],[1,74,4],[1,75,26],[16,976,92],[15,127,108],[1,80,5],[1,81,27],[17,2070,351],[17,19,341],[1,98,6],[1,99,28],[12,10781,2710],[1,104,7],[1,105,29],[1,123,8],[1,124,30],[15,185,110],[8,3810,1270],[15,188,111],[15,551,113],[1,133,9],[1,134,31],[1,141,10],[1,142,32],[1,155,11],[1,156,33],[6,130,572],[7,146,271],[18,54,373],[6,122,571],[5,1764,255],[7,842,281],[8,2662,1254],[1,164,12],[1,165,34],[1,168,13],[1,169,35],[1,187,14],[1,188,36],[8,411,1243],[5,1783,261],[18,62,375],[6,173,577],[5,1779,260],[18,65,376],[1,192,15],[1,193,37],[11,35,151],[11,58,157],[1,210,16],[1,211,38],[19,9573,939],[19,1717,932],[6,78,565],[5,1767,256],[7,278,274],[1,230,17],[1,231,39],[1,236,18],[1,237,40],[6,142,573],[5,1776,259],[1,243,19],[1,244,41],[1,257,20],[1,258,42],[10,429,74],[1,281,21],[1,282,43]];window.HOLDOC_SETS=[[2,3],[7,8,9],[14,15],[22,23,24],[60,61,62],[63,64,65,66],[74,75],[76,77,78],[87,88,89],[94,95]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

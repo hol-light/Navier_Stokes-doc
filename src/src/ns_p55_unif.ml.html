@@ -34,20 +34,20 @@
 <a s=2>type_invention_error</a> := <k>true</k>;;
 
 <k>let</k> <d s=3>ns_p55l52_unif</d> = <m c=0>new_definition</m>
- <t>`<d s=6>ns_p55l52_unif</d> a (Fi:num-&gt;<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) (Ui:num-&gt;<a s=7>real</a>^2-&gt;<a s=7>real</a>^1) &lt;=&gt;
-    <a s=8>!</a><v>n</v>. 1 <m c=1>&lt;=</m> <v>n</v>
-        <a s=12>==&gt;</a> (<a s=13>?</a><v>d</v>. <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>d</v> <a s=19>/\</a>
-                 <a s=20>smooth_map_on</a> {w:<a s=7>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=23>$</a>1 <a s=19>/\</a> w<a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(w<a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Fi <v>n</v>) <a s=19>/\</a>
-                 <a s=20>smooth_map_on</a> {w:<a s=7>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=23>$</a>1 <a s=19>/\</a> w<a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(w<a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Ui <v>n</v>)) <a s=19>/\</a>
-            (<a s=8>!</a><v>l</v>. <a s=29>ALL</a> (\<v>i</v>. 1 <m c=1>&lt;=</m> <v>i</v> <a s=19>/\</a> <v>i</v> <m c=1>&lt;=</m> 2) <v>l</v>
-                 <a s=12>==&gt;</a> <a s=13>?</a><v>M</v>. <a s=8>!</a><v>w</v>. <m c=2>&amp;</m>0 <m c=1>&lt;=</m> <v>w</v><a s=23>$</a>1 <a s=19>/\</a> <v>w</v><a s=23>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=19>/\</a> <m c=6>abs</m>(<v>w</v><a s=23>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1
-                             <a s=12>==&gt;</a> <a s=30>norm</a>(<a s=31>iterated_partial</a> <v>l</v> (Fi <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v> <a s=19>/\</a>
-                                 <a s=30>norm</a>(<a s=31>iterated_partial</a> <v>l</v> (Ui <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v>)`</t>;;
+ <t>`<d s=6>ns_p55l52_unif</d> a (Fi:<a s=7>num</a>-&gt;<a s=8>real</a>^2-&gt;<a s=8>real</a>^<a s=9>1</a>) (Ui:<a s=7>num</a>-&gt;<a s=8>real</a>^2-&gt;<a s=8>real</a>^<a s=9>1</a>) &lt;=&gt;
+    <a s=10>!</a><v>n</v>. 1 <m c=1>&lt;=</m> <v>n</v>
+        <a s=14>==&gt;</a> (<a s=15>?</a><v>d</v>. <m c=2>&amp;</m>0 <m c=3>&lt;</m> <v>d</v> <a s=21>/\</a>
+                 <a s=22>smooth_map_on</a> {w:<a s=8>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=25>$</a>1 <a s=21>/\</a> w<a s=25>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=21>/\</a> <m c=6>abs</m>(w<a s=25>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Fi <v>n</v>) <a s=21>/\</a>
+                 <a s=22>smooth_map_on</a> {w:<a s=8>real</a>^2 | <m c=4>--</m><v>d</v> <m c=3>&lt;</m> w<a s=25>$</a>1 <a s=21>/\</a> w<a s=25>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=21>/\</a> <m c=6>abs</m>(w<a s=25>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1} (Ui <v>n</v>)) <a s=21>/\</a>
+            (<a s=10>!</a><v>l</v>. <a s=31>ALL</a> (\<v>i</v>. 1 <m c=1>&lt;=</m> <v>i</v> <a s=21>/\</a> <v>i</v> <m c=1>&lt;=</m> 2) <v>l</v>
+                 <a s=14>==&gt;</a> <a s=15>?</a><v>M</v>. <a s=10>!</a><v>w</v>. <m c=2>&amp;</m>0 <m c=1>&lt;=</m> <v>w</v><a s=25>$</a>1 <a s=21>/\</a> <v>w</v><a s=25>$</a>1 <m c=3>&lt;</m> a <m c=5>pow</m> 2 <a s=21>/\</a> <m c=6>abs</m>(<v>w</v><a s=25>$</a>2) <m c=3>&lt;</m> <m c=2>&amp;</m>1
+                             <a s=14>==&gt;</a> <a s=32>norm</a>(<a s=33>iterated_partial</a> <v>l</v> (Fi <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v> <a s=21>/\</a>
+                                 <a s=32>norm</a>(<a s=33>iterated_partial</a> <v>l</v> (Ui <v>n</v>) <v>w</v>) <m c=1>&lt;=</m> <v>M</v>)`</t>;;
 
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[41,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[120,"ns_smooth.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[226,"../../hol-light/cart.ml.html"],[250,"../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,15,0],[4,575,19],[5,150,27],[3,16,1],[6,1556,379],[7,244,70],[8,75,564],[9,274,273],[10,44795,2797],[7,159,69],[7,326,71],[8,87,568],[1,397,242],[8,78,565],[1,1767,256],[9,278,274],[7,98,68],[11,897,113],[8,95,569],[12,2656,1252],[13,116,107],[8,173,577],[1,1779,260],[6,65,376],[8,142,573],[1,1776,259],[14,66,159],[12,411,1243],[11,2059,116]];window.HOLDOC_SETS=[[4,5],[9,10,11],[14,15],[16,17,18],[21,22],[24,25,26],[27,28]];</script>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[41,""],[230,"../../hol-light/drule.ml.html"],[259,"../../hol-light/pair.ml.html"],[258,"../../hol-light/nums.ml.html"],[276,"../../hol-light/trivia.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[120,"ns_smooth.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[226,"../../hol-light/cart.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[250,"../../hol-light/lists.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,15,0],[4,575,19],[5,150,27],[3,16,1],[6,62,38],[1,1694,266],[7,55,20],[8,244,70],[9,75,564],[10,274,273],[11,44795,2797],[8,159,69],[8,326,71],[9,87,568],[1,397,242],[9,78,565],[1,1767,256],[10,278,274],[8,98,68],[12,897,113],[9,95,569],[13,2656,1252],[14,116,107],[9,173,577],[1,1779,260],[15,65,376],[9,142,573],[1,1776,259],[16,66,159],[13,411,1243],[12,2059,116]];window.HOLDOC_SETS=[[4,5],[11,12,13],[16,17],[18,19,20],[23,24],[26,27,28],[29,30]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

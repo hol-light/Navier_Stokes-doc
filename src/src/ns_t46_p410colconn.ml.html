@@ -60,73 +60,73 @@
     <a s=47>UNDISCH_TAC</a> <t>`<m c=0>&amp;</m>0 <m c=1>&lt;</m> Lam`</t> <a s=25>THEN</a> <a s=48>CONV_TAC</a> <a s=49>REAL_FIELD</a>]);;
 
 <k>let</k> <d s=50>NS_T46P410B_COLLAR_CONN</d> = <a s=4>prove</a>
- (<t>`<a s=5>!</a><v>h</v> (<v>Pi0</v>:<a s=51>real</a>-&gt;<a s=51>real</a>) <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> (<v>Cf</v>:num list-&gt;<a s=51>real</a>) (<v>Phi</v>:<a s=51>real</a>^2-&gt;<a s=51>real</a>^1) (<v>u</v>:<a s=51>real</a>^2-&gt;<a s=51>real</a>^1)
+ (<t>`<a s=5>!</a><v>h</v> (<v>Pi0</v>:<a s=51>real</a>-&gt;<a s=51>real</a>) <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> (<v>Cf</v>:<a s=52>num</a> <a s=53>list</a>-&gt;<a s=51>real</a>) (<v>Phi</v>:<a s=51>real</a>^2-&gt;<a s=51>real</a>^<a s=54>1</a>) (<v>u</v>:<a s=51>real</a>^2-&gt;<a s=51>real</a>^<a s=54>1</a>)
     <v>t1</v> <v>k0</v> <v>tau</v> <v>K</v> (<v>Zs</v>:<a s=51>real</a>-&gt;<a s=51>real</a>) <v>Xan</v>.
      <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>h</v> <a s=14>/\</a> <v>h</v> <m c=1>&lt;</m> <m c=0>&amp;</m>1 <m c=4>/</m> <m c=0>&amp;</m>100 <a s=14>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>sg</v> <a s=14>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>Lam</v> <a s=14>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>C</v> <a s=14>/\</a>
-     (<a s=52>?</a><v>O</v>. <a s=53>open</a> <v>O</v> <a s=14>/\</a> (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <a s=56>lift</a> <v>eta</v> <a s=57>IN</a> <v>O</v>) <a s=14>/\</a> <a s=58>smooth_map_on</a> <v>O</v> (<a s=56>lift</a> <a s=59>o</a> <v>Pi0</v> <a s=59>o</a> <a s=60>drop</a>)) <a s=14>/\</a>
-     (<a s=52>?</a><v>Om</v> <v>G</v>. <a s=53>open</a> <v>Om</v> <a s=14>/\</a> (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <a s=61>Cx</a> <v>eta</v> <a s=57>IN</a> <v>Om</v>) <a s=14>/\</a> <v>G</v> <a s=62>holomorphic_on</a> <v>Om</v> <a s=14>/\</a>
-             (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <v>G</v>(<a s=61>Cx</a> <v>eta</v>) = <a s=61>Cx</a>(<v>Pi0</v> <v>eta</v>))) <a s=14>/\</a>
-     <a s=63>p410_natprof</a> <v>h</v> <v>Pi0</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Cf</v> <v>Phi</v> <v>u</v> <a s=14>/\</a>
+     (<a s=55>?</a><v>O</v>. <a s=56>open</a> <v>O</v> <a s=14>/\</a> (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <a s=59>lift</a> <v>eta</v> <a s=60>IN</a> <v>O</v>) <a s=14>/\</a> <a s=61>smooth_map_on</a> <v>O</v> (<a s=59>lift</a> <a s=62>o</a> <v>Pi0</v> <a s=62>o</a> <a s=63>drop</a>)) <a s=14>/\</a>
+     (<a s=55>?</a><v>Om</v> <v>G</v>. <a s=56>open</a> <v>Om</v> <a s=14>/\</a> (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <a s=64>Cx</a> <v>eta</v> <a s=60>IN</a> <v>Om</v>) <a s=14>/\</a> <v>G</v> <a s=65>holomorphic_on</a> <v>Om</v> <a s=14>/\</a>
+             (<a s=5>!</a><v>eta</v>. <m c=5>abs</m> <v>eta</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=19>==&gt;</a> <v>G</v>(<a s=64>Cx</a> <v>eta</v>) = <a s=64>Cx</a>(<v>Pi0</v> <v>eta</v>))) <a s=14>/\</a>
+     <a s=66>p410_natprof</a> <v>h</v> <v>Pi0</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Cf</v> <v>Phi</v> <v>u</v> <a s=14>/\</a>
      <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>t1</v> <a s=14>/\</a> <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>tau</v> <a s=14>/\</a> <m c=0>&amp;</m>0 <m c=3>&lt;=</m> <v>k0</v> <a s=14>/\</a> <v>k0</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>1 <a s=14>/\</a> <m c=0>&amp;</m>1 <m c=1>&lt;</m> <m c=0>&amp;</m>3 <m c=2>*</m> <v>Lam</v> <a s=14>/\</a> <v>t1</v> <m c=3>&lt;=</m> <a s=18>log</a>(<m c=0>&amp;</m>3 <m c=2>*</m> <v>Lam</v>) <a s=14>/\</a>
      <m c=0>&amp;</m>0 <m c=1>&lt;</m> <v>Xan</v> <a s=14>/\</a> <v>Xan</v> <m c=1>&lt;</m> <m c=0>&amp;</m>4 <m c=4>/</m> <v>Lam</v> <m c=2>*</m> <a s=22>exp</a> <v>t1</v> <a s=14>/\</a> <v>Lam</v> <m c=2>*</m> <v>Xan</v> <m c=3>&lt;=</m> <m c=0>&amp;</m>41 <m c=4>/</m> <m c=0>&amp;</m>10
-     <a s=19>==&gt;</a> <a s=64>ns_p55_uniform_collar</a> <v>h</v> <v>Xan</v>
-           (<a s=65>p410b_cF</a> <v>t1</v> <v>k0</v> <v>Lam</v> (<a s=66>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>))
-           (<a s=67>p410b_cU</a> <v>t1</v> <v>k0</v> <v>tau</v> <v>Lam</v> <v>K</v> <v>Zs</v> (<a s=66>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>) (<a s=68>p410_natU</a> <v>j0</v> <v>Lam</v> <v>u</v>))
-           (<a s=69>p410_press</a> <v>Pi0</v> (<a s=65>p410b_cF</a> <v>t1</v> <v>k0</v> <v>Lam</v> (<a s=66>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>)))`</t>,
-  <a s=23>REPEAT</a> <a s=24>GEN_TAC</a> <a s=25>THEN</a> <a s=70>DISCH_THEN</a>(<k>fun</k> th -&gt; <a s=71>MAP_EVERY</a> <a s=28>ASSUME_TAC</a> (<a s=72>CONJUNCTS</a> <a href="#L55">th</a>)) <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=74>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`k0:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>] <a s=75>NS_T46P410B_PSI_PROPS</a>) <a s=25>THEN</a>
+     <a s=19>==&gt;</a> <a s=67>ns_p55_uniform_collar</a> <v>h</v> <v>Xan</v>
+           (<a s=68>p410b_cF</a> <v>t1</v> <v>k0</v> <v>Lam</v> (<a s=69>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>))
+           (<a s=70>p410b_cU</a> <v>t1</v> <v>k0</v> <v>tau</v> <v>Lam</v> <v>K</v> <v>Zs</v> (<a s=69>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>) (<a s=71>p410_natU</a> <v>j0</v> <v>Lam</v> <v>u</v>))
+           (<a s=72>p410_press</a> <v>Pi0</v> (<a s=68>p410b_cF</a> <v>t1</v> <v>k0</v> <v>Lam</v> (<a s=69>p410_natF</a> <v>h</v> <v>j0</v> <v>sg</v> <v>Lam</v> <v>C</v> <v>Phi</v>)))`</t>,
+  <a s=23>REPEAT</a> <a s=24>GEN_TAC</a> <a s=25>THEN</a> <a s=73>DISCH_THEN</a>(<k>fun</k> th -&gt; <a s=74>MAP_EVERY</a> <a s=28>ASSUME_TAC</a> (<a s=75>CONJUNCTS</a> <a href="#L55">th</a>)) <a s=25>THEN</a>
+  <a s=76>MP_TAC</a>(<a s=77>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`k0:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>] <a s=78>NS_T46P410B_PSI_PROPS</a>) <a s=25>THEN</a>
   <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=26>STRIP_TAC</a> <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=74>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>] <a s=3>NS_T46P410CC_END</a>) <a s=25>THEN</a>
+  <a s=76>MP_TAC</a>(<a s=77>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>] <a s=3>NS_T46P410CC_END</a>) <a s=25>THEN</a>
   <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=26>STRIP_TAC</a> <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=74>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`k0:<a s=51>real</a>`</t>; <t>`tau:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>; <t>`K:<a s=51>real</a>`</t>; <t>`Zs:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>;
-                <t>`<a s=66>p410_natF</a> h j0 sg Lam C Phi`</t>; <t>`<a s=68>p410_natU</a> j0 Lam u`</t>] <a s=76>NS_T46P410B_CONS_AGREE</a>) <a s=25>THEN</a>
+  <a s=76>MP_TAC</a>(<a s=77>SPECL</a> [<t>`t1:<a s=51>real</a>`</t>; <t>`k0:<a s=51>real</a>`</t>; <t>`tau:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>; <t>`K:<a s=51>real</a>`</t>; <t>`Zs:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>;
+                <t>`<a s=69>p410_natF</a> h j0 sg Lam C Phi`</t>; <t>`<a s=71>p410_natU</a> j0 Lam u`</t>] <a s=79>NS_T46P410B_CONS_AGREE</a>) <a s=25>THEN</a>
   <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a>
-  <a s=70>DISCH_THEN</a>(<a s=77>CONJUNCTS_THEN2</a> (<a s=78>LABEL_TAC</a> <g>"agF"</g>) (<a s=77>CONJUNCTS_THEN2</a> (<a s=78>LABEL_TAC</a> <g>"agU"</g>) (<a s=79>K</a> <a s=31>ALL_TAC</a>))) <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=80>ISPECL</a> [<t>`h:<a s=51>real</a>`</t>; <t>`Pi0:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>; <t>`j0:<a s=51>real</a>`</t>; <t>`sg:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>; <t>`C:<a s=51>real</a>`</t>;
-                 <t>`Cf:num list-&gt;<a s=51>real</a>`</t>; <t>`Phi:<a s=51>real</a>^2-&gt;<a s=51>real</a>^1`</t>; <t>`u:<a s=51>real</a>^2-&gt;<a s=51>real</a>^1`</t>;
-                 <t>`<a s=81>p410b_psi</a> t1 k0 Lam`</t>; <t>`Xan:<a s=51>real</a>`</t>] <a s=82>NS_T46P410B_COLLAR_REP</a>) <a s=25>THEN</a>
-  <a s=83>ANTS_TAC</a> <a s=29>THENL</a>
-   [<a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=84>X_GEN_TAC</a> <t>`X:<a s=51>real</a>`</t> <a s=25>THEN</a> <a s=26>STRIP_TAC</a> <a s=25>THEN</a>
-    <a s=27>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=3>&lt;=</m> <a s=81>p410b_psi</a> t1 k0 Lam X <a s=14>/\</a> <a s=81>p410b_psi</a> t1 k0 Lam X <m c=3>&lt;=</m> X`</t>
-    <a s=85>STRIP_ASSUME_TAC</a> <a s=29>THENL</a> [<a s=86>ASM_SIMP_TAC</a>[]; <a s=31>ALL_TAC</a>] <a s=25>THEN</a>
+  <a s=73>DISCH_THEN</a>(<a s=80>CONJUNCTS_THEN2</a> (<a s=81>LABEL_TAC</a> <g>"agF"</g>) (<a s=80>CONJUNCTS_THEN2</a> (<a s=81>LABEL_TAC</a> <g>"agU"</g>) (<a s=82>K</a> <a s=31>ALL_TAC</a>))) <a s=25>THEN</a>
+  <a s=76>MP_TAC</a>(<a s=83>ISPECL</a> [<t>`h:<a s=51>real</a>`</t>; <t>`Pi0:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>; <t>`j0:<a s=51>real</a>`</t>; <t>`sg:<a s=51>real</a>`</t>; <t>`Lam:<a s=51>real</a>`</t>; <t>`C:<a s=51>real</a>`</t>;
+                 <t>`Cf:<a s=52>num</a> <a s=53>list</a>-&gt;<a s=51>real</a>`</t>; <t>`Phi:<a s=51>real</a>^2-&gt;<a s=51>real</a>^<a s=54>1</a>`</t>; <t>`u:<a s=51>real</a>^2-&gt;<a s=51>real</a>^<a s=54>1</a>`</t>;
+                 <t>`<a s=84>p410b_psi</a> t1 k0 Lam`</t>; <t>`Xan:<a s=51>real</a>`</t>] <a s=85>NS_T46P410B_COLLAR_REP</a>) <a s=25>THEN</a>
+  <a s=86>ANTS_TAC</a> <a s=29>THENL</a>
+   [<a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=87>X_GEN_TAC</a> <t>`X:<a s=51>real</a>`</t> <a s=25>THEN</a> <a s=26>STRIP_TAC</a> <a s=25>THEN</a>
+    <a s=27>SUBGOAL_THEN</a> <t>`<m c=0>&amp;</m>0 <m c=3>&lt;=</m> <a s=84>p410b_psi</a> t1 k0 Lam X <a s=14>/\</a> <a s=84>p410b_psi</a> t1 k0 Lam X <m c=3>&lt;=</m> X`</t>
+    <a s=88>STRIP_ASSUME_TAC</a> <a s=29>THENL</a> [<a s=89>ASM_SIMP_TAC</a>[]; <a s=31>ALL_TAC</a>] <a s=25>THEN</a>
     <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=38>TRANS_TAC</a> <a s=39>REAL_LE_TRANS</a> <t>`Lam <m c=2>*</m> Xan`</t> <a s=25>THEN</a>
     <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a> <a s=33>MATCH_MP_TAC</a> <a s=40>REAL_LE_LMUL</a> <a s=25>THEN</a> <a s=30>ASM_REAL_ARITH_TAC</a>;
-    <a s=87>DISCH_TAC</a>] <a s=25>THEN</a>
-  <a s=33>MATCH_MP_TAC</a> <a s=88>NS_T46P410_COLLAR_TRANSFER</a> <a s=25>THEN</a>
-  <a s=71>MAP_EVERY</a> <a s=89>EXISTS_TAC</a>
-   [<t>`\<v>w</v>:<a s=51>real</a>^2. <a s=66>p410_natF</a> h j0 sg Lam C Phi (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])`</t>;
-    <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=68>p410_natU</a> j0 Lam u (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])`</t>;
-    <t>`<a s=69>p410_press</a> Pi0
-       (\<v>w</v>:<a s=51>real</a>^2. <a s=66>p410_natF</a> h j0 sg Lam C Phi (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2]))`</t>;
+    <a s=90>DISCH_TAC</a>] <a s=25>THEN</a>
+  <a s=33>MATCH_MP_TAC</a> <a s=91>NS_T46P410_COLLAR_TRANSFER</a> <a s=25>THEN</a>
+  <a s=74>MAP_EVERY</a> <a s=92>EXISTS_TAC</a>
+   [<t>`\<v>w</v>:<a s=51>real</a>^2. <a s=69>p410_natF</a> h j0 sg Lam C Phi (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])`</t>;
+    <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=71>p410_natU</a> j0 Lam u (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])`</t>;
+    <t>`<a s=72>p410_press</a> Pi0
+       (\<v>w</v>:<a s=51>real</a>^2. <a s=69>p410_natF</a> h j0 sg Lam C Phi (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2]))`</t>;
     <t>`<m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1`</t>] <a s=25>THEN</a>
   <a s=41>ASM_REWRITE_TAC</a>[] <a s=25>THEN</a>
   <a s=27>SUBGOAL_THEN</a>
-   <t>`<a s=5>!</a><v>w</v>:<a s=51>real</a>^2. <v>w</v><a s=91>$</a>1 <m c=1>&lt;</m> <m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1
-               <a s=19>==&gt;</a> <a s=65>p410b_cF</a> t1 k0 Lam (<a s=66>p410_natF</a> h j0 sg Lam C Phi) <v>w</v> =
-                   (\<v>w</v>:<a s=51>real</a>^2. <a s=66>p410_natF</a> h j0 sg Lam C Phi
-                                 (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])) <v>w</v> <a s=14>/\</a>
-                   <a s=67>p410b_cU</a> t1 k0 tau Lam K Zs (<a s=66>p410_natF</a> h j0 sg Lam C Phi) (<a s=68>p410_natU</a> j0 Lam u) <v>w</v> =
-                   (\<v>w</v>:<a s=51>real</a>^2. <a s=68>p410_natU</a> j0 Lam u (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])) <v>w</v>`</t>
+   <t>`<a s=5>!</a><v>w</v>:<a s=51>real</a>^2. <v>w</v><a s=94>$</a>1 <m c=1>&lt;</m> <m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1
+               <a s=19>==&gt;</a> <a s=68>p410b_cF</a> t1 k0 Lam (<a s=69>p410_natF</a> h j0 sg Lam C Phi) <v>w</v> =
+                   (\<v>w</v>:<a s=51>real</a>^2. <a s=69>p410_natF</a> h j0 sg Lam C Phi
+                                 (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])) <v>w</v> <a s=14>/\</a>
+                   <a s=70>p410b_cU</a> t1 k0 tau Lam K Zs (<a s=69>p410_natF</a> h j0 sg Lam C Phi) (<a s=71>p410_natU</a> j0 Lam u) <v>w</v> =
+                   (\<v>w</v>:<a s=51>real</a>^2. <a s=71>p410_natU</a> j0 Lam u (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])) <v>w</v>`</t>
   <a s=28>ASSUME_TAC</a> <a s=29>THENL</a>
-   [<a s=84>X_GEN_TAC</a> <t>`w:<a s=51>real</a>^2`</t> <a s=25>THEN</a> <a s=87>DISCH_TAC</a> <a s=25>THEN</a> <a s=92>BETA_TAC</a> <a s=25>THEN</a> <a s=32>CONJ_TAC</a> <a s=29>THENL</a>
-     [<a s=93>USE_THEN</a> <g>"agF"</g> <a s=33>MATCH_MP_TAC</a>; <a s=93>USE_THEN</a> <g>"agU"</g> <a s=33>MATCH_MP_TAC</a>] <a s=25>THEN</a>
+   [<a s=87>X_GEN_TAC</a> <t>`w:<a s=51>real</a>^2`</t> <a s=25>THEN</a> <a s=90>DISCH_TAC</a> <a s=25>THEN</a> <a s=95>BETA_TAC</a> <a s=25>THEN</a> <a s=32>CONJ_TAC</a> <a s=29>THENL</a>
+     [<a s=96>USE_THEN</a> <g>"agF"</g> <a s=33>MATCH_MP_TAC</a>; <a s=96>USE_THEN</a> <g>"agU"</g> <a s=33>MATCH_MP_TAC</a>] <a s=25>THEN</a>
     <a s=30>ASM_REAL_ARITH_TAC</a>;
     <a s=31>ALL_TAC</a>] <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=80>ISPECL</a> [<t>`Pi0:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>; <t>`<a s=65>p410b_cF</a> t1 k0 Lam (<a s=66>p410_natF</a> h j0 sg Lam C Phi)`</t>;
-                 <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=66>p410_natF</a> h j0 sg Lam C Phi (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])`</t>;
-                 <t>`<m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1`</t>] <a s=94>NS_T46P410_PRESS_LOCAL</a>) <a s=25>THEN</a>
-  <a s=83>ANTS_TAC</a> <a s=29>THENL</a> [<a s=86>ASM_SIMP_TAC</a>[]; <a s=87>DISCH_TAC</a>] <a s=25>THEN</a>
-  <a s=73>MP_TAC</a>(<a s=80>ISPECL</a> [<t>`h:<a s=51>real</a>`</t>;
-                 <t>`<a s=67>p410b_cU</a> t1 k0 tau Lam K Zs (<a s=66>p410_natF</a> h j0 sg Lam C Phi) (<a s=68>p410_natU</a> j0 Lam u)`</t>;
-                 <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=68>p410_natU</a> j0 Lam u (<a s=90>vector</a>[<a s=81>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=91>$</a>1); <v>w</v><a s=91>$</a>2])`</t>;
-                 <t>`<m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1`</t>] <a s=95>NS_T46P410_V0X_LOCAL</a>) <a s=25>THEN</a>
-  <a s=83>ANTS_TAC</a> <a s=29>THENL</a> [<a s=86>ASM_SIMP_TAC</a>[]; <a s=87>DISCH_TAC</a>] <a s=25>THEN</a>
-  <a s=86>ASM_SIMP_TAC</a>[]);;
+  <a s=76>MP_TAC</a>(<a s=83>ISPECL</a> [<t>`Pi0:<a s=51>real</a>-&gt;<a s=51>real</a>`</t>; <t>`<a s=68>p410b_cF</a> t1 k0 Lam (<a s=69>p410_natF</a> h j0 sg Lam C Phi)`</t>;
+                 <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=69>p410_natF</a> h j0 sg Lam C Phi (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])`</t>;
+                 <t>`<m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1`</t>] <a s=97>NS_T46P410_PRESS_LOCAL</a>) <a s=25>THEN</a>
+  <a s=86>ANTS_TAC</a> <a s=29>THENL</a> [<a s=89>ASM_SIMP_TAC</a>[]; <a s=90>DISCH_TAC</a>] <a s=25>THEN</a>
+  <a s=76>MP_TAC</a>(<a s=83>ISPECL</a> [<t>`h:<a s=51>real</a>`</t>;
+                 <t>`<a s=70>p410b_cU</a> t1 k0 tau Lam K Zs (<a s=69>p410_natF</a> h j0 sg Lam C Phi) (<a s=71>p410_natU</a> j0 Lam u)`</t>;
+                 <t>`\<v>w</v>:<a s=51>real</a>^2. <a s=71>p410_natU</a> j0 Lam u (<a s=93>vector</a>[<a s=84>p410b_psi</a> t1 k0 Lam (<v>w</v><a s=94>$</a>1); <v>w</v><a s=94>$</a>2])`</t>;
+                 <t>`<m c=0>&amp;</m>4 <m c=4>/</m> Lam <m c=2>*</m> <a s=22>exp</a> t1`</t>] <a s=98>NS_T46P410_V0X_LOCAL</a>) <a s=25>THEN</a>
+  <a s=86>ANTS_TAC</a> <a s=29>THENL</a> [<a s=89>ASM_SIMP_TAC</a>[]; <a s=90>DISCH_TAC</a>] <a s=25>THEN</a>
+  <a s=89>ASM_SIMP_TAC</a>[]);;
 
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[157,""],[273,"../../hol-light/tactics.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[264,"../../hol-light/real.ml.html"],[270,"../../hol-light/simp.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[269,"../../hol-light/sets.ml.html"],[120,"ns_smooth.ml.html"],[276,"../../hol-light/trivia.ml.html"],[196,"../../hol-light/Multivariate/canal.ml.html"],[149,"ns_t46_p410_base.ml.html"],[35,"ns_p55_base.ml.html"],[152,"ns_t46_p410b_core.ml.html"],[249,"../../hol-light/lib.ml.html"],[156,"ns_t46_p410col.ml.html"],[226,"../../hol-light/cart.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,24,0],[4,907,115],[5,244,70],[6,87,568],[1,397,242],[6,78,565],[1,1767,256],[7,278,274],[6,130,572],[7,146,271],[8,54,373],[5,98,68],[6,75,564],[7,274,273],[9,44795,2797],[10,954,780],[5,159,69],[1,1783,261],[8,62,375],[10,451,777],[4,183,16],[4,518,65],[4,134,8],[4,688,89],[4,705,92],[4,249,32],[4,134,9],[11,617,43],[4,177,14],[4,538,67],[4,582,73],[12,93,12],[13,666,55],[10,511,65],[12,1160,223],[4,603,74],[1,1723,215],[12,639,136],[13,675,59],[10,573,70],[12,1164,224],[4,404,53],[10,956,138],[12,367,79],[4,458,60],[4,350,46],[11,645,47],[3,41,1],[8,1556,379],[5,326,71],[14,21,2515],[6,142,573],[1,1776,259],[15,3807,1269],[16,39,680],[17,897,113],[18,19,17],[15,3810,1270],[8,44,371],[19,971,385],[20,133,70],[21,243,63],[22,2219,205],[20,73,63],[22,2233,207],[20,77,64],[20,86,66],[4,639,79],[4,192,19],[5,152,16],[4,446,58],[5,263,32],[22,2041,80],[22,2573,98],[4,620,75],[4,244,31],[23,22,4],[5,294,36],[22,1816,202],[24,1437,64],[4,762,100],[4,472,62],[4,671,85],[13,738,76],[4,432,57],[20,758,54],[4,474,64],[25,534,112],[25,116,107],[4,410,55],[4,285,40],[20,722,51],[20,734,52]];window.HOLDOC_SETS=[[6,7],[8,9,10],[11,12,13],[15,16,17],[20,21],[54,55]];</script>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[157,""],[273,"../../hol-light/tactics.ml.html"],[221,"../../hol-light/bool.ml.html"],[246,"../../hol-light/int.ml.html"],[218,"../../hol-light/arith.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[209,"../../hol-light/Multivariate/metric.ml.html"],[216,"../../hol-light/Multivariate/transcendentals.ml.html"],[224,"../../hol-light/calc_rat.ml.html"],[264,"../../hol-light/real.ml.html"],[270,"../../hol-light/simp.ml.html"],[258,"../../hol-light/nums.ml.html"],[244,"../../hol-light/ind_types.ml.html"],[276,"../../hol-light/trivia.ml.html"],[215,"../../hol-light/Multivariate/topology.ml.html"],[217,"../../hol-light/Multivariate/vectors.ml.html"],[269,"../../hol-light/sets.ml.html"],[120,"ns_smooth.ml.html"],[196,"../../hol-light/Multivariate/canal.ml.html"],[149,"ns_t46_p410_base.ml.html"],[35,"ns_p55_base.ml.html"],[152,"ns_t46_p410b_core.ml.html"],[249,"../../hol-light/lib.ml.html"],[156,"ns_t46_p410col.ml.html"],[226,"../../hol-light/cart.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,24,0],[4,907,115],[5,244,70],[6,87,568],[1,397,242],[6,78,565],[1,1767,256],[7,278,274],[6,130,572],[7,146,271],[8,54,373],[5,98,68],[6,75,564],[7,274,273],[9,44795,2797],[10,954,780],[5,159,69],[1,1783,261],[8,62,375],[10,451,777],[4,183,16],[4,518,65],[4,134,8],[4,688,89],[4,705,92],[4,249,32],[4,134,9],[11,617,43],[4,177,14],[4,538,67],[4,582,73],[12,93,12],[13,666,55],[10,511,65],[12,1160,223],[4,603,74],[1,1723,215],[12,639,136],[13,675,59],[10,573,70],[12,1164,224],[4,404,53],[10,956,138],[12,367,79],[4,458,60],[4,350,46],[11,645,47],[3,41,1],[1,1694,266],[14,62,38],[15,976,92],[16,55,20],[5,326,71],[17,21,2515],[6,142,573],[1,1776,259],[18,3807,1269],[19,39,680],[20,897,113],[16,19,17],[18,3810,1270],[8,44,371],[21,971,385],[22,133,70],[23,243,63],[24,2219,205],[22,73,63],[24,2233,207],[22,77,64],[22,86,66],[4,639,79],[4,192,19],[5,152,16],[4,446,58],[5,263,32],[24,2041,80],[24,2573,98],[4,620,75],[4,244,31],[25,22,4],[5,294,36],[24,1816,202],[26,1437,64],[4,762,100],[4,472,62],[4,671,85],[13,738,76],[4,432,57],[22,758,54],[4,474,64],[27,534,112],[27,116,107],[4,410,55],[4,285,40],[22,722,51],[22,734,52]];window.HOLDOC_SETS=[[6,7],[8,9,10],[11,12,13],[15,16,17],[20,21],[57,58]];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>

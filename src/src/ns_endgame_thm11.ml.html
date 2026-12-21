@@ -38,20 +38,20 @@
   <a s=17>DISCH_TAC</a> <a s=13>THEN</a> <a s=18>X_GEN_TAC</a> <t>`nu:<a s=19>real</a>`</t> <a s=13>THEN</a> <a s=17>DISCH_TAC</a> <a s=13>THEN</a>
   <a s=20>FIRST_X_ASSUM</a>(<a s=9>MP_TAC</a> <a s=10>o</a> <a s=21>SPEC</a> <t>`nu:<a s=19>real</a>`</t>) <a s=13>THEN</a> <a s=22>ASM_REWRITE_TAC</a>[] <a s=13>THEN</a>
   <a s=14>REWRITE_TAC</a>[<a s=23>LEFT_IMP_EXISTS_THM</a>] <a s=13>THEN</a>
-  <a s=24>MAP_EVERY</a> <a s=18>X_GEN_TAC</a> [<t>`u:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
-                       <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=18>X_GEN_TAC</a> [<t>`u:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^<a s=25>1</a>`</t>;
+                       <t>`f:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;<a s=27>bool</a>`</t>] <a s=13>THEN</a>
   <a s=17>DISCH_TAC</a> <a s=13>THEN</a>
-  <a s=24>MAP_EVERY</a> <a s=25>EXISTS_TAC</a> [<t>`u:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
-                        <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
-  <a s=22>ASM_REWRITE_TAC</a>[] <a s=13>THEN</a> <a s=26>MATCH_MP_TAC</a> <a s=27>NS_CANDIDATE_ENERGY_BOUND</a> <a s=13>THEN</a>
-  <a s=24>MAP_EVERY</a> <a s=25>EXISTS_TAC</a> [<t>`nu:<a s=19>real</a>`</t>; <t>`p:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^1`</t>;
-                        <t>`f:<a s=19>real</a>^(3,1)finite_sum-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;bool`</t>] <a s=13>THEN</a>
-  <a s=28>ASM_SIMP_TAC</a>[<a s=29>REAL_LT_IMP_LE</a>]);;
+  <a s=24>MAP_EVERY</a> <a s=28>EXISTS_TAC</a> [<t>`u:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^3`</t>; <t>`p:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^<a s=25>1</a>`</t>;
+                        <t>`f:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;<a s=27>bool</a>`</t>] <a s=13>THEN</a>
+  <a s=22>ASM_REWRITE_TAC</a>[] <a s=13>THEN</a> <a s=29>MATCH_MP_TAC</a> <a s=30>NS_CANDIDATE_ENERGY_BOUND</a> <a s=13>THEN</a>
+  <a s=24>MAP_EVERY</a> <a s=28>EXISTS_TAC</a> [<t>`nu:<a s=19>real</a>`</t>; <t>`p:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^<a s=25>1</a>`</t>;
+                        <t>`f:<a s=19>real</a>^(3,<a s=25>1</a>)<a s=26>finite_sum</a>-&gt;<a s=19>real</a>^3`</t>; <t>`K:<a s=19>real</a>^3-&gt;<a s=27>bool</a>`</t>] <a s=13>THEN</a>
+  <a s=31>ASM_SIMP_TAC</a>[<a s=32>REAL_LT_IMP_LE</a>]);;
 
 </pre></div></main>
 </div>
 <div id="tip" hidden></div>
-<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[20,""],[273,"../../hol-light/tactics.ml.html"],[29,"ns_local_iface.ml.html"],[221,"../../hol-light/bool.ml.html"],[122,"ns_spacetime.ml.html"],[249,"../../hol-light/lib.ml.html"],[230,"../../hol-light/drule.ml.html"],[19,"ns_endgame_m3.ml.html"],[270,"../../hol-light/simp.ml.html"],[198,"../../hol-light/Multivariate/complex_algebra.ml.html"],[275,"../../hol-light/theorems.ml.html"],[21,"ns_energy.ml.html"],[265,"../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,14,0],[4,907,115],[5,51,18],[6,159,69],[7,59,18],[4,639,79],[4,446,58],[8,28,7],[9,501,17],[10,70,3],[4,134,8],[11,666,55],[5,101,9],[7,58,5],[4,432,57],[4,472,62],[12,1556,379],[4,698,91],[6,249,31],[11,675,59],[13,333,54],[4,192,19],[4,474,64],[4,582,73],[14,847,31],[11,738,76],[15,24,2]];window.HOLDOC_SETS=[];</script>
+<script>window.HOLDOC_FILES=[[241,"../../hol-light/hol_loader.ml.html"],[266,"../../hol-light/realax.ml.html"],[261,"../../hol-light/preterm.ml.html"],[20,""],[273,"../../hol-light/tactics.ml.html"],[29,"ns_local_iface.ml.html"],[221,"../../hol-light/bool.ml.html"],[122,"ns_spacetime.ml.html"],[249,"../../hol-light/lib.ml.html"],[230,"../../hol-light/drule.ml.html"],[19,"ns_endgame_m3.ml.html"],[270,"../../hol-light/simp.ml.html"],[275,"../../hol-light/theorems.ml.html"],[276,"../../hol-light/trivia.ml.html"],[226,"../../hol-light/cart.ml.html"],[233,"../../hol-light/fusion.ml.html"],[21,"ns_energy.ml.html"],[265,"../../hol-light/realarith.ml.html"]];window.HOLDOC_SYMBOLS=[[0,115,12],[1,1757,225],[2,27,2],[3,14,0],[4,907,115],[5,51,18],[6,159,69],[7,59,18],[4,639,79],[4,446,58],[8,28,7],[9,501,17],[10,70,3],[4,134,8],[11,666,55],[5,101,9],[7,58,5],[4,432,57],[4,472,62],[1,1694,266],[4,698,91],[6,249,31],[11,675,59],[12,333,54],[4,192,19],[13,55,20],[14,177,116],[15,114,75],[4,474,64],[4,582,73],[16,847,31],[11,738,76],[17,24,2]];window.HOLDOC_SETS=[];</script>
 <script src="../../static/app.js"></script>
 </body>
 </html>
